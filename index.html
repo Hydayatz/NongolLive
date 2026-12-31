@@ -82,10 +82,20 @@ body.clean .guide-ov{display:none}
 .drag-layer{position:absolute;inset:0;z-index:6;display:none}
 .char-wrap.mode-atur .drag-layer{display:block}
 body.clean .drag-layer,body.clean #btnSelesaiAturMellyang{display:none!important}
-.obj-seret{position:absolute;transform:translate(-50%,-50%);min-width:42px;min-height:30px;border:2px dashed var(--lime);
-  border-radius:50%;background:rgba(184,230,46,.14);cursor:grab;touch-action:none;
+/* Hanya objek terpilih yang menonjol; yang lain outline sangat tipis
+   tanpa pegangan/label, jadi tidak menghalangi pandangan dan tidak
+   ketarik tidak sengaja. Objek terkunci ditandai ikon kunci kecil. */
+.obj-seret{position:absolute;transform:translate(-50%,-50%);min-width:42px;min-height:30px;
+  border:1px solid rgba(255,255,255,.4);border-radius:50%;background:transparent;
+  cursor:pointer;touch-action:none;opacity:.75;
   -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.obj-seret[data-obj="mulut"]{border-color:var(--amber);background:rgba(255,201,77,.16)}
+.obj-seret.terpilih{border:2px dashed var(--lime);background:rgba(184,230,46,.13);opacity:1;cursor:grab}
+.obj-seret[data-obj="mulut"].terpilih{border-color:var(--amber);background:rgba(255,201,77,.15)}
+.obj-seret.terkunci{border-color:rgba(255,255,255,.55);cursor:default}
+.obj-seret .ikon-kunci{position:absolute;right:-9px;top:-15px;width:21px;height:21px;display:none;
+  align-items:center;justify-content:center;font-size:11px;line-height:1;border-radius:50%;
+  background:rgba(4,12,28,.92);border:1.5px solid #fff;pointer-events:none;z-index:9}
+.obj-seret.terkunci .ikon-kunci{display:flex}
 .obj-seret::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;
   border-radius:50%;background:#fff;transform:translate(-50%,-50%);pointer-events:none;
   box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}
@@ -98,7 +108,9 @@ body.clean .drag-layer,body.clean #btnSelesaiAturMellyang{display:none!important
 .obj-seret[data-obj="mulut"].sedang-diseret{background:rgba(255,201,77,.34)}
 .obj-seret .label-obj{position:absolute;left:50%;bottom:calc(100% + 58px);transform:translateX(-50%);
   background:rgba(4,12,28,.92);color:#fff;border:1.5px solid var(--lime);border-radius:999px;
-  font-size:11px;font-weight:800;line-height:1;padding:5px 9px;white-space:nowrap;pointer-events:none}
+  font-size:11px;font-weight:800;line-height:1;padding:5px 9px;white-space:nowrap;pointer-events:none;
+  display:none;transition:opacity .15s ease}
+.obj-seret.terpilih .label-obj{display:block}
 .obj-seret[data-obj="mulut"] .label-obj{border-color:var(--amber);bottom:auto;top:calc(100% + 15px)}
 .obj-seret[data-obj="mataKiri"] .label-obj{transform:translateX(-112%)}
 .obj-seret[data-obj="mataKanan"] .label-obj{transform:translateX(12%)}
@@ -132,9 +144,55 @@ body.clean .drag-layer,body.clean #btnSelesaiAturMellyang{display:none!important
   font-size:12.5px;font-weight:800;line-height:1;padding:5px 10px;pointer-events:none;white-space:nowrap}
 .drag-layer .derajat-putar[data-obj="mulut"]{border-color:var(--amber)}
 .drag-layer .derajat-putar.tampil{display:block}
+/* pegangan hanya untuk objek terpilih yang tidak terkunci */
+.drag-layer .ubah-ukuran,.drag-layer .putar-obj{display:none}
+.drag-layer .ubah-ukuran.terpilih:not(.terkunci),
+.drag-layer .putar-obj.terpilih:not(.terkunci){display:block}
+/* bar pilihan objek di bawah pratinjau (hanya selama mode atur) */
+.obj-pilih-bar{display:none;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:7px;margin-top:9px}
+body.mode-atur-posisi .obj-pilih-bar{display:grid}
+body.clean .obj-pilih-bar{display:none!important}
+.obj-pilih-bar button{min-height:46px;padding:7px 4px;font-size:12.5px;border-radius:12px;
+  background:var(--panel2);color:var(--text);border:1.5px solid var(--line);
+  transition:opacity .15s ease}
+.obj-pilih-bar button[aria-pressed="true"]{background:var(--lime);color:#17300c;border-color:var(--lime)}
+.obj-pilih-bar button[data-pilih="mulut"][aria-pressed="true"]{background:var(--amber);border-color:var(--amber)}
+.obj-pilih-bar .tanda-kunci{display:none}
+.obj-pilih-bar button.terkunci .tanda-kunci{display:inline}
+#btnKunciObjek{background:#fff;color:#10233c;border-color:#fff}
+#btnKunciObjek.terkunci{background:var(--amber);border-color:var(--amber);color:#3a2703}
+/* kaca pembesar saat menyeret: lingkaran di atas jari, garis bidik tengah.
+   Hanya alat bantu pratinjau — tidak pernah tampil di PiP/live. */
+#loupeSeret{position:fixed;z-index:70;width:148px;height:148px;border-radius:50%;
+  border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(0,0,0,.35);
+  overflow:hidden;display:none;pointer-events:none;background:#0a1424}
+#loupeSeret.tampil{display:block}
+#loupeSeret canvas{width:100%;height:100%;display:block}
+#loupeSeret::before,#loupeSeret::after{content:"";position:absolute;background:rgba(255,255,255,.85);
+  box-shadow:0 0 3px rgba(0,0,0,.7);pointer-events:none}
+#loupeSeret::before{left:50%;top:8%;bottom:8%;width:1.5px;transform:translateX(-50%)}
+#loupeSeret::after{top:50%;left:8%;right:8%;height:1.5px;transform:translateY(-50%)}
+body.clean #loupeSeret{display:none!important}
+/* selama jari menyeret: label, bar pilihan, tombol melayang, panduan, dan
+   pegangan lain memudar/hilang; pegangan aktif semi-transparan */
+body.sedang-seret-objek .obj-seret .label-obj,
+body.sedang-seret-objek .safe,
+body.sedang-seret-objek .name-badge{opacity:0!important}
+body.sedang-seret-objek .obj-pilih-bar,
+body.sedang-seret-objek #btnSelesaiAturMellyang{opacity:.08;pointer-events:none}
+body.sedang-seret-objek .guide-ov.tampil{opacity:.18}
+body.sedang-seret-objek .drag-layer .ubah-ukuran:not(.sedang-dipakai),
+body.sedang-seret-objek .drag-layer .putar-obj:not(.sedang-diputar){opacity:0}
+body.sedang-seret-objek .obj-seret.sedang-diseret,
+body.sedang-seret-objek .drag-layer .ubah-ukuran.sedang-dipakai,
+body.sedang-seret-objek .drag-layer .putar-obj.sedang-diputar{opacity:.55}
+.obj-pilih-bar,#btnSelesaiAturMellyang,.safe,.name-badge{transition:opacity .15s ease}
+/* tambalan penutup mulut asli: elips warna kulit lembut di belakang
+   mulut overlay, tepinya memudar menyatu dengan wajah */
+#tambalMulut{position:absolute;z-index:2;border-radius:50%;pointer-events:none;display:none}
 #btnAturPosisi{width:100%;background:var(--lime);color:#17300c;padding:14px 10px;font-size:15.5px;margin-top:4px}
 #btnAturPosisi[aria-pressed="true"]{background:#fff;color:#10233c}
-#btnSelesaiAturMellyang{position:fixed;left:50%;transform:translateX(-50%);z-index:60;display:none;
+#btnSelesaiAturMellyang{position:fixed;right:12px;z-index:60;display:none;
   bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:var(--lime);color:#17300c;padding:14px 26px;font-size:15.5px;border-radius:999px;
   box-shadow:0 8px 24px rgba(0,0,0,.5)}
@@ -276,6 +334,7 @@ body.clean #exitClean{display:block}
                 <path id="garisMataKiri" fill="none" stroke="#2b2226" stroke-width="3.6" stroke-linecap="round" opacity="0" d=""/>
                 <path id="garisMataKanan" fill="none" stroke="#2b2226" stroke-width="3.4" stroke-linecap="round" opacity="0" d=""/>
               </svg>
+              <span id="tambalMulut" aria-hidden="true"></span>
               <span class="mouth-ov" id="mouthOv" aria-hidden="true"><svg viewBox="0 0 60 26" preserveAspectRatio="none" focusable="false">
                 <defs>
                   <radialGradient id="ronggaMulut" cx="50%" cy="38%" r="75%">
@@ -298,9 +357,9 @@ body.clean #exitClean{display:block}
               <ellipse id="guideMulut" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
             </svg>
             <div class="drag-layer" id="dragLayer">
-              <div class="obj-seret" data-obj="mataKiri" tabindex="0" role="slider" aria-label="Mata kiri. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mata kiri</span></div>
-              <div class="obj-seret" data-obj="mataKanan" tabindex="0" role="slider" aria-label="Mata kanan. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mata kanan</span></div>
-              <div class="obj-seret" data-obj="mulut" tabindex="0" role="slider" aria-label="Mulut. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mulut</span></div>
+              <div class="obj-seret" data-obj="mataKiri" tabindex="0" role="slider" aria-label="Mata kiri. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mata kiri</span><span class="ikon-kunci" aria-hidden="true">🔒</span></div>
+              <div class="obj-seret" data-obj="mataKanan" tabindex="0" role="slider" aria-label="Mata kanan. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mata kanan</span><span class="ikon-kunci" aria-hidden="true">🔒</span></div>
+              <div class="obj-seret" data-obj="mulut" tabindex="0" role="slider" aria-label="Mulut. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mulut</span><span class="ikon-kunci" aria-hidden="true">🔒</span></div>
               <span class="ubah-ukuran" data-obj="mataKiri" aria-hidden="true"></span>
               <span class="ubah-ukuran" data-obj="mataKanan" aria-hidden="true"></span>
               <span class="ubah-ukuran" data-obj="mulut" aria-hidden="true"></span>
@@ -317,6 +376,12 @@ body.clean #exitClean{display:block}
       </div>
       <div class="name-badge"><span class="dot"></span><span id="nameText">@tawok_</span></div>
       <div class="safe bottom">Komentar penonton di kiri bawah — karakter aman di pojok kanan</div>
+    </div>
+    <div class="obj-pilih-bar" id="objPilihBar" role="group" aria-label="Pilih objek yang diatur">
+      <button type="button" data-pilih="mataKiri" aria-pressed="false">Mata kiri <span class="tanda-kunci" aria-hidden="true">🔒</span></button>
+      <button type="button" data-pilih="mataKanan" aria-pressed="false">Mata kanan <span class="tanda-kunci" aria-hidden="true">🔒</span></button>
+      <button type="button" data-pilih="mulut" aria-pressed="true">Mulut <span class="tanda-kunci" aria-hidden="true">🔒</span></button>
+      <button type="button" id="btnKunciObjek" aria-pressed="false">🔒 Kunci Mulut</button>
     </div>
     <div class="actions">
       <button id="btnMic" type="button">Aktifkan Mikrofon</button>
@@ -432,15 +497,25 @@ body.clean #exitClean{display:block}
       <summary>Gambar karakter sendiri</summary>
       <div class="isi">
         <ol class="langkah" style="font-size:13.5px">
-          <li><b>Pilih 1 gambar</b> karaktermu (PNG latar transparan, mulut tertutup normal).</li>
-          <li>Ketuk <b>Atur posisi mata &amp; mulut</b>, lalu <b>seret mata kiri, mata kanan, dan mulut</b> di pratinjau sampai pas. Pegangan putih di sudut untuk mengubah ukuran, dan seret pegangan putar ↻ di atas objek untuk memiringkannya mengikuti pose karakter.</li>
+          <li><b>Pilih 1 gambar</b> karaktermu (PNG latar transparan). Paling gampang: karakter <b>tanpa mulut</b> atau mulutnya sangat kecil — mulut ngomongnya digambar otomatis. Kalau gambarnya sudah punya mulut, nyalakan <b>Tutup mulut asli</b> di bawah supaya mulut bawaan gambar tertutup tambalan warna kulit.</li>
+          <li>Ketuk <b>Atur posisi mata &amp; mulut</b>. Di bawah pratinjau pilih <b>satu objek</b> (Mata kiri / Mata kanan / Mulut) — hanya objek terpilih yang pegangannya tampil, jadi tidak saling menghalangi. Seret sampai pas; selama menyeret ada <b>kaca pembesar</b> di atas jarimu. Urutan paling enak: <b>pasin mulut dulu, ketuk Kunci Mulut, baru atur mata</b> dengan tenang.</li>
           <li>Ketuk <b>Selesai mengatur</b>, tes, lalu melayangkan karakter seperti biasa.</li>
         </ol>
         <label class="file-label" style="margin-top:10px">Pilih gambar karakter (PNG transparan)<input type="file" id="upKarakter" accept="image/png,image/webp,image/gif"></label>
         <p class="status" id="upStatus">Masih memakai karakter bawaan (hoodie AWOK). Kedip dan mulut ngomongnya digambar otomatis di atas gambarmu — tidak perlu gambar mulut terbuka.</p>
         <div id="kalPanel" hidden>
           <button id="btnAturPosisi" type="button" aria-pressed="false">Atur posisi mata &amp; mulut</button>
-          <p class="note-line" id="aturHint">Ketuk <b>Atur posisi</b>, seret <b>mata kiri</b>, <b>mata kanan</b>, dan <b>mulut</b> satu per satu sampai pas dengan wajah karaktermu, lalu ketuk <b>Selesai mengatur</b>. Seret pegangan putih di sudut objek untuk mengubah ukurannya, dan seret pegangan putar ↻ di atas objek untuk memiringkannya. Tiap mata dan mulut bebas sendiri-sendiri — posisi, ukuran, dan kemiringannya — jadi karakter asimetris atau matanya agak belok karena pose pun bisa pas.</p>
+          <p class="note-line" id="aturHint">Ketuk <b>Atur posisi</b>, lalu di bawah pratinjau pilih <b>satu objek</b> yang mau diatur — hanya objek itu yang pegangan dan labelnya tampil, yang lain cuma garis tipis. Seret badannya untuk memindah, pegangan putih di sudut untuk ukuran, pegangan putar ↻ untuk memiringkan. Selama menyeret, <b>kaca pembesar</b> muncul di atas jarimu dan tombol lain memudar, jadi wajahnya terlihat jelas. Sudah pas? Ketuk <b>🔒 Kunci</b> supaya objek itu tidak bergeser lagi — saran urutannya: <b>mulut dulu, kunci, baru mata</b>.</p>
+          <div class="btn-row">
+            <button class="chip" id="btnTutupMulut" type="button" aria-pressed="false">Tutup mulut asli: Mati</button>
+          </div>
+          <div id="tambalPanel" hidden>
+            <label class="field" for="kalTambalUkuran">Ukuran tambalan penutup mulut — <span class="val" id="kalTambalUkuranNilai"></span></label>
+            <input type="range" id="kalTambalUkuran" min="70" max="240" step="5">
+            <div class="warna-row"><label for="kalWarnaTambal">Warna kulit tambalan</label>
+              <input type="color" id="kalWarnaTambal" value="#f1cfc6"></div>
+            <p class="note-line">Tambalan elips warna kulit ini menutup mulut bawaan gambar, di belakang mulut ngomongnya. Besarkan sampai mulut asli hilang, lalu sesuaikan warnanya dengan kulit karaktermu.</p>
+          </div>
           <div class="warna-row"><label for="kalWarnaKelopak">Warna kelopak / kulit</label>
             <input type="color" id="kalWarnaKelopak" value="#f1cfc6"></div>
           <div class="warna-row"><label for="kalWarnaBibir">Warna bibir</label>
@@ -516,6 +591,7 @@ body.clean #exitClean{display:block}
 </div>
 <button id="exitClean" aria-label="Keluar dari mode bersih">✕</button>
 <button id="btnSelesaiAturMellyang" type="button">Selesai mengatur</button>
+<div id="loupeSeret" aria-hidden="true"><canvas id="loupeCanvas" width="296" height="296"></canvas></div>
 
 <script>
 (function(){
@@ -532,8 +608,13 @@ var stage=$("#stage");
 var KAL_BAWAAN={eyeLX:42.5,eyeLY:27,eyeLW:9,eyeLH:3.2,eyeLRot:0,
   eyeRX:57.5,eyeRY:27,eyeRW:9,eyeRH:3.2,eyeRRot:0,
   mouthX:50,mouthY:36,mouthW:8,mouthOpen:100,mouthRot:0,
+  /* kunci per objek (1 = terkunci, tidak bisa digeser/diputar/diubah
+     ukuran) dan tambalan penutup mulut asli — ikut tersimpan bersama
+     kalibrasi, jadi refresh tidak menggeser yang sudah pas */
+  kunciMataKiri:0,kunciMataKanan:0,kunciMulut:0,
+  tutupMulutAsli:0,tambalUkuran:130,warnaTambal:"#f1cfc6",
   warnaKelopak:"#f1cfc6",warnaBibir:"#7d4b4e",warnaRongga:"#3c1820"};
-var state={tampilan:{layar:"catur",bg:"scene",pos:"kanan",ukuran:58,nama:"@tawok_"},mouthMode:"mic",bicara:false,tahan:false,custom:{url:null},customOn:false,customAspect:1,modeAtur:false,kal:Object.assign({},KAL_BAWAAN),level:0,openAmt:0,pipiAmt:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,pitch:0.5,gerakFaktor:0.96,gerak:{x:0,y:0,rot:0,skala:1,miring:0},simLevel:null,blinkAmt:0,blinkPaksa:null};
+var state={tampilan:{layar:"catur",bg:"scene",pos:"kanan",ukuran:58,nama:"@tawok_"},mouthMode:"mic",bicara:false,tahan:false,custom:{url:null},customOn:false,customAspect:1,modeAtur:false,objTerpilih:"mulut",kal:Object.assign({},KAL_BAWAAN),level:0,openAmt:0,pipiAmt:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,pitch:0.5,gerakFaktor:0.96,gerak:{x:0,y:0,rot:0,skala:1,miring:0},simLevel:null,blinkAmt:0,blinkPaksa:null};
 
 /* ---------- gerak karakter (ekspresi lewat gerakan saja) ----------
    Tidak ada tulisan besar atau hiasan beterbangan: yang bergerak hanya
@@ -1577,6 +1658,30 @@ function campurWarna(hex,tujuan,amt){
   }
   return out;
 }
+function hexKeRgba(hex,alpha){
+  var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return "rgba("+r+","+g+","+b+","+alpha+")";
+}
+/* Tambalan penutup mulut asli di stage: elips warna kulit bertepi lembut
+   tepat di belakang mulut overlay, mengikuti posisi/ukuran/kemiringan
+   mulut. Hanya untuk karakter sendiri yang mengaktifkannya. */
+function terapkanTambalMulut(){
+  var el=$("#tambalMulut");if(!el)return;
+  var k=state.kal;
+  if(!state.customOn||!k.tutupMulutAsli){el.style.display="none";return}
+  var skala=(k.tambalUkuran||130)/100;
+  el.style.display="block";
+  el.style.left=k.mouthX+"%";
+  el.style.top=(k.mouthY+tinggiMulutPersen()*0.18)+"%";
+  el.style.width=(k.mouthW*skala)+"%";
+  el.style.height=(tinggiMulutPersen()*1.18*skala)+"%";
+  el.style.transform="translate(-50%,-50%) rotate("+(k.mouthRot||0)+"deg)";
+  el.style.background="radial-gradient(ellipse at 50% 46%,"+
+    hexKeRgba(campurWarna(k.warnaTambal,"#ffffff",0.14),1)+" 0%,"+
+    hexKeRgba(k.warnaTambal,1)+" 52%,"+
+    hexKeRgba(k.warnaTambal,0.85)+" 72%,"+
+    hexKeRgba(k.warnaTambal,0)+" 100%)";
+}
 /* Geometri mata dari kalibrasi, dalam ruang 1000x1000 (persen x10) dengan
    bentuk bidang yang sama seperti MATA bawaan AWOK. */
 function mataKalibrasi(){
@@ -1597,17 +1702,19 @@ function tinggiMulutPersen(){
 }
 function gambarPanduan(){
   var k=state.kal;
-  function atur(id,cx,cy,rx,ry,rot){
+  function atur(id,cx,cy,rx,ry,rot,namaObj){
     var el=document.getElementById(id);if(!el)return;
     el.setAttribute("cx",cx);el.setAttribute("cy",cy);
     el.setAttribute("rx",Math.max(0.4,rx));el.setAttribute("ry",Math.max(0.3,ry));
+    /* panduan objek terpilih jelas, yang lain sangat samar */
+    el.setAttribute("opacity",state.objTerpilih===namaObj?"0.95":"0.22");
     var putar=transformPutarSvg(cx,cy,rot||0);
     if(putar)el.setAttribute("transform",putar);else el.removeAttribute("transform");
   }
-  atur("guideMataKiri",k.eyeLX,k.eyeLY,k.eyeLW/2,k.eyeLH/2,k.eyeLRot);
-  atur("guideMataKanan",k.eyeRX,k.eyeRY,k.eyeRW/2,k.eyeRH/2,k.eyeRRot);
+  atur("guideMataKiri",k.eyeLX,k.eyeLY,k.eyeLW/2,k.eyeLH/2,k.eyeLRot,"mataKiri");
+  atur("guideMataKanan",k.eyeRX,k.eyeRY,k.eyeRW/2,k.eyeRH/2,k.eyeRRot,"mataKanan");
   atur("guideMulut",k.mouthX,k.mouthY+tinggiMulutPersen()*0.18,
-    k.mouthW/2,tinggiMulutPersen()/2,k.mouthRot);
+    k.mouthW/2,tinggiMulutPersen()/2,k.mouthRot,"mulut");
 }
 function tunjukPanduan(durasi){
   if(!state.customOn)return;
@@ -1666,6 +1773,8 @@ function terapkanKalibrasi(){
     $("#guideOv").classList.remove("tampil");
     terapkanKedip(state.blinkAmt);
   }
+  terapkanTambalMulut();
+  if(typeof segarkanPilihanObjek==="function")segarkanPilihanObjek();
   gambarUlangPip();
 }
 /* --- simpanan lokal: kalibrasi (localStorage) + gambar (IndexedDB) --- */
@@ -1804,7 +1913,7 @@ $("#upKarakter").addEventListener("change",function(){
       return;
     }
     pasangKarakterSendiri(url,
-      "<b>Karakter sendiri aktif.</b> Seret mata kiri, mata kanan, dan mulut di pratinjau sampai pas, lalu ketuk <b>Selesai mengatur</b>.");
+      "<b>Karakter sendiri aktif.</b> Pilih <b>Mulut</b> di bawah pratinjau, seret sampai pas (ada kaca pembesar saat menyeret), ketuk <b>🔒 Kunci Mulut</b>, baru atur mata. Gambarnya sudah punya mulut? Nyalakan <b>Tutup mulut asli</b> di panel ini.");
     simpanKalibrasi();
     idbSimpanGambar(blob,function(ok){
       if(!ok)$("#upStatus").innerHTML+=" (Browser ini tidak bisa menyimpan gambarnya, jadi setelah refresh perlu pilih lagi.)";
@@ -1832,11 +1941,39 @@ function segarkanKontrolKal(){
     el.value=state.kal[b[1]];
     document.getElementById(b[0]+"Nilai").textContent=
       (Math.round(state.kal[b[1]]*10)/10)+b[2];
+    /* slider objek terkunci ikut terkunci supaya tidak kegeser */
+    var kunciKey=b[1].indexOf("eyeL")===0?"kunciMataKiri"
+      :b[1].indexOf("eyeR")===0?"kunciMataKanan":"kunciMulut";
+    el.disabled=!!state.kal[kunciKey];
   });
   KAL_WARNA.forEach(function(b){
     document.getElementById(b[0]).value=state.kal[b[1]];
   });
+  var btnTutup=$("#btnTutupMulut");
+  if(btnTutup){
+    btnTutup.setAttribute("aria-pressed",state.kal.tutupMulutAsli?"true":"false");
+    btnTutup.textContent="Tutup mulut asli: "+(state.kal.tutupMulutAsli?"Aktif":"Mati");
+    $("#tambalPanel").hidden=!state.kal.tutupMulutAsli;
+    var sl=$("#kalTambalUkuran");
+    sl.value=state.kal.tambalUkuran;
+    $("#kalTambalUkuranNilai").textContent=Math.round(state.kal.tambalUkuran)+"%";
+    $("#kalWarnaTambal").value=state.kal.warnaTambal;
+  }
 }
+$("#btnTutupMulut").addEventListener("click",function(){
+  state.kal.tutupMulutAsli=state.kal.tutupMulutAsli?0:1;
+  segarkanKontrolKal();simpanKalibrasi();terapkanKalibrasi();
+  if(state.kal.tutupMulutAsli)tesKalibrasi(2600);
+});
+$("#kalTambalUkuran").addEventListener("input",function(){
+  state.kal.tambalUkuran=parseFloat(this.value);
+  $("#kalTambalUkuranNilai").textContent=Math.round(state.kal.tambalUkuran)+"%";
+  simpanKalibrasi();terapkanKalibrasi();tesKalibrasi(2000);
+});
+$("#kalWarnaTambal").addEventListener("input",function(){
+  state.kal.warnaTambal=this.value;
+  simpanKalibrasi();terapkanKalibrasi();tesKalibrasi(2000);
+});
 KAL_SLIDER.forEach(function(b){
   document.getElementById(b[0]).addEventListener("input",function(){
     state.kal[b[1]]=parseFloat(this.value);
@@ -1888,6 +2025,59 @@ var OBJEK_SERET={
   mulut:{x:"mouthX",y:"mouthY",w:"mouthW",h:null,rot:"mouthRot",minW:2.5,maxW:26}
 };
 function jepit(v,min,maks){return Math.min(maks,Math.max(min,v))}
+/* --- pilih satu objek + kunci per objek ---
+   Hanya objek terpilih yang pegangan/labelnya tampil; objek lain outline
+   tipis saja. Objek terkunci tidak bisa digeser/diputar/diubah ukuran
+   (seret, pegangan, keyboard, dan slidernya semua menolak), pegangannya
+   hilang, dan ditandai ikon kunci. Keadaan kunci tersimpan di kalibrasi. */
+var NAMA_OBJEK={mataKiri:"Mata kiri",mataKanan:"Mata kanan",mulut:"Mulut"};
+var KUNCI_OBJEK={mataKiri:"kunciMataKiri",mataKanan:"kunciMataKanan",mulut:"kunciMulut"};
+function objekTerkunci(nama){return !!state.kal[KUNCI_OBJEK[nama]]}
+function segarkanPilihanObjek(){
+  $$(".obj-seret").forEach(function(el){
+    var nama=el.dataset.obj;
+    el.classList.toggle("terpilih",nama===state.objTerpilih);
+    el.classList.toggle("terkunci",objekTerkunci(nama));
+    el.setAttribute("aria-label",NAMA_OBJEK[nama]+
+      (objekTerkunci(nama)?" (terkunci — buka kunci dulu untuk menggeser)":
+      nama===state.objTerpilih?". Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan.":
+      ". Ketuk untuk memilih objek ini."));
+  });
+  $$(".drag-layer .ubah-ukuran, .drag-layer .putar-obj").forEach(function(el){
+    el.classList.toggle("terpilih",el.dataset.obj===state.objTerpilih);
+    el.classList.toggle("terkunci",objekTerkunci(el.dataset.obj));
+  });
+  $$("#objPilihBar button[data-pilih]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.pilih===state.objTerpilih?"true":"false");
+    b.classList.toggle("terkunci",objekTerkunci(b.dataset.pilih));
+  });
+  var btnKunci=$("#btnKunciObjek");
+  if(btnKunci){
+    var terkunci=objekTerkunci(state.objTerpilih);
+    btnKunci.textContent=terkunci?"🔓 Buka "+NAMA_OBJEK[state.objTerpilih]
+      :"🔒 Kunci "+NAMA_OBJEK[state.objTerpilih];
+    btnKunci.setAttribute("aria-pressed",terkunci?"true":"false");
+    btnKunci.classList.toggle("terkunci",terkunci);
+  }
+  gambarPanduan();
+}
+function pilihObjek(nama){
+  if(!OBJEK_SERET[nama])return;
+  state.objTerpilih=nama;
+  segarkanPilihanObjek();
+}
+function aturKunciObjek(nama,terkunci){
+  if(!OBJEK_SERET[nama])return;
+  state.kal[KUNCI_OBJEK[nama]]=terkunci?1:0;
+  if(terkunci&&seretAktif&&seretAktif.el.dataset.obj===nama)selesaiSeret(null);
+  segarkanPilihanObjek();segarkanKontrolKal();simpanKalibrasi();
+}
+$$("#objPilihBar button[data-pilih]").forEach(function(b){
+  b.addEventListener("click",function(){pilihObjek(b.dataset.pilih)});
+});
+$("#btnKunciObjek").addEventListener("click",function(){
+  aturKunciObjek(state.objTerpilih,!objekTerkunci(state.objTerpilih));
+});
 function posisiPeganganSeret(){
   var k=state.kal;
   var tiltEl=$("#charTilt");
@@ -1959,6 +2149,7 @@ function setModeAtur(masuk,tanpaTes){
   btn.textContent=state.modeAtur?"Selesai mengatur":"Atur posisi mata & mulut";
   btn.setAttribute("aria-pressed",state.modeAtur?"true":"false");
   if(state.modeAtur){
+    segarkanPilihanObjek();
     posisiPeganganSeret();
     tunjukPanduan();
     terapkanKedip(0.55);
@@ -1967,6 +2158,8 @@ function setModeAtur(masuk,tanpaTes){
   }else{
     clearTimeout(guideTimer);
     $("#guideOv").classList.remove("tampil");
+    sembunyikanLoupe();
+    document.body.classList.remove("sedang-seret-objek");
     if(!tanpaTes&&state.customOn)tesKalibrasi(2600);
   }
   gambarUlangPip();
@@ -1977,22 +2170,117 @@ var seretAktif=null;
 function lencanaDerajat(namaObj){
   return document.querySelector('.derajat-putar[data-obj="'+namaObj+'"]');
 }
+/* --- kaca pembesar (loupe) saat menyeret ---
+   Lingkaran di atas jari (offset, tidak tertutup jari) memperbesar area
+   wajah di sekitar objek ±2,6x dengan garis bidik tengah, termasuk
+   tambalan/mulut/kelopak supaya pasnya terlihat. Hilang saat jari lepas;
+   elemen DOM pratinjau saja, tidak pernah digambar ke PiP. */
+function sembunyikanLoupe(){
+  var loupe=$("#loupeSeret");
+  if(loupe)loupe.classList.remove("tampil");
+}
+function perbaruiLoupe(ev){
+  if(!seretAktif)return;
+  var loupe=$("#loupeSeret"),cv=$("#loupeCanvas");
+  if(!loupe||!cv)return;
+  var ukuran=148,zoom=2.6;
+  /* posisi: di atas jari; kalau dekat tepi atas layar, pindah ke bawah jari */
+  var cx=jepit(ev.clientX,ukuran/2+8,window.innerWidth-ukuran/2-8);
+  var cy=ev.clientY-ukuran/2-52;
+  if(cy<ukuran/2+8)cy=ev.clientY+ukuran/2+52;
+  loupe.style.left=(cx-ukuran/2)+"px";
+  loupe.style.top=(cy-ukuran/2)+"px";
+  loupe.classList.add("tampil");
+  var c=cv.getContext("2d"),S=cv.width;
+  var rect=seretAktif.rect,k=state.kal;
+  var nama=seretAktif.el.dataset.obj,o=OBJEK_SERET[nama];
+  var pusatXPersen=k[o.x];
+  var pusatYPersen=o.h?k[o.y]:k[o.y]+tinggiMulutPersen()*0.18;
+  /* skala: piksel loupe per piksel layar pratinjau */
+  var skala=S/ukuran*zoom;
+  function keLoupeX(persen){return S/2+(persen-pusatXPersen)/100*rect.width*skala}
+  function keLoupeY(persen){return S/2+(persen-pusatYPersen)/100*rect.height*skala}
+  c.clearRect(0,0,S,S);
+  var latar=c.createLinearGradient(0,0,0,S);
+  latar.addColorStop(0,"#122036");latar.addColorStop(1,"#05080f");
+  c.fillStyle=latar;c.fillRect(0,0,S,S);
+  var im=customImgObj;
+  if(im&&im.complete&&im.naturalWidth){
+    var sumberW=ukuran/zoom/rect.width*im.naturalWidth;
+    var sumberH=ukuran/zoom/rect.height*im.naturalHeight;
+    var sx=pusatXPersen/100*im.naturalWidth-sumberW/2;
+    var sy=pusatYPersen/100*im.naturalHeight-sumberH/2;
+    c.drawImage(im,sx,sy,sumberW,sumberH,0,0,S,S);
+  }
+  /* tambalan + mulut + kelopak, supaya yang terlihat sama dengan stage */
+  if(k.tutupMulutAsli){
+    var tSkala=(k.tambalUkuran||130)/100;
+    c.save();
+    c.translate(keLoupeX(k.mouthX),keLoupeY(k.mouthY+tinggiMulutPersen()*0.18));
+    c.rotate((k.mouthRot||0)*Math.PI/180);
+    var trx=k.mouthW*tSkala/200*rect.width*skala;
+    var try_=tinggiMulutPersen()*1.18*tSkala/200*rect.height*skala;
+    var gradT=c.createRadialGradient(0,0,1,0,0,Math.max(trx,try_));
+    gradT.addColorStop(0,hexKeRgba(k.warnaTambal,1));
+    gradT.addColorStop(0.68,hexKeRgba(k.warnaTambal,0.92));
+    gradT.addColorStop(1,hexKeRgba(k.warnaTambal,0));
+    c.fillStyle=gradT;c.beginPath();c.ellipse(0,0,trx,try_,0,0,7);c.fill();
+    c.restore();
+  }
+  /* mulut setengah terbuka selama mode atur */
+  c.save();
+  c.translate(keLoupeX(k.mouthX),keLoupeY(k.mouthY+tinggiMulutPersen()*0.18));
+  c.rotate((k.mouthRot||0)*Math.PI/180);
+  c.fillStyle=hexKeRgba(k.warnaRongga,0.95);
+  c.beginPath();
+  c.ellipse(0,0,Math.max(2,k.mouthW/200*rect.width*skala*0.92),
+    Math.max(1.5,tinggiMulutPersen()/200*rect.height*skala*0.62),0,0,7);
+  c.fill();
+  c.strokeStyle=hexKeRgba(k.warnaBibir,0.9);c.lineWidth=2;c.stroke();
+  c.restore();
+  /* kelopak setengah turun */
+  [["eyeLX","eyeLY","eyeLW","eyeLH","eyeLRot"],["eyeRX","eyeRY","eyeRW","eyeRH","eyeRRot"]]
+  .forEach(function(m){
+    c.save();
+    c.translate(keLoupeX(k[m[0]]),keLoupeY(k[m[1]]));
+    c.rotate((k[m[4]]||0)*Math.PI/180);
+    c.fillStyle=hexKeRgba(k.warnaKelopak,0.88);
+    c.beginPath();
+    c.ellipse(0,-k[m[3]]/200*rect.height*skala*0.28,
+      Math.max(2,k[m[2]]/200*rect.width*skala),
+      Math.max(1.5,k[m[3]]/200*rect.height*skala*0.72),0,0,7);
+    c.fill();c.restore();
+  });
+  /* outline objek: terpilih jelas, lain samar */
+  Object.keys(OBJEK_SERET).forEach(function(n){
+    var oo=OBJEK_SERET[n];
+    var cyP=oo.h?k[oo.y]:k[oo.y]+tinggiMulutPersen()*0.18;
+    var hh=oo.h?k[oo.h]:tinggiMulutPersen();
+    c.save();
+    c.translate(keLoupeX(k[oo.x]),keLoupeY(cyP));
+    c.rotate((k[oo.rot]||0)*Math.PI/180);
+    c.strokeStyle=n===nama?(n==="mulut"?"#ffc94d":"#b8e62e"):"rgba(255,255,255,.45)";
+    c.lineWidth=n===nama?3:1.5;
+    c.setLineDash([7,5]);
+    c.beginPath();
+    c.ellipse(0,0,Math.max(3,k[oo.w]/200*rect.width*skala),
+      Math.max(2.5,hh/200*rect.height*skala),0,0,7);
+    c.stroke();c.restore();
+  });
+}
 function mulaiSeret(el,ev,jenis,peganganEl){
   if(!state.modeAtur||!state.customOn)return;
   ev.preventDefault();ev.stopPropagation();
   var rect=$("#charTilt").getBoundingClientRect();
   if(!rect.width||!rect.height)return;
-  if(!jenis){
-    /* objek bisa tumpang tindih: yang diseret adalah yang pusatnya
-       paling dekat dengan jari, bukan sekadar yang paling atas */
-    var terdekat=el,jarakTerdekat=Infinity;
-    $$(".obj-seret").forEach(function(lain){
-      var r=lain.getBoundingClientRect();
-      var d=Math.hypot(ev.clientX-(r.left+r.width/2),ev.clientY-(r.top+r.height/2));
-      if(d<jarakTerdekat){jarakTerdekat=d;terdekat=lain}
-    });
-    el=terdekat;
+  /* Ketuk objek yang belum terpilih = memilihnya saja (tidak langsung
+     menyeret), supaya tidak ada objek yang ketarik tidak sengaja.
+     Objek terkunci hanya bisa dipilih, tidak bisa digeser sama sekali. */
+  if(el.dataset.obj!==state.objTerpilih){
+    pilihObjek(el.dataset.obj);
+    return;
   }
+  if(objekTerkunci(el.dataset.obj))return;
   var o=OBJEK_SERET[el.dataset.obj];
   var kotak=el.getBoundingClientRect();
   var pusatX=kotak.left+kotak.width/2,pusatY=kotak.top+kotak.height/2;
@@ -2005,6 +2293,8 @@ function mulaiSeret(el,ev,jenis,peganganEl){
     sudutJari0:Math.atan2(ev.clientY-pusatY,ev.clientX-pusatX)*180/Math.PI};
   try{el.setPointerCapture(ev.pointerId)}catch(e){}
   el.classList.add("sedang-diseret");
+  document.body.classList.add("sedang-seret-objek");
+  if(peganganEl&&seretAktif.mode==="ukuran")peganganEl.classList.add("sedang-dipakai");
   if(seretAktif.mode==="putar"){
     if(peganganEl)peganganEl.classList.add("sedang-diputar");
     var lencana=lencanaDerajat(el.dataset.obj);
@@ -2013,6 +2303,7 @@ function mulaiSeret(el,ev,jenis,peganganEl){
       lencana.classList.add("tampil");
     }
   }
+  perbaruiLoupe(ev);
 }
 function gerakSeret(ev){
   if(!seretAktif||ev.pointerId!==seretAktif.id)return;
@@ -2048,14 +2339,17 @@ function gerakSeret(ev){
   terapkanKalibrasi();
   segarkanKontrolKal();
   simpanKalibrasi();
+  perbaruiLoupe(ev);
 }
 function selesaiSeret(ev){
   if(!seretAktif||(ev&&ev.pointerId!==seretAktif.id))return;
   seretAktif.el.classList.remove("sedang-diseret");
-  if(seretAktif.peganganEl)seretAktif.peganganEl.classList.remove("sedang-diputar");
+  if(seretAktif.peganganEl)seretAktif.peganganEl.classList.remove("sedang-diputar","sedang-dipakai");
   var lencana=lencanaDerajat(seretAktif.el.dataset.obj);
   if(lencana)lencana.classList.remove("tampil");
   seretAktif=null;
+  document.body.classList.remove("sedang-seret-objek");
+  sembunyikanLoupe();
   simpanKalibrasi();
   terapkanKalibrasi();
 }
@@ -2064,9 +2358,11 @@ $$(".obj-seret").forEach(function(el){
   el.addEventListener("pointermove",gerakSeret);
   el.addEventListener("pointerup",selesaiSeret);
   el.addEventListener("pointercancel",selesaiSeret);
+  el.addEventListener("focus",function(){if(state.modeAtur)pilihObjek(el.dataset.obj)});
   /* keyboard: panah memindah, +/- mengubah lebar, koma/titik memiringkan (Shift = langkah besar) */
   el.addEventListener("keydown",function(ev){
     if(!state.modeAtur||!state.customOn)return;
+    if(objekTerkunci(el.dataset.obj))return; /* terkunci: keyboard pun tidak menggeser */
     var o=OBJEK_SERET[el.dataset.obj];
     var langkah=ev.shiftKey?2:0.5,berubah=true;
     if(ev.key==="ArrowLeft")state.kal[o.x]=jepit(state.kal[o.x]-langkah,2,98);
@@ -2086,17 +2382,10 @@ $$(".obj-seret").forEach(function(el){
 });
 $$(".drag-layer .ubah-ukuran, .drag-layer .putar-obj").forEach(function(el){
   el.addEventListener("pointerdown",function(ev){
-    /* pegangan bisa tumpang tindih (mis. pegangan putar mata kiri dekat
-       badan mata kanan): yang dipakai adalah pegangan yang pusatnya
-       paling dekat dengan jari, apa pun jenisnya */
-    var terdekat=el,jarakTerdekat=Infinity;
-    $$(".drag-layer .ubah-ukuran, .drag-layer .putar-obj").forEach(function(lain){
-      var r=lain.getBoundingClientRect();
-      var d=Math.hypot(ev.clientX-(r.left+r.width/2),ev.clientY-(r.top+r.height/2));
-      if(d<jarakTerdekat){jarakTerdekat=d;terdekat=lain}
-    });
-    var target=document.querySelector('.obj-seret[data-obj="'+terdekat.dataset.obj+'"]');
-    mulaiSeret(target,ev,terdekat.classList.contains("putar-obj")?"putar":true,terdekat);
+    /* pegangan hanya tampil untuk objek terpilih yang tidak terkunci,
+       jadi pegangan yang disentuh pasti milik objek itu */
+    var target=document.querySelector('.obj-seret[data-obj="'+el.dataset.obj+'"]');
+    mulaiSeret(target,ev,el.classList.contains("putar-obj")?"putar":true,el);
   });
   el.addEventListener("pointermove",gerakSeret);
   el.addEventListener("pointerup",selesaiSeret);
@@ -2151,6 +2440,25 @@ function gambarWajahKalibrasiPip(c,r,tilt){
       }
       c.restore();
     });
+  }
+  /* tambalan penutup mulut asli: sama seperti stage, di belakang mulut
+     overlay dan tetap tampil saat mulut tertutup (karakter tanpa mulut
+     saat diam, mulut ngomong muncul saat bicara) */
+  if(k.tutupMulutAsli){
+    var tSkalaP=(k.tambalUkuran||130)/100;
+    var tmx=r.x+r.w*k.mouthX/100;
+    var tmy=r.y+r.h*(k.mouthY+tinggiMulutPersen()*0.18)/100;
+    var trxP=r.w*k.mouthW/200*tSkalaP;
+    var tryP=r.h*tinggiMulutPersen()*1.18/200*tSkalaP;
+    c.save();c.translate(tmx,tmy);c.rotate((k.mouthRot||0)*Math.PI/180);
+    c.scale(1,Math.max(0.12,tryP/Math.max(1,trxP)));
+    var gradTP=c.createRadialGradient(0,0,1,0,0,Math.max(1,trxP));
+    gradTP.addColorStop(0,hexKeRgba(campurWarna(k.warnaTambal,"#ffffff",0.14),1));
+    gradTP.addColorStop(0.52,hexKeRgba(k.warnaTambal,1));
+    gradTP.addColorStop(0.72,hexKeRgba(k.warnaTambal,0.85));
+    gradTP.addColorStop(1,hexKeRgba(k.warnaTambal,0));
+    c.fillStyle=gradTP;c.beginPath();c.arc(0,0,Math.max(1,trxP),0,7);c.fill();
+    c.restore();
   }
   var openAmt=state.openAmt;
   if(openAmt>0.02){
@@ -2482,9 +2790,18 @@ window.awokOverlay={tampilan:function(){return{layar:state.tampilan.layar,bg:sta
   tesMulut:function(){state.simLevel=null;state.testUntil=performance.now()+2600},
   /* karakter sendiri: status, kalibrasi, dan pemasangan untuk pengujian */
   karakterSendiri:function(){return{aktif:state.customOn,aspect:state.customAspect,
-    modeAtur:state.modeAtur,
+    modeAtur:state.modeAtur,objTerpilih:state.objTerpilih,
+    kunci:{mataKiri:objekTerkunci("mataKiri"),mataKanan:objekTerkunci("mataKanan"),
+      mulut:objekTerkunci("mulut")},
+    loupeTampil:$("#loupeSeret").classList.contains("tampil"),
+    sedangSeret:document.body.classList.contains("sedang-seret-objek"),
+    tambalTampil:$("#tambalMulut").style.display==="block",
     kalibrasi:Object.assign({},state.kal),
     panduanTampil:$("#guideOv").classList.contains("tampil")}},
+  pilihObjek:function(nama){pilihObjek(nama);return state.objTerpilih},
+  kunciObjek:function(nama,terkunci){
+    aturKunciObjek(nama,terkunci===undefined?!objekTerkunci(nama):!!terkunci);
+    return objekTerkunci(nama)},
   modeAturPosisi:function(masuk){setModeAtur(masuk===undefined?!state.modeAtur:!!masuk);
     return state.modeAtur},
   aturKalibrasi:function(obj){
