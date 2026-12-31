@@ -151,10 +151,10 @@ body.clean .marquee{top:10px}
 @media(max-width:520px){.mic-actions{grid-template-columns:1fr}}
 
 #popText{position:absolute;z-index:9;left:50%;top:34%;transform:translate(-50%,-50%) scale(.4) rotate(-6deg);
-  font-family:"Archivo Black",sans-serif;font-size:clamp(38px,11vw,76px);color:var(--amber);
+  font-family:"Archivo Black",sans-serif;font-size:clamp(46px,13.5vw,96px);color:var(--amber);
   -webkit-text-stroke:2px #3a2400;text-shadow:0 5px 0 #b25e00,0 12px 28px rgba(0,0,0,.55);
   opacity:0;pointer-events:none;white-space:nowrap}
-#popText.tampil{animation:pop 1.9s cubic-bezier(.2,1.6,.4,1) forwards}
+#popText.tampil{animation:pop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-8deg)}
  14%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}
  24%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
@@ -265,6 +265,15 @@ body.clean .name-badge{bottom:66px}
 #btnVoice{width:100%;padding:14px;font-size:15.5px;background:var(--lime);color:#17300c}
 #btnVoice.off{background:var(--panel);color:var(--muted);border:2px solid var(--line)}
 #btnVoice:disabled{opacity:.55;cursor:not-allowed}
+#btnTesEfekSuara{width:100%;margin-top:8px;padding:13px;font-size:15px;background:#fff;color:#12301f}
+.voice-diag{background:#060f1e;border:1.5px dashed #3b82f6;border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:13.5px;line-height:1.65}
+.voice-diag .diag-judul{font-weight:800;color:#fff;margin:0 0 6px;font-size:14px}
+.voice-diag dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.voice-diag dt{color:var(--muted);font-weight:700;white-space:nowrap}
+.voice-diag dd{margin:0;font-weight:800;color:var(--text);overflow-wrap:anywhere}
+.voice-diag dd.buruk{color:#ffb3ab}
+.voice-diag dd.bagus{color:#86efac}
+.voice-diag .diag-note{color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.55}
 .split-btn{width:100%;margin-top:10px;padding:14px;font-size:15.5px;background:#fff;color:#12301f}
 
 /* mode split-screen manual: strip bawah, tombol reaksi besar satu jempol */
@@ -389,16 +398,29 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
         <p class="vb-judul">🎙 Perintah suara — pengganti tombol saat PiP</p>
         <p>Betul, saat karakter <b>melayang (PiP)</b> di atas chess.com, halaman ini tidak tampil layar penuh dan tombol <b>SKAK! / BRILLIANT! / GG!</b> memang <b>tidak bisa diketuk</b>. Solusinya: ucapkan kata pemicunya, reaksinya muncul di jendela melayang. Aktifkan mikrofon dulu (kartu 3), lalu nyalakan perintah suara ini.</p>
         <div class="kata-pemicu" aria-label="Kata pemicu perintah suara">
-          <span>“skak” <i>→ SKAK!</i></span>
-          <span>“skakmat” <i>→ SKAKMAT!</i></span>
+          <span>“skak / sak” <i>→ SKAK!</i></span>
+          <span>“skakmat / sekak mat” <i>→ SKAKMAT!</i></span>
           <span>“brilian” <i>→ BRILLIANT!</i></span>
           <span>“blunder” <i>→ BLUNDER!</i></span>
-          <span>“gg / good game” <i>→ GG!</i></span>
+          <span>“gg / ge ge / good game” <i>→ GG!</i></span>
           <span>“hati / love” <i>→ ♥</i></span>
         </div>
         <p>Perintah suara hanya menyala kalau kamu sendiri menekan tombol di bawah — tidak otomatis. Perlu diketahui: pengenalan suara di Chrome dapat mengirim suaramu ke layanan transkripsi Google untuk diubah jadi teks kata pemicu. Gerakan mulut dari mikrofon diproses lokal di HP dan tidak butuh itu; kalau tidak nyaman, pakai mode split-screen untuk tombol fisik.</p>
         <button id="btnVoice" type="button" aria-pressed="false">Nyalakan Perintah Suara</button>
+        <button id="btnTesEfekSuara" type="button">Tes efek perintah suara (simulasi “brilian”)</button>
         <p id="voiceStatus" role="status">Memeriksa dukungan perintah suara di browser ini…</p>
+        <div class="voice-diag" id="voiceDiag" aria-label="Diagnosis perintah suara">
+          <p class="diag-judul">Diagnosis perintah suara — screenshot kotak ini kalau efek belum muncul</p>
+          <dl>
+            <dt>Status recognition</dt><dd id="vDiagStatus">mati</dd>
+            <dt>Transkrip terakhir</dt><dd id="vDiagTranskrip">— belum ada kata yang tertangkap</dd>
+            <dt>Kata pemicu cocok</dt><dd id="vDiagCocok">— belum ada</dd>
+            <dt>Efek terakhir</dt><dd id="vDiagEfek">— belum ada</dd>
+            <dt>Error terakhir</dt><dd id="vDiagError">— belum ada</dd>
+            <dt>Restart otomatis</dt><dd id="vDiagRestart">0×</dd>
+          </dl>
+          <p class="diag-note">Cara membaca: ucapkan “brilian” lalu lihat <b>Transkrip terakhir</b> — itu kata persis yang ditangkap Chrome. Kalau transkrip kosong padahal status “mendengarkan”, Chrome belum menangkap kata (cek error-nya). Kalau transkrip ada tapi tidak cocok, ucapkan kata pemicunya lebih jelas/terpisah. Tombol <b>Tes efek</b> di atas mensimulasikan kata “brilian” tanpa suara: kalau efek BRILLIANT! muncul dari tombol itu, jalur efek sehat dan masalahnya di pengenalan kata.</p>
+        </div>
       </div>
       <button class="split-btn" id="btnSplit" type="button">Mode Split-Screen — tombol reaksi besar</button>
       <p class="status">Mau tombol fisik tetap bisa diketuk? Pakai <b>split-screen</b>: chess.com di atas, strip overlay ini di bawah dengan tombol reaksi besar satu jempol (panduan MIUI di kartu 7). Atau <b>Jendela Mengambang MIUI</b> yang interaktif. PiP paling ringkas, tapi reaksinya lewat perintah suara.</p>
@@ -563,7 +585,7 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
       <ol class="langkah">
         <li>Sekali saja, aktifkan izin PiP Chrome: <b>Setelan → Perlindungan privasi → Izin khusus → Picture-in-picture → Chrome → izinkan</b>. Kalau menunya beda, cari “Picture-in-picture” di kolom pencarian Setelan.</li>
         <li>Buka halaman ini di <b>Chrome</b>, tekan <b>Aktifkan Mikrofon</b> (kartu 3) dan tes bicara sampai meter bergerak serta mulut karakter membuka.</li>
-        <li>Tekan <b>Melayangkan Karakter</b>, lalu nyalakan <b>Perintah Suara</b> di kartu 1.</li>
+        <li>Nyalakan <b>Perintah Suara</b> di kartu 1 dan tes dulu di halaman ini: ucapkan “brilian”, pastikan efeknya muncul dan kotak <b>Diagnosis perintah suara</b> mencatat transkrip + efeknya. Baru tekan <b>Melayangkan Karakter</b>.</li>
         <li>Pindah ke tab <b>chess.com</b>, geser jendela karakter ke pojok yang tidak menutupi papan dan jam. <b>Catatan:</b> di mode PiP halaman overlay tidak layar penuh, jadi tombol SKAK!/BRILLIANT!/GG! tidak bisa diketuk — ucapkan saja “skak”, “skakmat”, “brilian”, “blunder”, atau “gg”, efeknya tampil di jendela melayang. Suara keras/tawamu juga mengubah ekspresi otomatis.</li>
         <li>Mulai live TikTok (langkah “Mulai live” di bawah), lalu kembali ke chess.com dan main seperti biasa.</li>
       </ol>
@@ -690,7 +712,7 @@ function pop(text,color){
   popText.textContent=text; popText.style.color=color||"#ffc94d";
   popText.classList.remove("tampil"); void popText.offsetWidth; popText.classList.add("tampil");
   state.popText=text; state.popColor=color||"#ffc94d";
-  state.popStart=performance.now(); state.popUntil=state.popStart+1900;
+  state.popStart=performance.now(); state.popUntil=state.popStart+2600;
 }
 $("#btnMeriah").addEventListener("click",function(){state.meriah=!state.meriah;this.setAttribute("aria-pressed",state.meriah?"true":"false");this.textContent=state.meriah?"Efek meriah: nyala":"Efek meriah: mati (hemat)";if(state.meriah)spawnParticles("confetti",24)});
 $$("[data-efek]").forEach(function(b){b.addEventListener("click",function(){
@@ -709,7 +731,7 @@ var REAKSI={
 };
 function reaksi(name){var r=REAKSI[name];if(!r)return;
   setExpr(r.expr,true); bubble.textContent=r.bubble; $("#bubbleInput").value=r.bubble; showBubble();
-  pop(r.text,r.color); spawnParticles(r.efek,30);
+  pop(r.text,r.color); spawnParticles(r.efek,44);
   if(r.efek==="kilat"){var f=$("#flash");f.classList.remove("nyala");void f.offsetWidth;f.classList.add("nyala")}
 }
 $$("[data-reaksi]").forEach(function(b){b.addEventListener("click",function(){reaksi(b.dataset.reaksi)})});
@@ -717,8 +739,29 @@ $$("[data-reaksi]").forEach(function(b){b.addEventListener("click",function(){re
 /* ---------- perintah suara hands-free (pengganti tombol saat PiP) ---------- */
 var SRKonstruktor=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 var recognition=null,voiceOn=false,voiceRestartTimer=null,voiceErrorBeruntun=0,voiceDimatikanManual=false;
+var recognitionJalan=false,voiceRestartCount=0,voiceMulaiPada=0;
 var reaksiTerakhir={},transkripTerakhir="";
+/* Diagnosis perintah suara yang selalu terlihat di panel, supaya pengguna
+   bisa melihat kata persis yang ditangkap Chrome (dan screenshot-nya). */
+var vDiag={status:"mati",statusCls:"",transkrip:"",transkripJenis:"",cocok:"",efek:"",efekJam:"",error:"",restart:0};
+function jamSekarang(){return new Date().toLocaleTimeString("id-ID",{hour12:false})}
+function perbaruiDiagVoice(){
+  var st=$("#vDiagStatus"),tr=$("#vDiagTranskrip"),co=$("#vDiagCocok"),
+      ef=$("#vDiagEfek"),er=$("#vDiagError"),rs=$("#vDiagRestart");
+  if(!st)return;
+  st.textContent=vDiag.status;st.className=vDiag.statusCls||"";
+  tr.textContent=vDiag.transkrip?("“"+vDiag.transkrip+"”"+(vDiag.transkripJenis?" ("+vDiag.transkripJenis+")":"")):"— belum ada kata yang tertangkap";
+  co.textContent=vDiag.cocok||"— belum ada";
+  co.className=vDiag.cocok?"bagus":"";
+  ef.textContent=vDiag.efek?(vDiag.efek+" — "+vDiag.efekJam):"— belum ada";
+  ef.className=vDiag.efek?"bagus":"";
+  er.textContent=vDiag.error||"— belum ada";
+  er.className=vDiag.error?"buruk":"";
+  rs.textContent=vDiag.restart+"×";
+}
+function setStatusVoice(status,cls){vDiag.status=status;vDiag.statusCls=cls||"";perbaruiDiagVoice()}
 function voiceMsg(html){var el=$("#voiceStatus");if(el)el.innerHTML=html}
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function perbaruiTombolVoice(){
   var b=$("#btnVoice");if(!b)return;
   b.disabled=!SRKonstruktor;
@@ -730,84 +773,157 @@ function perbaruiTombolVoice(){
 /* Kata pemicu -> reaksi yang sama persis dengan tombolnya.
    Urutan penting: skakmat dicek sebelum skak. */
 var KATA_PEMICU=[
-  {pola:/\b(skakmat|skak mat|sekakmat|checkmate|check mate)\b/,aksi:function(){reaksi("mate")},nama:"SKAKMAT!"},
-  {pola:/\b(brilliant|brilian|briliant|brilyan)\b/,aksi:function(){reaksi("brilliant")},nama:"BRILLIANT!"},
-  {pola:/\b(blunder|belunder)\b/,aksi:function(){reaksi("blunder")},nama:"BLUNDER!"},
-  {pola:/\b(skak|sekak|check)\b/,aksi:function(){reaksi("skak")},nama:"SKAK!"},
-  {pola:/\b(gg|good game|ji ji|jiji)\b/,aksi:function(){reaksi("gg")},nama:"GG!"},
-  {pola:/\b(hati|love)\b/,aksi:function(){setExpr("senang",true,true);spawnParticles("hati",26)},nama:"♥ hati"}
+  {pola:/\b(skakmat|skak mat|sekakmat|sekak mat|sakmat|sak mat|checkmate|check mate|cekmat)\b/,aksi:function(){reaksi("mate")},nama:"SKAKMAT!"},
+  {pola:/\b(brilliant|brillian|brilian|briliant|brilyan|bril)\b/,aksi:function(){reaksi("brilliant")},nama:"BRILLIANT!"},
+  {pola:/\b(blunder|belunder|blonder|blander)\b/,aksi:function(){reaksi("blunder")},nama:"BLUNDER!"},
+  {pola:/\b(skak|sekak|sak|check)\b/,aksi:function(){reaksi("skak")},nama:"SKAK!"},
+  {pola:/\b(gg|ge ge|gege|ji ji|jiji|good game)\b/,aksi:function(){reaksi("gg")},nama:"GG!"},
+  {pola:/\b(hati|love)\b/,aksi:function(){setExpr("senang",true,true);spawnParticles("hati",34)},nama:"♥ hati"}
 ];
-function prosesPerintahSuara(teks){
-  var bersih=String(teks||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function normalisasiTranskrip(teks){
+  return String(teks||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+}
+/* jenis: "interim" | "final" | "simulasi". Efek dipicu dari interim juga
+   supaya responsif; cooldown per kata mencegah picu ganda interim+final.
+   opsi.sembunyiTranskrip dipakai untuk alternatif transkrip ke-2/3 supaya
+   panel tetap menampilkan transkrip utama Chrome. opsi.paksa melewati
+   cooldown (tombol tes). */
+function prosesPerintahSuara(teks,jenis,opsi){
+  opsi=opsi||{};
+  var bersih=normalisasiTranskrip(teks);
   if(!bersih)return null;
-  transkripTerakhir=bersih;
+  if(!opsi.sembunyiTranskrip){
+    transkripTerakhir=bersih;
+    vDiag.transkrip=bersih;
+    vDiag.transkripJenis=jenis||"final";
+    perbaruiDiagVoice();
+  }
   for(var i=0;i<KATA_PEMICU.length;i++){
     var k=KATA_PEMICU[i];
     if(k.pola.test(bersih)){
       var sekarang=performance.now();
-      if(reaksiTerakhir[k.nama]&&sekarang-reaksiTerakhir[k.nama]<2600)return k.nama; /* anti dobel interim+final */
+      vDiag.cocok=k.nama+" dari “"+bersih+"”";
+      if(!opsi.paksa&&reaksiTerakhir[k.nama]&&sekarang-reaksiTerakhir[k.nama]<2600){
+        perbaruiDiagVoice();
+        return k.nama; /* sudah dipicu barusan (interim) — jangan dobel */
+      }
       reaksiTerakhir[k.nama]=sekarang;
       k.aksi();
-      voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Terdengar: “"+bersih+"” → <b>"+k.nama+"</b>");
+      vDiag.efek=k.nama;vDiag.efekJam=jamSekarang();
+      perbaruiDiagVoice();
+      voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Terdengar: “"+escapeHtml(bersih)+"” → <b>"+k.nama+"</b> (efek tampil di karakter &amp; jendela PiP).");
       return k.nama;
     }
   }
+  if(!opsi.sembunyiTranskrip&&jenis!=="interim"){
+    voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Terdengar: “"+escapeHtml(bersih)+"” — belum ada kata pemicu. Ucapkan <b>skak</b>, <b>skakmat</b>, <b>brilian</b>, <b>blunder</b>, <b>gg</b>, atau <b>hati</b> dengan jelas.");
+  }
   return null;
+}
+function jadwalRestartRecognition(jeda){
+  if(!voiceOn)return;
+  clearTimeout(voiceRestartTimer);
+  voiceRestartTimer=setTimeout(function(){
+    if(voiceOn&&!recognition){
+      voiceRestartCount++;vDiag.restart=voiceRestartCount;perbaruiDiagVoice();
+      mulaiRecognition();
+    }
+  },jeda);
 }
 function mulaiRecognition(){
   if(!SRKonstruktor||recognition)return;
   try{
     recognition=new SRKonstruktor();
     recognition.lang="id-ID";
-    recognition.continuous=true;
+    /* Chrome Android: continuous=true sering berhenti diam-diam / tidak
+       memberi hasil. Sesi pendek + restart otomatis jauh lebih andal di HP,
+       dan berjalan bersamaan dengan mic mulut (getUserMedia). */
+    recognition.continuous=!/Android/i.test(navigator.userAgent||"");
     recognition.interimResults=true;
     recognition.maxAlternatives=3;
+    voiceMulaiPada=performance.now();
+    recognition.onstart=function(){
+      recognitionJalan=true;
+      setStatusVoice("mendengarkan — ucapkan kata pemicu","bagus");
+    };
+    recognition.onaudiostart=function(){
+      recognitionJalan=true;
+      setStatusVoice("mendengarkan — audio masuk","bagus");
+    };
     recognition.onresult=function(ev){
       voiceErrorBeruntun=0;
       for(var i=ev.resultIndex;i<ev.results.length;i++){
         var hasil=ev.results[i];
+        var jenis=hasil.isFinal?"final":"interim";
+        /* Efek dipicu dari interim maupun final. Transkrip utama selalu
+           ditampilkan di panel; alternatif lain ikut dicoba mencocokkan. */
+        var cocok=null;
         for(var j=0;j<hasil.length;j++){
-          if(prosesPerintahSuara(hasil[j].transcript))break;
+          cocok=prosesPerintahSuara(hasil[j].transcript,jenis,{sembunyiTranskrip:j>0});
+          if(cocok)break;
         }
-        if(!hasil.isFinal&&hasil[0]&&hasil[0].transcript){
-          var dengar=hasil[0].transcript.trim();
-          if(dengar)voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Mendengar: “"+dengar.replace(/</g,"&lt;")+"” — ucapkan skak / skakmat / brilian / blunder / gg.");
+        if(!cocok&&jenis==="interim"&&hasil[0]&&hasil[0].transcript.trim()){
+          voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Mendengar: “"+escapeHtml(hasil[0].transcript.trim())+"” — ucapkan skak / skakmat / brilian / blunder / gg.");
         }
       }
     };
     recognition.onerror=function(ev){
       var err=ev&&ev.error?ev.error:"tidak diketahui";
+      vDiag.error=err+" ("+jamSekarang()+")";
       if(err==="not-allowed"||err==="service-not-allowed"){
-        voiceOn=false;perbaruiTombolVoice();
-        voiceMsg("<span class=\"buruk\"><b>Izin mikrofon untuk perintah suara ditolak.</b></span> Aktifkan mikrofon di kartu 3 dan izinkan saat Chrome bertanya, lalu nyalakan lagi. Mulut karakter tetap jalan dari mikrofon.");
+        voiceOn=false;recognitionJalan=false;perbaruiTombolVoice();
+        setStatusVoice("error: "+err+" — izin ditolak","buruk");
+        voiceMsg("<span class=\"buruk\"><b>Izin mikrofon untuk perintah suara ditolak</b></span> (error: "+escapeHtml(err)+"). Aktifkan mikrofon di kartu 3 dan izinkan saat Chrome bertanya, lalu nyalakan lagi. Mulut karakter tetap jalan dari mikrofon.");
       }else if(err==="no-speech"||err==="aborted"){
-        /* wajar saat diam — akan restart sendiri di onend */
+        /* Wajar saat diam / halaman kehilangan fokus — restart di onend. */
+        setStatusVoice("berhenti ("+err+") — menyalakan ulang…","");
       }else{
+        /* network / audio-capture / lainnya: tampilkan error aslinya,
+           restart dengan jeda membesar, berhenti setelah gagal beruntun. */
         voiceErrorBeruntun++;
-        if(voiceErrorBeruntun>=4){
-          voiceOn=false;perbaruiTombolVoice();
-          voiceMsg("<span class=\"buruk\"><b>Perintah suara berhenti</b></span> (error: "+err+"). Coba nyalakan lagi; kalau tetap gagal, pakai mode split-screen untuk tombol fisik. Gerakan mulut dari mikrofon tidak terpengaruh.");
+        setStatusVoice("error: "+err+" — mencoba lagi ("+voiceErrorBeruntun+"/8)","buruk");
+        voiceMsg("<span class=\"buruk\"><b>Perintah suara error: "+escapeHtml(err)+".</b></span> "+(err==="network"?"Pengenalan suara Chrome butuh internet — cek koneksi HP.":err==="audio-capture"?"Mikrofon sedang dipakai aplikasi lain (mis. TikTok).":"")+" Mencoba menyalakan ulang otomatis; gerakan mulut dari mikrofon tidak terpengaruh.");
+        if(voiceErrorBeruntun>=8){
+          voiceOn=false;recognitionJalan=false;perbaruiTombolVoice();
+          setStatusVoice("berhenti — error beruntun: "+err,"buruk");
+          voiceMsg("<span class=\"buruk\"><b>Perintah suara berhenti</b></span> setelah error beruntun (terakhir: "+escapeHtml(err)+"). Screenshot kotak Diagnosis perintah suara, lalu coba nyalakan lagi; kalau tetap gagal, pakai mode split-screen untuk tombol fisik.");
         }
       }
+      perbaruiDiagVoice();
     };
     recognition.onend=function(){
-      recognition=null;
+      recognition=null;recognitionJalan=false;
       if(voiceOn){
-        clearTimeout(voiceRestartTimer);
-        voiceRestartTimer=setTimeout(mulaiRecognition,450);
+        /* Sesi pendek di Android memang berakhir tiap ucapan/diam —
+           langsung nyalakan lagi supaya kata berikutnya tertangkap. */
+        var hidupLama=performance.now()-voiceMulaiPada;
+        if(hidupLama>4000)voiceErrorBeruntun=0;
+        if(document.visibilityState==="hidden"){
+          setStatusVoice("halaman tidak fokus (PiP/tab lain) — akan menyala lagi saat kembali","");
+        }else{
+          setStatusVoice("menyalakan ulang…","");
+        }
+        jadwalRestartRecognition(voiceErrorBeruntun?Math.min(3000,500*voiceErrorBeruntun):300);
+      }else{
+        setStatusVoice("mati","");
       }
     };
     recognition.start();
-    voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Ucapkan “skak”, “skakmat”, “brilian”, “blunder”, “gg”, atau “hati” — reaksinya tampil juga di jendela PiP melayang.");
+    setStatusVoice("menyalakan…","");
+    voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Ucapkan “skak”, “skakmat”, “brilian”, “blunder”, “gg”, atau “hati” — reaksinya tampil juga di jendela PiP melayang. Kata yang ditangkap Chrome muncul di kotak Diagnosis di bawah.");
   }catch(e){
-    recognition=null;
+    recognition=null;recognitionJalan=false;
+    vDiag.error="gagal dimulai: "+((e&&e.name)||"Error")+" ("+jamSekarang()+")";
+    setStatusVoice("error: gagal dimulai","buruk");
     voiceMsg("<span class=\"buruk\"><b>Perintah suara gagal dimulai.</b></span> Coba lagi, atau pakai mode split-screen untuk tombol fisik.");
+    perbaruiDiagVoice();
   }
   perbaruiTombolVoice();
 }
 function hentikanRecognition(){
   clearTimeout(voiceRestartTimer);
   if(recognition){try{recognition.onend=null;recognition.stop()}catch(e){}recognition=null}
+  recognitionJalan=false;
 }
 $("#btnVoice").addEventListener("click",function(){
   if(!SRKonstruktor)return;
@@ -818,16 +934,42 @@ $("#btnVoice").addEventListener("click",function(){
     mulaiRecognition();
   }else{
     hentikanRecognition();
+    setStatusVoice("mati","");
     voiceMsg("Perintah suara mati. Nyalakan lagi kapan pun — terutama sebelum melayangkan karakter (PiP), karena tombol reaksi tidak bisa diketuk saat PiP.");
   }
   perbaruiTombolVoice();
 });
+/* Tes jalur efek tanpa suara: mensimulasikan transkrip "brilian" lewat
+   fungsi yang sama persis dengan hasil recognition. */
+$("#btnTesEfekSuara").addEventListener("click",function(){
+  prosesPerintahSuara("brilian","simulasi",{paksa:true});
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+/* Recognition bisa berhenti saat halaman tidak fokus / karakter melayang
+   (PiP) di atas tab chess.com. Saat kembali ke halaman ini, nyalakan lagi
+   otomatis dan tampilkan statusnya di panel. */
+function segarkanRecognitionSaatKembali(){
+  if(!voiceOn)return;
+  if(document.visibilityState!=="visible"){
+    setStatusVoice("halaman tidak fokus (PiP/tab lain) — akan menyala lagi saat kembali","");
+    return;
+  }
+  if(!recognition){
+    setStatusVoice("kembali ke halaman — menyalakan ulang…","");
+    jadwalRestartRecognition(250);
+  }
+}
+document.addEventListener("visibilitychange",segarkanRecognitionSaatKembali);
+window.addEventListener("focus",segarkanRecognitionSaatKembali);
+window.addEventListener("pageshow",segarkanRecognitionSaatKembali);
 if(!SRKonstruktor){
+  setStatusVoice("tidak didukung browser ini","buruk");
   voiceMsg("<span class=\"buruk\"><b>Browser ini tidak mendukung perintah suara</b></span> (SpeechRecognition tidak tersedia). Di Chrome Android terbaru biasanya tersedia. Alternatifnya: mode <b>split-screen</b> atau <b>Jendela Mengambang MIUI</b> supaya tombol reaksi tetap bisa diketuk. Gerakan mulut dari mikrofon tetap jalan.");
 }else{
-  voiceMsg("Perintah suara tersedia di browser ini. Aktifkan mikrofon (kartu 3), nyalakan perintah suara, lalu melayangkan karakter — reaksi cukup diucapkan.");
+  setStatusVoice("mati — tekan Nyalakan Perintah Suara","");
+  voiceMsg("Perintah suara tersedia di browser ini. Aktifkan mikrofon (kartu 3), nyalakan perintah suara, lalu ucapkan “brilian” untuk mengetes — kata yang ditangkap Chrome dan efeknya tercatat di kotak Diagnosis di bawah. Setelah terbukti jalan, baru melayangkan karakter (PiP).");
 }
-perbaruiTombolVoice();
+perbaruiTombolVoice();perbaruiDiagVoice();
 /* mode split-screen manual */
 $("#btnSplit").addEventListener("click",function(){
   document.body.classList.add("split-strip");mintaWakeLock();window.scrollTo(0,0);
@@ -1538,11 +1680,14 @@ function drawPip(t){ if(t-lastPip<33)return; lastPip=t;
   });
   /* teks pop reaksi di PiP, warna & animasi sama seperti di halaman */
   if(state.popText&&sekarangP<state.popUntil){
-    var pPop=(sekarangP-state.popStart)/1900;
-    var skalaPop=pPop<0.14?0.35+(pPop/0.14)*0.77:pPop<0.24?1.12-(pPop-0.14)/0.1*0.12:1;
-    var alphaPop=pPop>0.8?Math.max(0,1-(pPop-0.8)/0.2):1;
-    c.save();c.globalAlpha=alphaPop;c.translate(W/2,64);c.scale(skalaPop,skalaPop);c.rotate(-2*Math.PI/180);
-    c.textAlign="center";c.font="42px 'Archivo Black',sans-serif";
+    var pPop=(sekarangP-state.popStart)/2600;
+    var skalaPop=pPop<0.1?0.35+(pPop/0.1)*0.77:pPop<0.18?1.12-(pPop-0.1)/0.08*0.12:1;
+    var alphaPop=pPop>0.82?Math.max(0,1-(pPop-0.82)/0.18):1;
+    c.save();c.globalAlpha=alphaPop;c.translate(W/2,72);c.scale(skalaPop,skalaPop);c.rotate(-2*Math.PI/180);
+    c.textAlign="center";
+    var ukuranPop=58;c.font=ukuranPop+"px 'Archivo Black',sans-serif";
+    var lebarPop=c.measureText(state.popText).width;
+    if(lebarPop>W-24){ukuranPop=Math.floor(ukuranPop*(W-24)/lebarPop);c.font=ukuranPop+"px 'Archivo Black',sans-serif"}
     c.lineWidth=8;c.strokeStyle="#3a2400";c.strokeText(state.popText,0,14);
     c.fillStyle=state.popColor;c.fillText(state.popText,0,14);c.restore();
   }
@@ -1595,9 +1740,10 @@ window.awokOverlay={level:function(){return state.level},
   /* aturKedip(0..1) menahan kelopak untuk pengujian; aturKedip(null) melepas */
   aturKedip:function(v){state.blinkPaksa=(v===null||v===undefined)?null:Math.min(1,Math.max(0,v));if(state.blinkPaksa!==null)terapkanKedip(state.blinkPaksa)},
   kedipSekarang:function(){state.blinkPaksa=null;kedipMulai=0;kedipBerikutnya=performance.now()},
-  /* perintahSuara("skakmat") mensimulasikan transkrip pengenal suara */
-  perintahSuara:function(teks){return prosesPerintahSuara(teks)},
-  statusPerintahSuara:function(){return{ didukung:!!SRKonstruktor,aktif:voiceOn,transkripTerakhir:transkripTerakhir}},
+  /* perintahSuara("skakmat","interim"|"final") mensimulasikan transkrip */
+  perintahSuara:function(teks,jenis){return prosesPerintahSuara(teks,jenis||"final")},
+  statusPerintahSuara:function(){return{ didukung:!!SRKonstruktor,aktif:voiceOn,berjalan:recognitionJalan,transkripTerakhir:transkripTerakhir}},
+  diagPerintahSuara:function(){return JSON.parse(JSON.stringify(vDiag))},
   reaksi:function(nama){reaksi(nama)},
   partikelPip:function(){return pipParticles.length},
   tesMulut:function(){state.simLevel=null;state.testUntil=performance.now()+2600},
