@@ -134,9 +134,9 @@ body.clean .marquee{top:10px}
 #levelMentah{font-size:13px;font-weight:700;color:var(--muted);margin:8px 0 0;line-height:1.55;font-variant-numeric:tabular-nums}
 #levelMentah b{color:var(--text)}
 #levelMentah .ok{color:#86efac} #levelMentah .tunggu{color:var(--amber)}
-#voiceBadge{display:none;margin-top:10px;background:#14532d;border:1.5px solid #4ade80;color:#bbf7d0;
+#suaraBadge{display:none;margin-top:10px;background:#14532d;border:1.5px solid #4ade80;color:#bbf7d0;
   font-weight:800;border-radius:12px;padding:10px 12px;font-size:14.5px;text-align:center}
-#voiceBadge.tampil{display:block}
+#suaraBadge.tampil{display:block}
 .mic-warn{background:rgba(255,107,94,.14);border:2px solid var(--red);border-radius:14px;
   padding:13px 14px;font-size:14.5px;line-height:1.6;color:#ffe1dc;margin:12px 0 4px}
 .mic-warn b{color:#fff}
@@ -253,40 +253,27 @@ body.clean .name-badge{bottom:66px}
 #stage.mode-catur #popText{top:52%}
 #stage:fullscreen{border:0;border-radius:0;width:100%;height:100%;aspect-ratio:auto;max-height:none}
 
-/* perintah suara hands-free */
-.voice-box{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:12px}
-.voice-box .vb-judul{font-weight:800;font-size:15px;margin:0 0 4px}
-.voice-box p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 10px}
-.voice-box p b{color:var(--text)}
-.kata-pemicu{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
-.kata-pemicu span{background:#060f1e;border:1.5px solid var(--line);border-radius:999px;
-  padding:6px 11px;font-size:13px;font-weight:800;color:var(--text)}
-.kata-pemicu span i{font-style:normal;color:var(--lime)}
-#voiceStatus{font-size:13.5px;font-weight:700;line-height:1.55;color:var(--muted);margin:10px 0 0}
-#voiceStatus b{color:var(--text)}
-#voiceStatus .ok{color:#86efac} #voiceStatus .buruk{color:#ffb3ab}
-#btnVoice{width:100%;padding:14px;font-size:15.5px;background:var(--lime);color:#17300c}
-#btnVoice.off{background:var(--panel);color:var(--muted);border:2px solid var(--line)}
-#btnVoice:disabled{opacity:.55;cursor:not-allowed}
-#btnTesEfekSuara{width:100%;margin-top:8px;padding:13px;font-size:15px;background:#fff;color:#12301f}
-.mic-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
-@media(max-width:520px){.mic-mode-row{grid-template-columns:1fr}}
-.mic-mode-row button{background:var(--panel);color:var(--text);border:2px solid var(--line);padding:12px 10px;font-size:14.5px;line-height:1.35;text-align:left}
-.mic-mode-row button small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:3px}
-.mic-mode-row button[aria-pressed="true"]{background:var(--lime);color:#17300c;border-color:var(--lime)}
-.mic-mode-row button[aria-pressed="true"] small{color:#3c5a1e}
-#micModeStatus{font-size:13.5px;font-weight:800;line-height:1.55;color:#86efac;background:rgba(74,222,128,.1);
-  border:1.5px solid rgba(74,222,128,.45);border-radius:12px;padding:10px 12px;margin:0 0 10px}
-.voice-tips{margin:0 0 11px;padding-left:19px;color:var(--muted);font-size:13.5px;line-height:1.6}
-.voice-tips b{color:var(--text)}
-.voice-diag{background:#060f1e;border:1.5px dashed #3b82f6;border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:13.5px;line-height:1.65}
-.voice-diag .diag-judul{font-weight:800;color:#fff;margin:0 0 6px;font-size:14px}
-.voice-diag dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
-.voice-diag dt{color:var(--muted);font-weight:700;white-space:nowrap}
-.voice-diag dd{margin:0;font-weight:800;color:var(--text);overflow-wrap:anywhere}
-.voice-diag dd.buruk{color:#ffb3ab}
-.voice-diag dd.bagus{color:#86efac}
-.voice-diag .diag-note{color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.55}
+/* panel emosi otomatis dari suara */
+.emosi-box{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:12px}
+.emosi-box .eb-judul{font-weight:800;font-size:15px;margin:0 0 4px}
+.emosi-box p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 10px}
+.emosi-box p b{color:var(--text)}
+#emosiStatus{display:flex;align-items:center;gap:9px;background:#060f1e;border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 13px;font-weight:800;font-size:15px;margin:0 0 11px}
+#emosiStatus .titik{width:12px;height:12px;border-radius:50%;background:#64748b;flex:none}
+#emosiStatus[data-emosi="bicara"] .titik{background:#7dd3fc}
+#emosiStatus[data-emosi="ketawa"]{border-color:var(--amber);color:#ffe9bd}
+#emosiStatus[data-emosi="ketawa"] .titik{background:var(--amber);box-shadow:0 0 0 4px rgba(255,201,77,.25)}
+#emosiStatus[data-emosi="semangat"]{border-color:#ff7a3d;color:#ffd9c2}
+#emosiStatus[data-emosi="semangat"] .titik{background:#ff7a3d;box-shadow:0 0 0 4px rgba(255,122,61,.25)}
+#emosiStatus[data-emosi="kaget"]{border-color:var(--lime);color:#e7f7c8}
+#emosiStatus[data-emosi="kaget"] .titik{background:var(--lime);box-shadow:0 0 0 4px rgba(184,230,46,.25)}
+.emosi-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+@media(max-width:520px){.emosi-row{grid-template-columns:1fr}}
+#btnEmosi{padding:13px;font-size:15px;background:var(--lime);color:#17300c}
+#btnEmosi.off{background:var(--panel);color:var(--muted);border:2px solid var(--line)}
+.emosi-tes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.emosi-tes button{background:#fff;color:#12301f;padding:12px 4px;font-size:14px}
 .split-btn{width:100%;margin-top:10px;padding:14px;font-size:15.5px;background:#fff;color:#12301f}
 
 /* mode split-screen manual: strip bawah, tombol reaksi besar satu jempol */
@@ -394,7 +381,7 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
   <main class="controls">
     <div class="intro">
       <h1>Karakter VTuber catur buat live TikTok, <span class="hl">gratis &amp; tanpa akun.</span></h1>
-      <p>Karakter dari gambar referensimu sendiri — rambut hitam highlight biru, hoodie AWOK — melayang di pojok saat kamu main catur di web chess.com. Mulutnya bergerak mengikuti mikrofon HP-mu.</p>
+      <p>Karakter dari gambar referensimu sendiri — rambut hitam highlight biru, hoodie AWOK — melayang di pojok saat kamu main catur di web chess.com. Mulutnya bergerak mengikuti mikrofon HP-mu, dan kalau kamu ketawa, dia ikut ngakak.</p>
     </div>
 
     <section class="card">
@@ -407,52 +394,25 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
           <p class="status" id="pipStatus">Tekan tombolnya, lalu pindah ke tab <b>chess.com</b> dan geser jendela karakter ke pojok yang tidak menutupi papan atau jam.</p>
         </div>
       </div>
-      <div class="voice-box" id="voiceBox">
-        <p class="vb-judul">🎙 Perintah suara — pengganti tombol saat PiP</p>
-        <p>Betul, saat karakter <b>melayang (PiP)</b> di atas chess.com, halaman ini tidak tampil layar penuh dan tombol <b>SKAK! / BRILLIANT! / GG!</b> memang <b>tidak bisa diketuk</b>. Solusinya: ucapkan kata pemicunya, reaksinya muncul di jendela melayang.</p>
-        <p><b>Penting soal rebutan mic:</b> di Chrome Android, meter suara untuk mulut dan pengenalan kata tidak bisa memakai mikrofon bersamaan — suara terdeteksi tapi kata tidak pernah jadi transkrip. Karena itu ada dua mode mic, pilih salah satu:</p>
-        <div class="mic-mode-row" id="micModeRow" role="group" aria-label="Pilihan mode mikrofon">
-          <button type="button" data-micmode="presisi" aria-pressed="true">Mulut presisi (meter suara)<small>Ketuk = meter mic langsung menyala dari ketukan ini. Mulut mengikuti keras-lembut suaramu persis. Perintah suara mati.</small></button>
-          <button type="button" data-micmode="perintah" aria-pressed="false">Perintah suara + mulut otomatis<small>Mic dipakai pengenalan kata sendirian; mulut bergerak saat bicara terdeteksi.</small></button>
+      <div class="emosi-box" id="emosiBox">
+        <p class="eb-judul">Emosi otomatis dari suaramu</p>
+        <p>Deteksi kata sudah dihapus — sekarang cukup <b>mulut presisi</b> dari meter suara. Dari aliran mic yang sama, karakter membaca emosimu: <b>ketawa</b> bikin dia ikut <b>ngakak</b> (berguncang, mata menyipit, mulut tertawa lebar, teks HAHAHA!), <b>teriakan semangat</b> bikin dia melonjak dengan efek api, dan <b>lonjakan suara mendadak</b> bikin dia kaget. Semua tampil juga di jendela PiP melayang dan mode split-screen. Tombol reaksi SKAK!/BRILLIANT!/GG! tetap manual — pakai split-screen kalau mau mengetuknya.</p>
+        <p id="emosiStatus" data-emosi="diam" role="status"><span class="titik" aria-hidden="true"></span><span id="emosiStatusTeks">Emosi terdeteksi: Diam — aktifkan mikrofon di kartu 3, lalu bicara / ketawa untuk mengetesnya.</span></p>
+        <div class="emosi-row">
+          <button id="btnEmosi" type="button" aria-pressed="true">Emosi otomatis: nyala</button>
+          <span style="color:var(--muted);font-size:13px;font-weight:700">Status di atas berubah mengikuti suaramu.</span>
         </div>
-        <p id="micModeStatus" role="status">Mode saat ini: Mulut presisi (meter suara).</p>
-        <div class="kata-pemicu" aria-label="Kata pemicu perintah suara">
-          <span>“skak / sak” <i>→ SKAK!</i></span>
-          <span>“skakmat / sekak mat” <i>→ SKAKMAT!</i></span>
-          <span>“brilian” <i>→ BRILLIANT!</i></span>
-          <span>“blunder” <i>→ BLUNDER!</i></span>
-          <span>“gg / ge ge / good game” <i>→ GG!</i></span>
-          <span>“hati / love” <i>→ ♥</i></span>
-        </div>
-        <p>Perintah suara hanya menyala kalau kamu sendiri menekan tombol di bawah — tidak otomatis. Perlu diketahui: pengenalan suara di Chrome dapat mengirim suaramu ke layanan transkripsi Google untuk diubah jadi teks kata pemicu. Mode mulut presisi (meter suara) diproses lokal di HP dan tidak butuh itu; kalau tidak nyaman, pakai mode split-screen untuk tombol fisik.</p>
-        <ul class="voice-tips">
-          <li>Ucapkan kata pemicunya <b>terpisah dan jelas</b>, satu kata saja: “brilian”, jeda, “skakmat”.</li>
-          <li><b>Dekatkan HP</b> dan bicara menghadap mic, jangan sambil menoleh jauh.</li>
-          <li>Pastikan <b>internet aktif</b> — transkripsi Chrome butuh jaringan, tanpa internet kata tidak akan tertangkap.</li>
-        </ul>
-        <button id="btnVoice" type="button" aria-pressed="false">Nyalakan Perintah Suara</button>
-        <button id="btnTesEfekSuara" type="button">Tes efek perintah suara (simulasi “brilian”)</button>
-        <p id="voiceStatus" role="status">Memeriksa dukungan perintah suara di browser ini…</p>
-        <div class="voice-diag" id="voiceDiag" aria-label="Diagnosis perintah suara">
-          <p class="diag-judul">Diagnosis perintah suara — screenshot kotak ini kalau efek belum muncul</p>
-          <dl>
-            <dt>Status recognition</dt><dd id="vDiagStatus">mati</dd>
-            <dt>Mode aktif</dt><dd id="vDiagModeMic">Mulut presisi (meter suara)</dd>
-            <dt>Sumber deteksi mulut</dt><dd id="vDiagSumber">Meter suara HP (mulut presisi)</dd>
-            <dt>Bahasa recognition</dt><dd id="vDiagBahasa">id-ID</dd>
-            <dt>Event terakhir</dt><dd id="vDiagEvent">— belum ada</dd>
-            <dt>Transkrip asli diterima</dt><dd id="vDiagHasilAsli">0× — belum ada</dd>
-            <dt>Transkrip terakhir</dt><dd id="vDiagTranskrip">— belum ada kata yang tertangkap</dd>
-            <dt>Kata pemicu cocok</dt><dd id="vDiagCocok">— belum ada</dd>
-            <dt>Efek terakhir</dt><dd id="vDiagEfek">— belum ada</dd>
-            <dt>Error terakhir</dt><dd id="vDiagError">— belum ada</dd>
-            <dt>Restart otomatis</dt><dd id="vDiagRestart">0×</dd>
-          </dl>
-          <p class="diag-note">Cara membaca: ucapkan “brilian” lalu lihat <b>Transkrip terakhir</b> dan <b>Transkrip asli diterima</b> — itu kata persis yang ditangkap Chrome. Kalau <b>Event terakhir</b> berhenti di “audiostart” dan transkrip asli tetap 0×, Chrome menerima audio tapi tidak menghasilkan kata: pastikan mode mic-nya <b>Perintah suara + mulut otomatis</b> (meter suara harus mati), internet aktif, lalu ucapkan kata pemicunya terpisah dan jelas dekat HP. Tombol <b>Tes efek</b> di atas mensimulasikan kata “brilian” tanpa suara: kalau efek BRILLIANT! muncul dari tombol itu, jalur efek sehat dan masalahnya di pengenalan kata.</p>
+        <label class="field" for="sensTawa">Sensitivitas tawa <span style="color:var(--muted);font-weight:600">(geser kanan = lebih mudah ngakak)</span> — <span id="sensTawaNilai">5</span></label>
+        <input type="range" id="sensTawa" min="1" max="10" step="1" value="5">
+        <p style="margin:2px 0 0">Kalau bicara biasa ikut memicu ngakak, geser ke kiri. Kalau ketawa beneran belum terdeteksi, geser ke kanan dan ketawa lebih dekat ke HP.</p>
+        <div class="emosi-tes" aria-label="Tes emosi tanpa suara">
+          <button id="btnTesNgakak" type="button">Tes Ngakak</button>
+          <button id="btnTesSemangat" type="button">Tes Semangat</button>
+          <button id="btnTesKaget" type="button">Tes Kaget</button>
         </div>
       </div>
       <button class="split-btn" id="btnSplit" type="button">Mode Split-Screen — tombol reaksi besar</button>
-      <p class="status">Mau tombol fisik tetap bisa diketuk? Pakai <b>split-screen</b>: chess.com di atas, strip overlay ini di bawah dengan tombol reaksi besar satu jempol (panduan MIUI di kartu 7). Atau <b>Jendela Mengambang MIUI</b> yang interaktif. PiP paling ringkas, tapi reaksinya lewat perintah suara.</p>
+      <p class="status">Mau tombol fisik tetap bisa diketuk? Pakai <b>split-screen</b>: chess.com di atas, strip overlay ini di bawah dengan tombol reaksi besar satu jempol (panduan MIUI di kartu 7). Atau <b>Jendela Mengambang MIUI</b> yang interaktif. PiP paling ringkas — emosi otomatis (ngakak/semangat/kaget) tetap tampil di jendela melayangnya.</p>
       <div style="height:10px"></div>
       <a class="link-btn" href="https://www.chess.com/play/online" target="_blank" rel="noopener">♞ Buka chess.com (tab baru)</a>
       <video id="pipVideo" muted playsinline style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none"></video>
@@ -485,7 +445,7 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
 
     <section class="card" id="kartuMic">
       <h2><span class="no">3</span> Mikrofon &amp; gerakan mulut</h2>
-      <p class="sub">Mulut karakter bergerak mengikuti suara mikrofon HP-mu. Ini mode <b>mulut presisi (meter suara)</b> — untuk kata pemicu saat PiP, nyalakan perintah suara di kartu 1 dan meter ini akan dimatikan otomatis supaya mic tidak direbut. Ketuk chip <b>Mulut presisi</b> di kartu 1 atau tombol besar di bawah — meter langsung menyala dari ketukan itu, kalibrasi singkat, lalu bicara untuk mengetesnya: level mentah, meter %, dan status “suara terdeteksi” tampil di bawah meter.</p>
+      <p class="sub">Mulut karakter bergerak mengikuti suara mikrofon HP-mu — ini <b>mulut presisi</b> dari meter suara, satu-satunya mode mic sekarang. Tekan tombol besar di bawah, kalibrasi singkat, lalu bicara untuk mengetesnya: level mentah, meter %, dan status “suara terdeteksi” tampil di bawah meter. Emosi otomatisnya (ngakak saat kamu ketawa, semangat saat teriak, kaget saat suara melonjak) diatur di kartu 1.</p>
       <div class="chip-row" id="mouthModes">
         <button class="chip" data-mode="mic" aria-pressed="true">Mikrofon HP (disarankan)</button>
         <button class="chip" data-mode="otomatis" aria-pressed="false">Otomatis tanpa mic</button>
@@ -511,8 +471,6 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
             <dt>mediaDevices</dt><dd id="diagMedia">memeriksa…</dd>
             <dt>Status izin mic</dt><dd id="diagIzin">tidak diketahui</dd>
             <dt>getUserMedia dipanggil</dt><dd id="diagPanggil">0× (belum pernah)</dd>
-            <dt>Mode aktif</dt><dd id="diagModeAktif">Mulut presisi (meter suara)</dd>
-            <dt>Sumber deteksi mulut</dt><dd id="diagSumberMulut">Meter suara HP (mulut presisi)</dd>
             <dt>Level mentah</dt><dd id="diagLevelMentah">— mic belum aktif</dd>
             <dt>AudioContext</dt><dd id="diagAudioCtx">belum dibuat</dd>
             <dt>Track mikrofon</dt><dd id="diagTrack">tidak ada aliran</dd>
@@ -536,8 +494,8 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
           <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
           <span id="levelAngka">0%</span>
         </div>
-        <p id="levelMentah" role="status">Level mentah: <b>—</b> · meter <b>0%</b> · <span class="tunggu">mikrofon belum aktif</span>. Memilih chip <b>Mulut presisi</b> di kartu 1 langsung menyalakan meter ini dari ketukan itu juga.</p>
-        <div id="voiceBadge" role="status">Suara terdeteksi! Mulut karakter bergerak mengikuti suaramu.</div>
+        <p id="levelMentah" role="status">Level mentah: <b>—</b> · meter <b>0%</b> · <span class="tunggu">mikrofon belum aktif</span>. Tekan <b>Aktifkan Mikrofon</b> di atas untuk menyalakan meter mulut presisi.</p>
+        <div id="suaraBadge" role="status">Suara terdeteksi! Mulut karakter bergerak mengikuti suaramu.</div>
         <p id="micLog" aria-live="polite"></p>
         <p class="status" id="micStatus">Mikrofon belum aktif. Tekan <b>Aktifkan Mikrofon</b> di atas — Chrome akan meminta izin, pilih <b>Izinkan</b>.</p>
         <button class="chip" id="btnMatikanMic" hidden style="margin-top:10px">Matikan mikrofon</button>
@@ -620,8 +578,8 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
       <ol class="langkah">
         <li>Sekali saja, aktifkan izin PiP Chrome: <b>Setelan → Perlindungan privasi → Izin khusus → Picture-in-picture → Chrome → izinkan</b>. Kalau menunya beda, cari “Picture-in-picture” di kolom pencarian Setelan.</li>
         <li>Buka halaman ini di <b>Chrome</b>, tekan <b>Aktifkan Mikrofon</b> (kartu 3) dan tes bicara sampai meter bergerak serta mulut karakter membuka.</li>
-        <li>Nyalakan <b>Perintah Suara</b> di kartu 1 — mode mic otomatis pindah ke <b>Perintah suara + mulut otomatis</b> (meter suara dimatikan supaya tidak merebut mic dari pengenalan kata). Tes dulu di halaman ini: ucapkan “brilian” terpisah dan jelas, pastikan efeknya muncul dan kotak <b>Diagnosis perintah suara</b> mencatat transkrip asli + efeknya. Baru tekan <b>Melayangkan Karakter</b>.</li>
-        <li>Pindah ke tab <b>chess.com</b>, geser jendela karakter ke pojok yang tidak menutupi papan dan jam. <b>Catatan:</b> di mode PiP halaman overlay tidak layar penuh, jadi tombol SKAK!/BRILLIANT!/GG! tidak bisa diketuk — ucapkan saja “skak”, “skakmat”, “brilian”, “blunder”, atau “gg”, efeknya tampil di jendela melayang. Suara keras/tawamu juga mengubah ekspresi otomatis.</li>
+        <li>Tes <b>emosi otomatis</b> di kartu 1: ketawa beneran dekat HP — statusnya harus berubah jadi <b>Ketawa</b> dan karakter ikut ngakak. Atur <b>sensitivitas tawa</b> kalau perlu (kanan = lebih mudah ngakak), atau tekan <b>Tes Ngakak</b> untuk melihat efeknya tanpa ketawa. Baru tekan <b>Melayangkan Karakter</b>.</li>
+        <li>Pindah ke tab <b>chess.com</b>, geser jendela karakter ke pojok yang tidak menutupi papan dan jam. <b>Catatan:</b> di mode PiP halaman overlay tidak layar penuh, jadi tombol SKAK!/BRILLIANT!/GG! tidak bisa diketuk — tapi emosi otomatis tetap jalan di jendela melayang: ketawamu bikin karakter ngakak, teriakan bikin dia semangat, lonjakan suara bikin dia kaget. Untuk tombol reaksi manual, pakai Jalur 2 atau 3.</li>
         <li>Mulai live TikTok (langkah “Mulai live” di bawah), lalu kembali ke chess.com dan main seperti biasa.</li>
       </ol>
       <p style="margin:14px 0 4px"><b>Jalur 2 — Jendela Mengambang MIUI</b></p>
@@ -634,7 +592,7 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
       <ol class="langkah">
         <li>Buka <b>Recent Apps</b>, tekan &amp; tahan kartu Chrome (chess.com), ketuk ikon <b>Layar Split</b> (dua persegi panjang).</li>
         <li>Pilih browser kedua berisi overlay ini untuk bagian bawah, geser pembagi sampai chess.com ±70% dan karakter ±30%.</li>
-        <li>Di strip bawah tekan <b>Mode Split-Screen</b> (kartu 1) supaya tombol reaksi SKAK! / SKAKMAT! / BRILLIANT! jadi besar, selalu terlihat, dan gampang diketuk satu jempol. Ini jalur kalau kamu lebih suka tombol fisik daripada perintah suara.</li>
+        <li>Di strip bawah tekan <b>Mode Split-Screen</b> (kartu 1) supaya tombol reaksi SKAK! / SKAKMAT! / BRILLIANT! jadi besar, selalu terlihat, dan gampang diketuk satu jempol. Ini jalur kalau kamu mau tombol reaksi manual tetap bisa diketuk.</li>
       </ol>
       <p style="margin:14px 0 4px"><b>Mulai live di TikTok</b></p>
       <ol class="langkah">
@@ -674,7 +632,7 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
 "use strict";
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
 var stage=$("#stage"), bubble=$("#bubble"), popText=$("#popText");
-var state={meriah:false,expr:"normal",mouthMode:"mic",bicara:false,tahan:false,custom:{closed:null,open:null},customOn:false,level:0,blinkUntil:0,popText:"",popColor:"#ffc94d",popStart:0,popUntil:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,simLevel:null,blinkAmt:0,blinkPaksa:null,exprManualAt:0,exprAutoUntil:0};
+var state={meriah:false,expr:"normal",mouthMode:"mic",bicara:false,tahan:false,custom:{closed:null,open:null},customOn:false,level:0,blinkUntil:0,popText:"",popColor:"#ffc94d",popStart:0,popUntil:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,simLevel:null,blinkAmt:0,blinkPaksa:null,exprManualAt:-10000,exprAutoUntil:0};
 
 /* ---------- ekspresi ---------- */
 var EXPR={
@@ -710,9 +668,9 @@ $("#bubbleInput").addEventListener("input",function(){bubble.textContent=this.va
 /* ---------- efek partikel & pop ---------- */
 var pipParticles=[];
 function spawnPipParticles(kind,n){
-  var glyphs={hati:["♥","♥","♡"],api:["▲","◆","●"],confetti:["■","●","▲","★"],kilat:["★","✦","⚡"]}[kind]||["★"];
+  var glyphs={hati:["♥","♥","♡"],api:["▲","◆","●"],confetti:["■","●","▲","★"],kilat:["★","✦","⚡"],tawa:["HA!","HA","✦","♥","◆"]}[kind]||["★"];
   var colors={hati:["#ff7aa8","#ff3b57","#ffb3c9"],api:["#ff7a3d","#ffc94d","#ff3b2e"],
-    confetti:["#b8e62e","#ffc94d","#7dd3fc","#ff7aa8","#ffffff"],kilat:["#ffe45e","#ffffff","#ffc94d"]}[kind]||["#ffc94d"];
+    confetti:["#b8e62e","#ffc94d","#7dd3fc","#ff7aa8","#ffffff"],kilat:["#ffe45e","#ffffff","#ffc94d"],tawa:["#ffc94d","#ff7aa8","#7dd3fc","#ffffff"]}[kind]||["#ffc94d"];
   var jumlah=Math.round((n||22)*(state.meriah?1.4:0.7));
   for(var i=0;i<jumlah;i++){
     pipParticles.push({g:glyphs[i%glyphs.length],c:colors[i%colors.length],
@@ -727,9 +685,9 @@ function spawnParticles(kind,n){
   /* efek yang sama juga tampil di jendela PiP melayang */
   spawnPipParticles(kind,n);
   n=Math.round((n||22)*(state.meriah?1.6:0.55));
-  var glyphs={hati:["♥","♥","♡"],api:["▲","◆","●"],confetti:["■","●","▲","★"],kilat:["★","✦","⚡"]}[kind]||["★"];
+  var glyphs={hati:["♥","♥","♡"],api:["▲","◆","●"],confetti:["■","●","▲","★"],kilat:["★","✦","⚡"],tawa:["HA!","HA","✦","♥","◆"]}[kind]||["★"];
   var colors={hati:["#ff7aa8","#ff3b57","#ffb3c9"],api:["#ff7a3d","#ffc94d","#ff3b2e"],
-    confetti:["#b8e62e","#ffc94d","#7dd3fc","#ff7aa8","#fff"],kilat:["#ffe45e","#fff","#ffc94d"]}[kind];
+    confetti:["#b8e62e","#ffc94d","#7dd3fc","#ff7aa8","#fff"],kilat:["#ffe45e","#fff","#ffc94d"],tawa:["#ffc94d","#ff7aa8","#7dd3fc","#fff"]}[kind];
   for(var i=0;i<(n||22);i++){
     var p=document.createElement("span");p.className="particle";
     p.textContent=glyphs[i%glyphs.length];
@@ -764,445 +722,22 @@ var REAKSI={
  blunder:{text:"BLUNDER!",color:"#ff6b5e",expr:"kaget",efek:"api",bubble:"Aduh… itu blunder."},
  gg:{text:"GG!",color:"#7dd3fc",expr:"senang",efek:"hati",bubble:"GG! Terima kasih sudah main!"}
 };
+var reaksiPopSampai=0;
 function reaksi(name){var r=REAKSI[name];if(!r)return;
+  reaksiPopSampai=performance.now()+2600;
   setExpr(r.expr,true); bubble.textContent=r.bubble; $("#bubbleInput").value=r.bubble; showBubble();
   pop(r.text,r.color); spawnParticles(r.efek,44);
   if(r.efek==="kilat"){var f=$("#flash");f.classList.remove("nyala");void f.offsetWidth;f.classList.add("nyala")}
 }
 $$("[data-reaksi]").forEach(function(b){b.addEventListener("click",function(){reaksi(b.dataset.reaksi)})});
 
-/* ---------- perintah suara hands-free (pengganti tombol saat PiP) ---------- */
-var SRKonstruktor=window.SpeechRecognition||window.webkitSpeechRecognition||null;
-var recognition=null,voiceOn=false,voiceRestartTimer=null,voiceErrorBeruntun=0,voiceDimatikanManual=false;
-var recognitionJalan=false,voiceRestartCount=0,voiceMulaiPada=0;
-/* Mode mic anti-rebutan. Chrome Android: getUserMedia (meter/mulut presisi)
-   dan SpeechRecognition tidak bisa memegang mic bersamaan — recognition
-   menerima audio ("audiostart") tapi tidak pernah menghasilkan transkrip.
-   Jadi mic hanya boleh dipegang satu pihak:
-   - "presisi"  : aliran getUserMedia aktif, mulut mengikuti meter suara.
-   - "perintah" : aliran meter DIMATIKAN (track.stop), recognition memegang
-                  mic sendirian, mulut bergerak dari event deteksi bicara. */
-var modeMic="presisi";
-var voiceLang="id-ID";
-var bicaraTerdeteksi=false,bicaraSampai=0; /* dari onspeechstart/onsoundstart */
-var voiceSesiGagal=0; /* sesi berakhir cepat tanpa hasil, untuk backoff restart */
-var tesTrackBerhenti=0; /* penghitung track palsu untuk pengujian anti-rebutan */
-var micGeneration=0; /* naik tiap ganti mode/start/stop: hasil getUserMedia basi dibuang */
-var recognitionStartTimer=null;
+/* Keadaan aliran mikrofon (mulut presisi). micGeneration naik tiap
+   start/stop supaya hasil getUserMedia yang basi dibuang. */
+var micGeneration=0;
 var micManualOff=false; /* pengguna mematikan mic sendiri: jangan restart otomatis */
 var micRestartOtomatis=0; /* restart aliran otomatis yang sudah dipakai (maks 1 per kejadian) */
 var lastRawRms=0,lastRawDb=-100,lastMeterLevel=0,lastLevelUpdate=0;
-var reaksiTerakhir={},transkripTerakhir="";
-/* Diagnosis perintah suara yang selalu terlihat di panel, supaya pengguna
-   bisa melihat kata persis yang ditangkap Chrome (dan screenshot-nya). */
-var vDiag={status:"mati",statusCls:"",transkrip:"",transkripJenis:"",cocok:"",efek:"",efekJam:"",error:"",restart:0,
-  modeMic:"Mulut presisi (meter suara)",bahasa:"id-ID",eventTerakhir:"",hasilAsli:0};
-function jamSekarang(){return new Date().toLocaleTimeString("id-ID",{hour12:false})}
-function perbaruiDiagVoice(){
-  var st=$("#vDiagStatus"),tr=$("#vDiagTranskrip"),co=$("#vDiagCocok"),
-      ef=$("#vDiagEfek"),er=$("#vDiagError"),rs=$("#vDiagRestart");
-  if(!st)return;
-  st.textContent=vDiag.status;st.className=vDiag.statusCls||"";
-  var mm=$("#vDiagModeMic"),bh=$("#vDiagBahasa"),ev=$("#vDiagEvent"),ha=$("#vDiagHasilAsli");
-  if(mm)mm.textContent=vDiag.modeMic;
-  var sb=$("#vDiagSumber");if(sb)sb.textContent=sumberDeteksiMulut();
-  if(bh)bh.textContent=vDiag.bahasa;
-  if(ev)ev.textContent=vDiag.eventTerakhir||"— belum ada";
-  if(ha){ha.textContent=vDiag.hasilAsli+"×"+(vDiag.hasilAsli?"":" — belum ada");
-    ha.className=vDiag.hasilAsli?"bagus":"buruk"}
-  tr.textContent=vDiag.transkrip?("“"+vDiag.transkrip+"”"+(vDiag.transkripJenis?" ("+vDiag.transkripJenis+")":"")):"— belum ada kata yang tertangkap";
-  co.textContent=vDiag.cocok||"— belum ada";
-  co.className=vDiag.cocok?"bagus":"";
-  ef.textContent=vDiag.efek?(vDiag.efek+" — "+vDiag.efekJam):"— belum ada";
-  ef.className=vDiag.efek?"bagus":"";
-  er.textContent=vDiag.error||"— belum ada";
-  er.className=vDiag.error?"buruk":"";
-  rs.textContent=vDiag.restart+"×";
-}
-function setStatusVoice(status,cls){vDiag.status=status;vDiag.statusCls=cls||"";perbaruiDiagVoice()}
-function catatEventVoice(nama){
-  vDiag.eventTerakhir=nama+" — "+jamSekarang();
-  perbaruiDiagVoice();
-}
-function labelModeMic(){
-  return modeMic==="perintah"
-    ?"Perintah suara + mulut otomatis (anti-rebutan)"
-    :"Mulut presisi (meter suara)";
-}
-/* Bahasa sederhana untuk panel diagnosis: mulut saat ini digerakkan apa. */
-function sumberDeteksiMulut(){
-  if(state.mouthMode==="otomatis")return"Otomatis tanpa mic (pola bicara)";
-  if(state.mouthMode==="tahan")return"Tekan & tahan karakter";
-  if(modeMic==="perintah")return voiceOn
-    ?"Deteksi bicara pengenalan kata (mulut otomatis)"
-    :"Pengenal kata mati — nyalakan perintah suara";
-  return (typeof analyser!=="undefined"&&analyser)
-    ?"Meter suara HP (mulut presisi)"
-    :"Meter suara HP — mic belum aktif";
-}
-function perbaruiModeMicUI(){
-  vDiag.modeMic=labelModeMic();
-  vDiag.bahasa=voiceLang;
-  $$("#micModeRow button").forEach(function(b){
-    b.setAttribute("aria-pressed",b.dataset.micmode===modeMic?"true":"false");
-    if(b.dataset.micmode==="perintah")b.disabled=!SRKonstruktor;});
-  var st=$("#micModeStatus");
-  if(st)st.textContent=modeMic==="perintah"
-    ?"Mode perintah suara: mic dipakai pengenalan kata, sumber deteksi mulut: deteksi bicara pengenalan kata (mulut otomatis pola natural). Meter suara dimatikan supaya tidak merebut mic."
-    :"Mode saat ini: Mulut presisi (meter suara) — sumber deteksi mulut: meter suara HP. Ketuk chip ini kapan pun untuk menyalakan/mengkalibrasi ulang meter langsung. Perintah suara mati — nyalakan untuk memakai kata pemicu saat PiP.";
-  perbaruiDiagVoice();
-  if(typeof segarkanDiagnosis==="function")segarkanDiagnosis();
-}
-function voiceMsg(html){var el=$("#voiceStatus");if(el)el.innerHTML=html}
-function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function perbaruiTombolVoice(){
-  var b=$("#btnVoice");if(!b)return;
-  b.disabled=!SRKonstruktor;
-  b.setAttribute("aria-pressed",voiceOn?"true":"false");
-  b.classList.toggle("off",!voiceOn);
-  b.textContent=!SRKonstruktor?"Perintah suara tidak didukung browser ini"
-    :voiceOn?"■ Matikan Perintah Suara":"Nyalakan Perintah Suara";
-}
-/* Kata pemicu -> reaksi yang sama persis dengan tombolnya.
-   Urutan penting: skakmat dicek sebelum skak. */
-var KATA_PEMICU=[
-  {pola:/\b(skakmat|skak mat|sekakmat|sekak mat|sakmat|sak mat|checkmate|check mate|cekmat)\b/,aksi:function(){reaksi("mate")},nama:"SKAKMAT!"},
-  {pola:/\b(brilliant|brillian|brilian|briliant|brilyan|bril)\b/,aksi:function(){reaksi("brilliant")},nama:"BRILLIANT!"},
-  {pola:/\b(blunder|belunder|blonder|blander)\b/,aksi:function(){reaksi("blunder")},nama:"BLUNDER!"},
-  {pola:/\b(skak|sekak|sak|check)\b/,aksi:function(){reaksi("skak")},nama:"SKAK!"},
-  {pola:/\b(gg|ge ge|gege|ji ji|jiji|good game)\b/,aksi:function(){reaksi("gg")},nama:"GG!"},
-  {pola:/\b(hati|love)\b/,aksi:function(){setExpr("senang",true,true);spawnParticles("hati",34)},nama:"♥ hati"}
-];
-function normalisasiTranskrip(teks){
-  return String(teks||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-}
-/* jenis: "interim" | "final" | "simulasi". Efek dipicu dari interim juga
-   supaya responsif; cooldown per kata mencegah picu ganda interim+final.
-   opsi.sembunyiTranskrip dipakai untuk alternatif transkrip ke-2/3 supaya
-   panel tetap menampilkan transkrip utama Chrome. opsi.paksa melewati
-   cooldown (tombol tes). */
-function prosesPerintahSuara(teks,jenis,opsi){
-  opsi=opsi||{};
-  var bersih=normalisasiTranskrip(teks);
-  if(!bersih)return null;
-  if(!opsi.sembunyiTranskrip){
-    transkripTerakhir=bersih;
-    vDiag.transkrip=bersih;
-    vDiag.transkripJenis=jenis||"final";
-    perbaruiDiagVoice();
-  }
-  for(var i=0;i<KATA_PEMICU.length;i++){
-    var k=KATA_PEMICU[i];
-    if(k.pola.test(bersih)){
-      var sekarang=performance.now();
-      vDiag.cocok=k.nama+" dari “"+bersih+"”";
-      if(!opsi.paksa&&reaksiTerakhir[k.nama]&&sekarang-reaksiTerakhir[k.nama]<2600){
-        perbaruiDiagVoice();
-        return k.nama; /* sudah dipicu barusan (interim) — jangan dobel */
-      }
-      reaksiTerakhir[k.nama]=sekarang;
-      k.aksi();
-      vDiag.efek=k.nama;vDiag.efekJam=jamSekarang();
-      perbaruiDiagVoice();
-      voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Terdengar: “"+escapeHtml(bersih)+"” → <b>"+k.nama+"</b> (efek tampil di karakter &amp; jendela PiP).");
-      return k.nama;
-    }
-  }
-  if(!opsi.sembunyiTranskrip&&jenis!=="interim"){
-    voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Terdengar: “"+escapeHtml(bersih)+"” — belum ada kata pemicu. Ucapkan <b>skak</b>, <b>skakmat</b>, <b>brilian</b>, <b>blunder</b>, <b>gg</b>, atau <b>hati</b> dengan jelas.");
-  }
-  return null;
-}
-function jadwalRestartRecognition(jeda){
-  if(!voiceOn)return;
-  clearTimeout(voiceRestartTimer);
-  voiceRestartTimer=setTimeout(function(){
-    if(voiceOn&&!recognition){
-      voiceRestartCount++;vDiag.restart=voiceRestartCount;perbaruiDiagVoice();
-      mulaiRecognition();
-    }
-  },jeda);
-}
-/* Lepas aliran getUserMedia meter-mulut supaya recognition memegang mic
-   sendirian. Ini inti perbaikan anti-rebutan. */
-function hentikanStreamMicMeter(){
-  var adaStream=!!micStream;
-  micGeneration++; /* permintaan getUserMedia yang masih berjalan jadi basi */
-  if(typeof micRestartTimer!=="undefined"&&micRestartTimer){clearTimeout(micRestartTimer);micRestartTimer=null}
-  if(typeof micSource!=="undefined"&&micSource){try{micSource.disconnect()}catch(e){}micSource=null}
-  if(micStream){
-    micStream.getTracks().forEach(function(t){
-      t.onmute=null;t.onunmute=null;t.onended=null;
-      try{t.stop()}catch(e){}
-    });
-    micStream=null;
-  }
-  if(typeof analyser!=="undefined"&&analyser){try{analyser.disconnect()}catch(e){}}
-  analyser=null;micData=null;micFreq=null;
-  lastRawRms=0;lastRawDb=-100;lastMeterLevel=0;
-  if(typeof suaraTerdeteksi!=="undefined")suaraTerdeteksi=false;
-  var badge=$("#voiceBadge");if(badge)badge.classList.remove("tampil");
-  var btn=$("#btnMic");if(btn)btn.textContent="Pindah ke Mulut Presisi (meter suara)";
-  var mati=$("#btnMatikanMic");if(mati)mati.hidden=true;
-  micStep("stream","");micStep("suara","");
-  if(typeof segarkanDiagnosis==="function")segarkanDiagnosis();
-  if(adaStream||micPernahAktif){
-    micMsg("<b>Mode perintah suara aktif:</b> meter suara dimatikan supaya tidak merebut mic dari pengenalan kata. Mulut karakter sekarang mengikuti deteksi bicara. Untuk kembali ke mulut presisi, ketuk chip <b>Mulut presisi (meter suara)</b> di kartu 1 — meter langsung menyala dari ketukan itu.");
-  }
-}
-function nyalakanPerintahSuara(){
-  if(!SRKonstruktor)return;
-  voiceOn=true;voiceErrorBeruntun=0;voiceSesiGagal=0;voiceDimatikanManual=false;
-  modeMic="perintah";
-  var meterSempatAktif=!!micStream;
-  /* Urutan wajib: lepas mic meter DULU, baru recognition mulai. Beri jeda
-     singkat supaya Chrome Android benar-benar melepas track meter sebelum
-     recognition mengambil mic (kalau langsung, recognition bisa dapat
-     track bisu). Timer dibatalkan kalau pengguna ganti mode lagi. */
-  hentikanStreamMicMeter();
-  perbaruiModeMicUI();
-  setBicara(true);
-  clearTimeout(recognitionStartTimer);
-  if(meterSempatAktif){
-    setStatusVoice("melepas meter suara, menyalakan pengenalan kata…","");
-    recognitionStartTimer=setTimeout(function(){
-      if(voiceOn&&modeMic==="perintah")mulaiRecognition();
-    },320);
-  }else{
-    mulaiRecognition();
-  }
-  perbaruiTombolVoice();
-}
-function matikanPerintahSuara(kembaliKePresisi){
-  var recognitionSempatJalan=voiceOn||!!recognition;
-  voiceOn=false;voiceDimatikanManual=true;bicaraTerdeteksi=false;bicaraSampai=0;
-  clearTimeout(recognitionStartTimer);
-  hentikanRecognition();
-  setStatusVoice("mati","");
-  if(kembaliKePresisi){
-    modeMic="presisi";perbaruiModeMicUI();
-    /* Langsung nyalakan meter dari ketukan ini juga (dengan jeda lepas-mic
-       bila recognition tadi memegangnya). */
-    startMic({jedaLepasMic:recognitionSempatJalan?380:0});
-  }
-  perbaruiTombolVoice();
-  return recognitionSempatJalan;
-}
-/* Perpindahan mode yang bersih tanpa reload. Memilih "presisi" mematikan
-   perintah suara lalu menyalakan meter; memilih "perintah" melepas meter
-   lalu menyalakan recognition. */
-function aturModeMic(mode,opsi){
-  opsi=opsi||{};
-  if(mode==="perintah"){nyalakanPerintahSuara();return}
-  /* Chip "Mulut presisi" = perintah menyalakan meter SEKARANG, dari ketukan
-     ini juga: recognition dihentikan bersih (abort), AudioContext di-resume
-     di dalam ketukan, kalibrasi di-reset, lalu getUserMedia dimulai.
-     Tidak perlu menekan tombol lain. */
-  var recognitionSempatJalan=matikanPerintahSuara(false);
-  modeMic="presisi";micManualOff=false;perbaruiModeMicUI();
-  voiceMsg("Mode <b>mulut presisi</b>: meter suara menyala sekarang, perintah suara mati. Kata pemicu tidak akan memicu efek di mode ini — pakai tombol reaksi, atau nyalakan perintah suara sebelum PiP.");
-  if(typeof pastikanAudioCtx==="function")pastikanAudioCtx();
-  if(!opsi.tanpaMic)startMic({jedaLepasMic:recognitionSempatJalan?380:0,dariChip:true});
-}
-$$("#micModeRow button").forEach(function(b){
-  b.addEventListener("click",function(){aturModeMic(b.dataset.micmode)});
-});
-function pasangHandlerRecognition(rec){
-    rec.onstart=function(){
-      recognitionJalan=true;catatEventVoice("start");
-      setStatusVoice("mendengarkan — ucapkan kata pemicu","bagus");
-    };
-    rec.onaudiostart=function(){
-      recognitionJalan=true;catatEventVoice("audiostart");
-      setStatusVoice("mendengarkan — audio masuk","bagus");
-    };
-    rec.onsoundstart=function(){
-      catatEventVoice("soundstart");
-      bicaraTerdeteksi=true;bicaraSampai=performance.now()+1500;
-    };
-    rec.onspeechstart=function(){
-      catatEventVoice("speechstart");
-      bicaraTerdeteksi=true;bicaraSampai=performance.now()+1800;
-      if(typeof resetPolaBicara==="function")resetPolaBicara();
-      setStatusVoice("mendengarkan — bicara terdeteksi","bagus");
-    };
-    rec.onspeechend=function(){
-      catatEventVoice("speechend");
-      bicaraTerdeteksi=false;bicaraSampai=performance.now()+300;
-    };
-    rec.onsoundend=function(){
-      catatEventVoice("soundend");
-      bicaraTerdeteksi=false;bicaraSampai=performance.now()+300;
-    };
-    rec.onaudioend=function(){catatEventVoice("audioend")};
-    rec.onnomatch=function(){
-      catatEventVoice("nomatch");
-      voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Suara terdengar tapi kata tidak dikenali. Ucapkan satu kata pemicu terpisah dan jelas, dekat HP: <b>brilian</b> / <b>skakmat</b> / <b>gg</b>.");
-    };
-    rec.onresult=function(ev){
-      catatEventVoice("result");
-      voiceErrorBeruntun=0;voiceSesiGagal=0;
-      bicaraTerdeteksi=true;bicaraSampai=performance.now()+900;
-      for(var i=ev.resultIndex;i<ev.results.length;i++){
-        var hasil=ev.results[i];
-        var jenis=hasil.isFinal?"final":"interim";
-        if(hasil[0]&&hasil[0].transcript&&hasil[0].transcript.trim()){
-          vDiag.hasilAsli++;perbaruiDiagVoice();
-        }
-        /* Efek dipicu dari interim maupun final, semua alternatif dicoba. */
-        var cocok=null;
-        for(var j=0;j<hasil.length;j++){
-          cocok=prosesPerintahSuara(hasil[j].transcript,jenis,{sembunyiTranskrip:j>0});
-          if(cocok)break;
-        }
-        if(!cocok&&jenis==="interim"&&hasil[0]&&hasil[0].transcript.trim()){
-          voiceMsg("<span class=\"ok\"><b>Perintah suara aktif.</b></span> Mendengar: “"+escapeHtml(hasil[0].transcript.trim())+"” — ucapkan skak / skakmat / brilian / blunder / gg.");
-        }
-      }
-    };
-    rec.onerror=function(ev){
-      var err=ev&&ev.error?ev.error:"tidak diketahui";
-      catatEventVoice("error: "+err);
-      vDiag.error=err+" ("+jamSekarang()+")";
-      if(err==="language-not-supported"&&voiceLang!=="en-US"){
-        /* Bahasa id-ID tidak tersedia di perangkat ini — fallback en-US,
-           kata pemicunya tetap dikenali (brilliant/checkmate/good game). */
-        voiceLang="en-US";vDiag.bahasa=voiceLang;perbaruiModeMicUI();
-        setStatusVoice("bahasa id-ID tidak didukung — beralih ke en-US…","");
-        voiceMsg("<span class=\"ok\"><b>Bahasa recognition beralih ke en-US</b></span> karena id-ID tidak didukung perangkat ini. Ucapkan “brilliant”, “checkmate”, atau “good game” — kata Indonesianya tetap dicoba dikenali.");
-      }else if(err==="not-allowed"||err==="service-not-allowed"){
-        voiceOn=false;recognitionJalan=false;bicaraTerdeteksi=false;
-        modeMic="presisi";perbaruiModeMicUI();perbaruiTombolVoice();
-        setStatusVoice("error: "+err+" — izin ditolak","buruk");
-        voiceMsg("<span class=\"buruk\"><b>Izin mikrofon untuk perintah suara ditolak</b></span> (error: "+escapeHtml(err)+"). Izinkan mikrofon untuk situs ini di Chrome, lalu nyalakan lagi. Mode mic dikembalikan ke <b>mulut presisi</b> — ketuk chip Mulut presisi di kartu 1, meter langsung menyala dari ketukan itu.");
-      }else if(err==="no-speech"||err==="aborted"){
-        /* Wajar saat diam / halaman kehilangan fokus — restart di onend. */
-        setStatusVoice("berhenti ("+err+") — menyalakan ulang…","");
-      }else{
-        /* network / audio-capture / lainnya: tampilkan error aslinya,
-           restart dengan jeda membesar, berhenti setelah gagal beruntun. */
-        voiceErrorBeruntun++;
-        setStatusVoice("error: "+err+" — mencoba lagi ("+voiceErrorBeruntun+"/8)","buruk");
-        voiceMsg("<span class=\"buruk\"><b>Perintah suara error: "+escapeHtml(err)+".</b></span> "+(err==="network"?"Pengenalan suara Chrome butuh internet — cek koneksi HP, lalu ucapkan lagi kata pemicunya dekat HP.":err==="audio-capture"?"Mikrofon sedang dipakai aplikasi lain (mis. TikTok).":"")+" Mencoba menyalakan ulang otomatis; mulut tetap mengikuti deteksi bicara.");
-        if(voiceErrorBeruntun>=8){
-          voiceOn=false;recognitionJalan=false;bicaraTerdeteksi=false;
-          modeMic="presisi";perbaruiModeMicUI();perbaruiTombolVoice();
-          setStatusVoice("berhenti — error beruntun: "+err,"buruk");
-          voiceMsg("<span class=\"buruk\"><b>Perintah suara berhenti</b></span> setelah error beruntun (terakhir: "+escapeHtml(err)+"). Mode mic dikembalikan ke <b>mulut presisi</b>. Screenshot kotak Diagnosis perintah suara, cek internet, lalu coba nyalakan lagi; kalau tetap gagal, pakai mode split-screen untuk tombol fisik.");
-          if(micPernahAktif)startMic({jedaLepasMic:380});
-        }
-      }
-      perbaruiDiagVoice();
-    };
-    rec.onend=function(){
-      catatEventVoice("end");
-      recognition=null;recognitionJalan=false;bicaraTerdeteksi=false;
-      if(voiceOn){
-        var hidupLama=performance.now()-voiceMulaiPada;
-        if(hidupLama>4000){voiceErrorBeruntun=0;voiceSesiGagal=0}
-        else voiceSesiGagal++;
-        if(voiceSesiGagal>=8){
-          /* Restart terbatas: sesi terus berakhir cepat tanpa hasil —
-             berhenti dan kembalikan mic ke meter, jangan membabi buta. */
-          voiceOn=false;modeMic="presisi";perbaruiModeMicUI();perbaruiTombolVoice();
-          setStatusVoice("berhenti — sesi recognition terus berakhir tanpa hasil","buruk");
-          voiceMsg("<span class=\"buruk\"><b>Perintah suara berhenti</b></span> karena sesi pengenalan kata terus berakhir tanpa transkrip. Mode mic dikembalikan ke <b>mulut presisi</b>. Cek internet aktif, dekatkan HP, screenshot kotak Diagnosis, lalu nyalakan perintah suara lagi untuk mencoba ulang.");
-          if(micPernahAktif)startMic({jedaLepasMic:380});
-          return;
-        }
-        setStatusVoice(document.visibilityState==="hidden"
-          ?"halaman tidak fokus (PiP/tab lain) — menyalakan ulang…"
-          :"menyalakan ulang…","");
-        var jeda=Math.min(5000,350*Math.pow(2,Math.min(voiceSesiGagal,4)));
-        if(voiceErrorBeruntun)jeda=Math.max(jeda,Math.min(5000,600*voiceErrorBeruntun));
-        jadwalRestartRecognition(jeda);
-      }else{
-        setStatusVoice("mati","");
-      }
-    };
-}
-function mulaiRecognition(){
-  if(!SRKonstruktor||recognition)return;
-  try{
-    recognition=new SRKonstruktor();
-    recognition.lang=voiceLang;
-    /* Mic sekarang dipegang recognition sendirian (meter dimatikan), jadi
-       continuous=true + interimResults=true bisa dipakai: kata pemicu
-       tertangkap dari hasil sementara tanpa menunggu sesi berakhir. */
-    recognition.continuous=true;
-    recognition.interimResults=true;
-    recognition.maxAlternatives=3;
-    voiceMulaiPada=performance.now();
-    pasangHandlerRecognition(recognition);
-    recognition.start();
-    setStatusVoice("menyalakan…","");
-    voiceMsg("<span class=\"ok\"><b>Mode perintah suara: mic dipakai pengenalan kata, mulut mengikuti deteksi bicara.</b></span> Ucapkan “skak”, “skakmat”, “brilian”, “blunder”, “gg”, atau “hati” terpisah dan jelas dekat HP — reaksinya tampil juga di jendela PiP melayang. Pastikan internet aktif.");
-  }catch(e){
-    recognition=null;recognitionJalan=false;
-    catatEventVoice("error: gagal dimulai");
-    vDiag.error="gagal dimulai: "+((e&&e.name)||"Error")+" ("+jamSekarang()+")";
-    setStatusVoice("error: gagal dimulai","buruk");
-    voiceMsg("<span class=\"buruk\"><b>Perintah suara gagal dimulai.</b></span> Coba lagi, atau pakai mode split-screen untuk tombol fisik.");
-    perbaruiDiagVoice();
-  }
-  perbaruiTombolVoice();
-}
-function hentikanRecognition(){
-  clearTimeout(voiceRestartTimer);
-  clearTimeout(recognitionStartTimer);
-  if(recognition){
-    var rec=recognition;recognition=null;
-    /* abort() melepas mic lebih cepat daripada stop() (yang menunggu hasil
-       final) — penting supaya meter presisi tidak dapat track bisu. */
-    try{rec.onend=null;rec.onerror=null;rec.onresult=null}catch(e){}
-    try{if(rec.abort)rec.abort();else rec.stop()}catch(e){try{rec.stop()}catch(e2){}}
-  }
-  recognitionJalan=false;bicaraTerdeteksi=false;
-}
-$("#btnVoice").addEventListener("click",function(){
-  if(!SRKonstruktor)return;
-  if(voiceOn){
-    matikanPerintahSuara(true);
-    voiceMsg("Perintah suara mati, mode mic kembali ke <b>mulut presisi (meter suara)</b>. Nyalakan lagi sebelum melayangkan karakter (PiP), karena tombol reaksi tidak bisa diketuk saat PiP.");
-  }else{
-    /* Default menyalakan perintah suara = mode anti-rebutan: meter
-       dimatikan otomatis, recognition memegang mic sendirian. */
-    nyalakanPerintahSuara();
-  }
-  perbaruiTombolVoice();
-});
-/* Tes jalur efek tanpa suara: mensimulasikan transkrip "brilian" lewat
-   fungsi yang sama persis dengan hasil recognition. */
-$("#btnTesEfekSuara").addEventListener("click",function(){
-  prosesPerintahSuara("brilian","simulasi",{paksa:true});
-  window.scrollTo({top:0,behavior:"smooth"});
-});
-/* Recognition bisa berhenti saat halaman tidak fokus / karakter melayang
-   (PiP) di atas tab chess.com. Saat kembali ke halaman ini, nyalakan lagi
-   otomatis dan tampilkan statusnya di panel. */
-function segarkanRecognitionSaatKembali(){
-  if(!voiceOn)return;
-  if(document.visibilityState!=="visible"){
-    setStatusVoice("halaman tidak fokus (PiP/tab lain) — akan menyala lagi saat kembali","");
-    return;
-  }
-  if(modeMic==="perintah"&&micStream)hentikanStreamMicMeter();
-  if(!recognition){
-    setStatusVoice("kembali ke halaman — menyalakan ulang…","");
-    jadwalRestartRecognition(250);
-  }
-}
-document.addEventListener("visibilitychange",segarkanRecognitionSaatKembali);
-window.addEventListener("focus",segarkanRecognitionSaatKembali);
-window.addEventListener("pageshow",segarkanRecognitionSaatKembali);
-if(!SRKonstruktor){
-  setStatusVoice("tidak didukung browser ini","buruk");
-  voiceMsg("<span class=\"buruk\"><b>Browser ini tidak mendukung perintah suara</b></span> (SpeechRecognition tidak tersedia). Di Chrome Android terbaru biasanya tersedia. Alternatifnya: mode <b>split-screen</b> atau <b>Jendela Mengambang MIUI</b> supaya tombol reaksi tetap bisa diketuk. Gerakan mulut dari mikrofon tetap jalan.");
-}else{
-  setStatusVoice("mati — tekan Nyalakan Perintah Suara","");
-  voiceMsg("Perintah suara tersedia di browser ini. Tekan <b>Nyalakan Perintah Suara</b> — meter suara akan dimatikan otomatis supaya tidak merebut mic dari pengenalan kata, dan mulut mengikuti deteksi bicara. Lalu ucapkan “brilian” terpisah dan jelas dekat HP (internet harus aktif); kata yang ditangkap Chrome tercatat di kotak Diagnosis. Setelah terbukti jalan, baru melayangkan karakter (PiP).");
-}
-perbaruiTombolVoice();perbaruiModeMicUI();perbaruiDiagVoice();
+
 /* mode split-screen manual */
 $("#btnSplit").addEventListener("click",function(){
   document.body.classList.add("split-strip");mintaWakeLock();window.scrollTo(0,0);
@@ -1227,7 +762,7 @@ function setBicara(on){state.bicara=on;
   btnBicara.setAttribute("aria-pressed",on?"true":"false");
   btnBicara.textContent=on?"■ Mulut Aktif":"▶ Mulut Mati";}
 btnBicara.addEventListener("click",function(){
-  if(state.mouthMode==="mic"&&modeMic!=="perintah"&&!trackMicSehat()){startMic();return}
+  if(state.mouthMode==="mic"&&!trackMicSehat()){startMic();return}
   setBicara(!state.bicara);
 });
 
@@ -1279,7 +814,7 @@ function resetKalibrasiMic(){
   micSuaraPernahTerdeteksi=false;suaraTerdeteksi=false;
   calibratingUntil=performance.now()+700;
   micStep("kalibrasi","aktif");micStep("suara","");
-  var badge=$("#voiceBadge");if(badge)badge.classList.remove("tampil");
+  var badge=$("#suaraBadge");if(badge)badge.classList.remove("tampil");
 }
 /* Pemetaan level mentah -> meter. Ambang mulai rendah & adaptif mengikuti
    noise floor ruangan; bicara normal (RMS ±0,015-0,05 di HP) harus jelas
@@ -1295,8 +830,7 @@ function petaLevelSuara(rms,floor,sens){
 function perbaruiLevelMentahUI(pct){
   var el=$("#levelMentah");if(!el)return;
   var status;
-  if(modeMic==="perintah")status="<span class=\"ok\">mode perintah suara — mulut mengikuti deteksi bicara pengenalan kata</span>";
-  else if(!micStream)status="<span class=\"tunggu\">mikrofon belum aktif — ketuk chip Mulut presisi di kartu 1</span>";
+  if(!micStream)status="<span class=\"tunggu\">mikrofon belum aktif — tekan Aktifkan Mikrofon</span>";
   else if(performance.now()<calibratingUntil)status="<span class=\"tunggu\">kalibrasi suara ruangan… diam sebentar</span>";
   else if(suaraTerdeteksi)status="<span class=\"ok\">suara terdeteksi ✓ mulut bergerak</span>";
   else status="<span class=\"tunggu\">menunggu suara — bicara seperti biasa dekat HP</span>";
@@ -1305,14 +839,14 @@ function perbaruiLevelMentahUI(pct){
 /* Track mati/mute/bisu: restart aliran SEKALI otomatis, lalu beri pesan
    jelas. Tidak mengulang membabi buta. */
 function jadwalRestartMicSekali(sebab,jeda){
-  if(modeMic!=="presisi"||micManualOff)return false;
+  if(micManualOff)return false;
   if(micRestartOtomatis>=1)return false;
   micRestartOtomatis++;
   clearTimeout(micRestartTimer);
   micMsg("<b>"+sebab+"</b> Menyalakan ulang aliran mikrofon sekali secara otomatis…");
   micRestartTimer=setTimeout(function(){
     micRestartTimer=null;
-    if(modeMic!=="presisi"||micManualOff)return;
+    if(micManualOff)return;
     /* lepas aliran lama tuntas, lalu mulai aliran + analyser baru */
     micGeneration++;
     if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
@@ -1346,10 +880,7 @@ function segarkanDiagnosis(){
   var errorTerakhir=typeof diagErrorTerakhir!=="undefined"&&diagErrorTerakhir?diagErrorTerakhir:"— belum ada";
   errEl.textContent=errorTerakhir;
   errEl.className=errorTerakhir.indexOf("—")===0?"":"buruk";
-  var modeEl=$("#diagModeAktif"),sumberEl=$("#diagSumberMulut"),
-      levelEl=$("#diagLevelMentah"),ctxEl=$("#diagAudioCtx"),trackEl=$("#diagTrack");
-  if(modeEl)modeEl.textContent=labelModeMic();
-  if(sumberEl)sumberEl.textContent=sumberDeteksiMulut();
+  var levelEl=$("#diagLevelMentah"),ctxEl=$("#diagAudioCtx"),trackEl=$("#diagTrack");
   if(levelEl)levelEl.textContent=micStream
     ?"RMS "+lastRawRms.toFixed(3)+" ("+Math.round(lastRawDb)+" dB) · meter "+Math.round(lastMeterLevel*100)+"%"+(suaraTerdeteksi?" · suara terdeteksi ✓":"")
     :"— mic belum aktif";
@@ -1408,11 +939,6 @@ var MIC_ERRORS={
 };
 function startMic(opsi){
   opsi=opsi||{};
-  if(modeMic==="perintah"&&voiceOn){
-    /* Anti-rebutan: meter tidak boleh menyala saat recognition memegang mic. */
-    micMsg("<b>Mode perintah suara sedang aktif</b> — mic dipakai pengenalan kata sendirian, jadi meter suara sengaja dimatikan. Mulut mengikuti deteksi bicara. Untuk mulut presisi, ketuk chip <b>Mulut presisi (meter suara)</b> di kartu 1 (perintah suara akan mati dan meter langsung menyala).");
-    return;
-  }
   micManualOff=false;
   if(!opsi.restartOtomatis)micRestartOtomatis=0;
   /* AudioContext dibuat & di-resume di dalam ketukan yang sama — setelah
@@ -1446,9 +972,7 @@ function startMic(opsi){
      juga saat terdeteksi iframe, supaya hasil/error aslinya kelihatan. */
   var masalah=masalahKonteksMic();
   if(masalah)tampilkanPeringatanKonteks(masalah);
-  micMsg(opsi.jedaLepasMic
-    ?"Melepas mic dari pengenalan kata, lalu menyalakan <b>meter presisi</b> sekarang…"
-    :"Meminta izin mikrofon sekarang… kalau Chrome bertanya, pilih <b>Izinkan</b>."+(masalah?" (Konteks terdeteksi bermasalah, tapi permintaan tetap dikirim — hasil/error persisnya akan muncul di sini dan di kotak Diagnosis.)":""));
+  micMsg("Meminta izin mikrofon sekarang… kalau Chrome bertanya, pilih <b>Izinkan</b>."+(masalah?" (Konteks terdeteksi bermasalah, tapi permintaan tetap dikirim — hasil/error persisnya akan muncul di sini dan di kotak Diagnosis.)":""));
   segarkanDiagnosis();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     var errKosong={name:"TypeError",message:"navigator.mediaDevices.getUserMedia tidak tersedia di browser/webview ini"};
@@ -1465,11 +989,9 @@ function startMic(opsi){
     }
   },12000);
   function mulaiGetUserMedia(){
-    if(generasi!==micGeneration||modeMic==="perintah")return;
+    if(generasi!==micGeneration)return;
     /* autoGainControl WAJIB menyala di HP: tanpa itu level mentah mic
-       Android sangat kecil sehingga bicara normal tidak melewati ambang
-       (pengenalan kata memakai gain otomatis, makanya mode otomatis
-       terdeteksi sedangkan meter presisi tidak). */
+       Android sangat kecil sehingga bicara normal tidak melewati ambang. */
     var constraints={audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}};
     diagPanggilCount++;diagPanggilJam=new Date().toLocaleTimeString("id-ID",{hour12:false});segarkanDiagnosis();
     navigator.mediaDevices.getUserMedia(constraints)
@@ -1484,9 +1006,8 @@ function startMic(opsi){
       })
       .then(function(stream){
         izinSelesai=true;
-        if(generasi!==micGeneration||(modeMic==="perintah"&&voiceOn)){
-          /* Permintaan selesai SETELAH mode diganti: langsung lepas lagi
-             supaya tidak merebut mic dari pengenalan kata. */
+        if(generasi!==micGeneration){
+          /* Permintaan selesai SETELAH mic dimatikan: langsung lepas lagi. */
           stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});
           return;
         }
@@ -1503,10 +1024,10 @@ function startMic(opsi){
         var track=stream.getAudioTracks()[0];
         if(track){
           track.onmute=function(){
-            if(generasi!==micGeneration||modeMic!=="presisi")return;
+            if(generasi!==micGeneration)return;
             segarkanDiagnosis();
             if(!jadwalRestartMicSekali("Mikrofon ter-<b>mute</b> oleh sistem/aplikasi lain (track bisu).",1200)){
-              micMsg("Mikrofon ter-<b>mute</b> oleh sistem/aplikasi lain dan restart otomatis sudah pernah dicoba. Kalau sedang live TikTok, mic kemungkinan direbut TikTok — pakai mode <b>Perintah suara + mulut otomatis</b> untuk live ini, atau ketuk chip <b>Mulut presisi</b> lagi untuk mencoba manual.",true);
+              micMsg("Mikrofon ter-<b>mute</b> oleh sistem/aplikasi lain dan restart otomatis sudah pernah dicoba. Kalau sedang live TikTok, mic kemungkinan direbut TikTok — aktifkan mic di sini <b>sebelum</b> mulai live, atau tekan <b>Aktifkan Mikrofon</b> lagi untuk mencoba manual.",true);
             }
           };
           track.onunmute=function(){
@@ -1516,13 +1037,13 @@ function startMic(opsi){
             segarkanDiagnosis();
           };
           track.onended=function(){
-            if(generasi!==micGeneration||micManualOff||modeMic!=="presisi")return;
+            if(generasi!==micGeneration||micManualOff)return;
             if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
             micStream=null;
             if(analyser){try{analyser.disconnect()}catch(e){}analyser=null}
             micStep("stream","err");segarkanDiagnosis();
             if(!jadwalRestartMicSekali("Aliran mikrofon <b>terputus</b> (mic diambil aplikasi lain atau izin dicabut).",600)){
-              micMsg("Aliran mikrofon <b>terputus</b> dan restart otomatis sudah pernah dicoba. Ketuk chip <b>Mulut presisi</b> di kartu 1 atau tombol <b>Aktifkan Mikrofon</b> untuk menyambung lagi.",true);
+              micMsg("Aliran mikrofon <b>terputus</b> dan restart otomatis sudah pernah dicoba. Tekan <b>Aktifkan Mikrofon</b> untuk menyambung lagi.",true);
               $("#btnMic").textContent="Aktifkan Mikrofon";$("#btnMatikanMic").hidden=true;
             }
           };
@@ -1540,15 +1061,12 @@ function startMic(opsi){
             pastikanAudioCtx();
             setTimeout(function(){
               if(generasi===micGeneration&&micStream&&audioCtx&&audioCtx.state!=="running"){
-                micMsg("Mikrofon aktif tapi <b>AudioContext tertidur</b> ("+audioCtx.state+"), jadi meter bisa diam di 0%. Ketuk chip <b>Mulut presisi</b> sekali lagi untuk membangunkannya dari ketukan.",true);
+                micMsg("Mikrofon aktif tapi <b>AudioContext tertidur</b> ("+audioCtx.state+"), jadi meter bisa diam di 0%. Tekan <b>Aktifkan Mikrofon</b> sekali lagi untuk membangunkannya dari ketukan.",true);
                 segarkanDiagnosis();
               }
             },600);
           }
         },500);
-        /* Perintah suara TIDAK menyala otomatis: pengenalan suara Chrome dapat
-           mengirim audio ke layanan transkripsi browser, jadi hanya dimulai
-           saat pengguna sendiri menekan tombol Nyalakan Perintah Suara. */
       })
       .catch(function(err){
         izinSelesai=true;
@@ -1565,18 +1083,9 @@ function startMic(opsi){
         micMsg("<b>"+info.nama+"</b>"+(pesanAman?" — “"+pesanAman+"”":"")+". "+(MIC_ERRORS[info.nama]||"Mikrofon gagal diaktifkan. Coba lagi, atau pakai mode <b>Otomatis</b> sebagai cadangan.")+tambahanIframe,true);
       });
   }
-  /* Jeda singkat hanya bila mic baru dilepas recognition, supaya Chrome
-     Android selesai melepasnya dan track baru tidak bisu. Ketukan chip
-     tetap yang memulai semuanya — tidak ada tombol lain yang harus ditekan. */
-  if(opsi.jedaLepasMic)micMulaiTimer=setTimeout(mulaiGetUserMedia,opsi.jedaLepasMic);
-  else mulaiGetUserMedia();
+  mulaiGetUserMedia();
 }
-$("#btnMic").addEventListener("click",function(){
-  /* Di mode perintah, tombol ini jelas-jelas pindah ke presisi + menyalakan
-     meter; di mode presisi, tombol ini menyalakan/mengkalibrasi ulang meter. */
-  if(modeMic==="perintah")aturModeMic("presisi");
-  else startMic();
-});
+$("#btnMic").addEventListener("click",function(){startMic()});
 $("#sens").addEventListener("input",function(){$("#sensNilai").textContent=this.value});
 $("#btnMatikanMic").addEventListener("click",function(){
   micManualOff=true;micGeneration++;
@@ -1587,8 +1096,8 @@ $("#btnMatikanMic").addEventListener("click",function(){
   lastRawRms=0;lastRawDb=-100;lastMeterLevel=0;suaraTerdeteksi=false;
   ["izin","stream","kalibrasi","suara"].forEach(function(n){micStep(n,"")});
   $("#btnMic").textContent="Aktifkan Mikrofon";this.hidden=true;
-  $("#voiceBadge").classList.remove("tampil");
-  micMsg("Mikrofon dimatikan. Ketuk chip <b>Mulut presisi</b> di kartu 1 atau tekan <b>Aktifkan Mikrofon</b> untuk menyalakan lagi.");
+  $("#suaraBadge").classList.remove("tampil");
+  micMsg("Mikrofon dimatikan. Tekan <b>Aktifkan Mikrofon</b> untuk menyalakan lagi.");
   segarkanDiagnosis();perbaruiLevelMentahUI(0);
 });
 $("#btnTesMulut").addEventListener("click",function(){
@@ -1598,7 +1107,7 @@ $("#btnTesMulut").addEventListener("click",function(){
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState!=="visible")return;
   pastikanAudioCtx();
-  if(micPernahAktif&&!trackMicSehat()&&state.mouthMode==="mic"&&modeMic==="presisi"&&!micManualOff){
+  if(micPernahAktif&&!trackMicSehat()&&state.mouthMode==="mic"&&!micManualOff){
     micMsg("Kembali ke halaman ini — menyambung ulang <b>meter presisi</b> otomatis…");
     startMic();
   }
@@ -1612,13 +1121,12 @@ $$("#mouthModes .chip").forEach(function(b){b.addEventListener("click",function(
     otomatis:"<b>Mode Otomatis:</b> tekan “Mulut Aktif” di bawah karakter, mulut bergerak sendiri tanpa mic. Matikan saat kamu diam.",
     tahan:"<b>Mode Tahan:</b> tekan &amp; tahan karakter saat bicara, lepas saat diam. Ketuk singkat tetap ganti ekspresi."
   }[state.mouthMode];
-  if(state.mouthMode==="mic"&&modeMic==="presisi"&&!trackMicSehat())startMic();
-  segarkanDiagnosis();perbaruiDiagVoice();
+  if(state.mouthMode==="mic"&&!trackMicSehat())startMic();
+  segarkanDiagnosis();
   if(state.mouthMode!=="mic")setBicara(true);
 })});
 
-/* Pola bicara natural untuk mulut otomatis (mode perintah suara + mode
-   otomatis tanpa mic). Bukan gerakan seragam: tiap suku kata amplitudonya
+/* Pola bicara natural untuk mulut otomatis tanpa mic. Bukan gerakan seragam: tiap suku kata amplitudonya
    beda, di antara suku kata mulut menutup (bunyi m/b/p), tiap beberapa
    suku kata ada jeda antar kata yang menutup penuh, dan sesekali ada
    penekanan yang membuka lebih lebar. Lebar/kebulatan mulut juga berganti
@@ -1665,7 +1173,7 @@ function resetPolaBicara(t){
   sukuKataBerikutnya(polaBicara,t||performance.now());
 }
 var mouthOv=$("#mouthOv"), charBounce=$("#charBounce"), meterFill=$("#meterFill"),
-    levelAngka=$("#levelAngka"), voiceBadge=$("#voiceBadge");
+    levelAngka=$("#levelAngka"), suaraBadge=$("#suaraBadge");
 var smooth=0,suaraTerdeteksi=false,frameTerakhir=0;
 var gigiAtas=document.getElementById("gigiAtas"),lidahMulut=document.getElementById("lidahMulut");
 var ronggaPath=document.getElementById("ronggaPath"),klipMulutPath=document.getElementById("klipMulutPath"),
@@ -1771,7 +1279,7 @@ function micLevel(t){
     zeroWarned=true;
     pastikanAudioCtx();
     if(!jadwalRestartMicSekali("Mikrofon aktif tapi level mentah selalu <b>~0</b> (track bisu — sering terjadi habis ganti mode atau mic direbut aplikasi lain).",500)){
-      micMsg("Mikrofon aktif tapi level mentah tetap <b>~0</b> walau sudah di-restart sekali — mic kemungkinan sedang dipakai TikTok/aplikasi lain. Aktifkan mic di sini <b>sebelum</b> mulai live TikTok, atau pakai mode <b>Perintah suara + mulut otomatis</b> yang terbukti terdeteksi. Screenshot kotak Diagnosis kalau mau dicek.",true);
+      micMsg("Mikrofon aktif tapi level mentah tetap <b>~0</b> walau sudah di-restart sekali — mic kemungkinan sedang dipakai TikTok/aplikasi lain. Aktifkan mic di sini <b>sebelum</b> mulai live TikTok. Screenshot kotak Diagnosis kalau mau dicek.",true);
       segarkanDiagnosis();
     }
   }
@@ -1779,19 +1287,18 @@ function micLevel(t){
 }
 function frame(t){
   var target=0,meterLevel=0;
+  var dt=Math.min(64,Math.max(1,t-(frameTerakhir||t)));frameTerakhir=t;
   if(analyser){meterLevel=micLevel(t)}
+  /* Emosi otomatis dibaca dari aliran meter yang sama (tanpa deteksi kata):
+     pola burst tawa -> ngakak, teriakan berkelanjutan -> semangat,
+     lonjakan mendadak dari diam -> kaget. */
+  prosesEmosiLive(t,meterLevel,dt);
+  if(t<tesEmosiSampai)meterLevel=Math.max(meterLevel,emosiEnv);
   /* Mulut otomatis: pola bicara natural — amplitudo tiap suku kata beda,
      jeda antar kata menutup, sesekali penekanan membuka lebar. */
   var auto=levelPolaBicara(polaBicara,t);
-  /* Mode perintah suara: tidak ada meter (mic dipegang recognition), jadi
-     mulut digerakkan event deteksi bicara + pola natural di atas, dan
-     menutup saat speechend. Inilah mode live PiP + perintah suara. */
-  var bicaraRecognition=modeMic==="perintah"&&voiceOn&&state.bicara&&
-    (bicaraTerdeteksi||t<bicaraSampai);
-  var levelRecognition=bicaraRecognition?Math.min(0.94,auto):0;
   if(state.simLevel!==null&&state.simLevel!==undefined){target=state.simLevel;meterLevel=Math.max(meterLevel,target)}
   else if(t<state.testUntil){target=auto;meterLevel=Math.max(meterLevel,target)}
-  else if(bicaraRecognition){target=levelRecognition;meterLevel=Math.max(meterLevel,target)}
   else if(state.mouthMode==="mic"&&analyser&&state.bicara){
     /* Meter dibuat peka supaya deteksi jelas; bukaan mulut diskala lebih
        lembut supaya bicara normal membuka sedang, bukan menganga terus. */
@@ -1803,19 +1310,25 @@ function frame(t){
   if(target<0.055)target=0;
   /* Smoothing berbasis waktu: attack ±35ms (mengikuti suku kata),
      release ±110ms (menutup lembut), lebih cepat saat benar-benar diam. */
-  var dt=Math.min(64,Math.max(1,t-(frameTerakhir||t)));frameTerakhir=t;
   var tau=target>smooth?35:(target===0?70:110);
   smooth+=(target-smooth)*(1-Math.exp(-dt/tau));
   if(smooth<0.004&&target===0)smooth=0;
   state.level=smooth;
   /* Lebar & kebulatan mulut: dari viseme mic presisi, atau dari suku kata
      pola bicara natural saat mulut otomatis. */
-  var pakaiMic=state.mouthMode==="mic"&&analyser&&modeMic==="presisi";
+  var pakaiMic=state.mouthMode==="mic"&&!!analyser;
   var wideTarget=pakaiMic?state.vowelWide:polaBicara.wide;
   var roundTarget=pakaiMic?(state.mouthRoundTarget||0.25):polaBicara.round;
+  /* Mulut emosi: ngakak membuka lebar & melebar mengikuti burst tawa,
+     kaget membulat kecil (mulut "o"), semangat membuka saat teriak. */
+  if(ngakakAmt>0.04){wideTarget=Math.max(wideTarget,0.95+0.2*ngakakAmt);roundTarget=Math.min(roundTarget,0.12)}
+  else if(kagetAmt>0.3){wideTarget=0.72;roundTarget=0.85}
   state.mouthWide+=(wideTarget-state.mouthWide)*(1-Math.exp(-dt/80));
   state.mouthRound+=(roundTarget-state.mouthRound)*(1-Math.exp(-dt/80));
   var openAmt=state.expr==="ngakak"?Math.max(0.55,smooth):smooth;
+  if(ngakakAmt>0.03)openAmt=Math.max(openAmt,ngakakAmt*(0.62+0.38*emosiEnv));
+  if(semangatAmt>0.03)openAmt=Math.max(openAmt,semangatAmt*(0.35+0.45*emosiEnv));
+  if(kagetAmt>0.03)openAmt=Math.max(openAmt,kagetAmt*0.5);
   /* Mulut menyempit (o/u) sedikit lebih tinggi; melebar (a/e) lebih pipih. */
   var tinggi=Math.min(1,openAmt*(1.12-state.mouthWide*0.14));
   var lebar=state.mouthWide*(0.9+openAmt*0.1);
@@ -1833,26 +1346,31 @@ function frame(t){
   /* Rahang/dagu turun sangat halus + pipi terangkat saat suara keras/senyum.
      Saat diam semua opacity 0 — wajah persis gambar asli. */
   var senyum=(state.expr==="senang"||state.expr==="ngakak")?0.16:0;
-  var pipi=Math.min(0.34,Math.max(0,smooth-0.5)*0.55+senyum*(0.4+smooth));
+  var pipi=Math.min(0.42,Math.max(0,smooth-0.5)*0.55+senyum*(0.4+smooth)+ngakakAmt*0.28);
   if(pipiKiriEl)pipiKiriEl.setAttribute("opacity",pipi.toFixed(3));
   if(pipiKananEl)pipiKananEl.setAttribute("opacity",(pipi*0.9).toFixed(3));
   if(bayangRahangEl){
     bayangRahangEl.setAttribute("opacity",(openAmt*0.22).toFixed(3));
     bayangRahangEl.setAttribute("cy",(376+openAmt*5).toFixed(1));
   }
-  /* Anggukan mikro mengikuti penekanan suara — amplitudo kecil saja. */
+  /* Anggukan mikro mengikuti penekanan suara — amplitudo kecil saja.
+     Emosi menambah gerak badan: ngakak berguncang & membungkuk-mengangguk
+     mengikuti burst, semangat melonjak, kaget tersentak ke atas. */
   state.nod=(state.nod||0)+((smooth*2.2)-(state.nod||0))*(1-Math.exp(-dt/140));
-  charBounce.style.transform="translateY("+(-smooth*2.2+state.nod*0.55).toFixed(2)+"px) rotate("+(smooth*0.35).toFixed(3)+"deg)";
+  var goyangNgakak=ngakakAmt*Math.sin(t*0.045)*3.4;
+  var anggukNgakak=ngakakAmt*(emosiEnv*7-Math.abs(Math.sin(t*0.022))*4);
+  var lompatSemangat=semangatAmt*Math.abs(Math.sin(t*0.011))*11;
+  var sentakKaget=kagetAmt*7;
+  charBounce.style.transform="translateY("+(-smooth*2.2+state.nod*0.55+anggukNgakak-lompatSemangat-sentakKaget).toFixed(2)+"px) rotate("+(smooth*0.35+goyangNgakak+ngakakAmt*emosiEnv*2.2).toFixed(3)+"deg)";
   perbaruiKedip(t);
-  ekspresiDariSuara(t,meterLevel);
   /* meter + indikator suara (selalu hidup saat mic aktif, untuk diagnosis) */
   var pct=Math.round(Math.max(meterLevel,smooth)*100);
   meterFill.style.width=pct+"%";
   levelAngka.textContent=pct+"%";
-  var deteksi=(!!analyser&&modeMic==="presisi"&&meterLevel>0.09)||(modeMic==="perintah"&&bicaraTerdeteksi);
+  var deteksi=!!analyser&&meterLevel>0.09;
   if(deteksi!==suaraTerdeteksi){
     suaraTerdeteksi=deteksi;
-    voiceBadge.classList.toggle("tampil",deteksi);
+    suaraBadge.classList.toggle("tampil",deteksi);
     if(deteksi){
       micStep("suara","ok");
       /* Aliran terbukti sehat: jatah restart otomatis dipulihkan. */
@@ -1916,6 +1434,8 @@ function jadwalKedip(t){
 }
 function perbaruiKedip(t){
   if(state.blinkPaksa!==null&&state.blinkPaksa!==undefined){terapkanKedip(state.blinkPaksa);return}
+  if(kagetAmt>0.35){terapkanKedip(0);return} /* kaget: mata melebar */
+  if(ngakakAmt>0.04){terapkanKedip(Math.min(0.92,0.5+0.42*ngakakAmt+0.08*Math.sin(t*0.03)));return} /* ngakak: mata menyipit senang */
   if(state.expr==="ngakak"){terapkanKedip(0.72);return} /* mata menyipit tertawa */
   if(!kedipMulai&&t>=kedipBerikutnya){
     kedipMulai=t;kedipDurasi=125+Math.random()*55; /* 125-180ms total */
@@ -1938,35 +1458,281 @@ function perbaruiKedip(t){
     state.blinkUntil=t+40;
   }else if(state.blinkAmt!==0){terapkanKedip(0)}
 }
-/* Ekspresi otomatis dari suara (hands-free saat PiP):
-   teriakan -> kaget sesaat, denyut tawa -> ngakak/senang.
-   Tidak menimpa ekspresi yang baru dipilih manual / reaksi berjalan. */
-var kerasSejak=0,puncakSuara=[],autoExprCooldown=0,levelSebelumnya=0;
-function ekspresiDariSuara(t,level){
-  if(state.mouthMode!=="mic")return;
-  if(!analyser&&modeMic!=="perintah")return;
-  if(t<autoExprCooldown||t-state.exprManualAt<3500||t<state.popUntil)return;
-  if(level>0.8){if(!kerasSejak)kerasSejak=t}
-  else kerasSejak=0;
-  if(kerasSejak&&t-kerasSejak>260){
-    kerasSejak=0;autoExprCooldown=t+4500;
-    setExpr("kaget",true,true);
-    setTimeout(function(){if(state.expr==="kaget")setExpr("normal",true,true)},1500);
-    return;
-  }
-  /* tawa: beberapa puncak level berurutan dengan lembah di antaranya */
-  if(level>0.42&&levelSebelumnya<=0.42){
-    puncakSuara.push(t);
-    puncakSuara=puncakSuara.filter(function(x){return t-x<1100});
-    if(puncakSuara.length>=4){
-      puncakSuara=[];autoExprCooldown=t+5000;
-      setExpr("ngakak",true,true);
-      spawnParticles("hati",10);
-      setTimeout(function(){if(state.expr==="ngakak")setExpr("senang",true,true)},1700);
-      setTimeout(function(){if(state.expr==="senang")setExpr("normal",true,true)},3400);
+/* ---------- emosi otomatis dari suara (tanpa deteksi kata) ----------
+   Dibaca dari level meter mulut presisi yang sama:
+   - KETAWA: ledakan amplitudo (burst) pendek berulang ±3-6x/detik dengan
+     lembah dalam di antaranya, minimal 4 burst dalam ±1,25 detik.
+     Bicara biasa tidak memicu: puncaknya lebih rendah, burst-nya lebih
+     panjang, dan lembahnya tidak sedalam tawa.
+   - SEMANGAT: level sangat tinggi berkelanjutan (>±0,35 detik).
+   - KAGET: lonjakan mendadak dari diam ke level tinggi.
+   Detektor dibuat sebagai pabrik supaya pola mock bisa diuji persis
+   dengan kode yang sama (ujiPolaEmosi) tanpa mengganggu siaran langsung. */
+function buatDetektorEmosi(sensAwal){
+  var sens=sensAwal||5;
+  var env=0,lastT=null,riwayat=[];
+  var diBurst=false,burstMulai=0,burstPuncak=0,bursts=[];
+  var kerasSejak=0;
+  var ketawaSampai=0,semangatSampai=0,kagetSampai=0,kagetCooldownSampai=0;
+  var intensitasKetawa=0;
+  function ambangTinggi(){return 0.62-(sens-5)*0.035} /* sens 1:0,76 .. 10:0,445 */
+  function polaTawaValid(daftar,tinggi){
+    if(daftar.length<4)return false;
+    var empat=daftar.slice(-4);
+    var puncakRata=0;
+    for(var i=0;i<4;i++)puncakRata+=empat[i].puncak/4;
+    if(puncakRata<tinggi+0.06)return false;
+    var jedaMin=1e9,jedaMaks=0;
+    for(var j=1;j<4;j++){
+      var jeda=empat[j].t-empat[j-1].t;
+      if(jeda<120||jeda>430)return false;
+      if(jeda<jedaMin)jedaMin=jeda;
+      if(jeda>jedaMaks)jedaMaks=jeda;
     }
+    return jedaMaks/Math.max(1,jedaMin)<2.3; /* irama cukup teratur */
   }
-  levelSebelumnya=level;
+  return{
+    setSensitivitas:function(v){sens=Math.min(10,Math.max(1,v||5))},
+    reset:function(){env=0;lastT=null;riwayat=[];diBurst=false;bursts=[];
+      kerasSejak=0;ketawaSampai=0;semangatSampai=0;kagetSampai=0},
+    proses:function(level,t){
+      var dt=lastT===null?16:Math.min(100,Math.max(1,t-lastT));lastT=t;
+      /* envelope burst: attack cepat, release cukup cepat supaya lembah
+         antar "ha" terlihat, tapi tidak secepat suku kata bicara */
+      var tau=level>env?28:55;
+      env+=(level-env)*(1-Math.exp(-dt/tau));
+      riwayat.push({t:t,env:env});
+      while(riwayat.length&&t-riwayat[0].t>600)riwayat.shift();
+      var tinggi=ambangTinggi(),rendah=tinggi*0.45;
+      var kejadian=null;
+      /* --- kaget: dari diam (<0,18) melonjak tajam ke >0,82 --- */
+      if(t>kagetCooldownSampai&&t>=ketawaSampai&&env>0.82){
+        var diamSebelumnya=false,baruNaik=false;
+        for(var i=0;i<riwayat.length;i++){
+          var r=riwayat[i];
+          if(t-r.t>=140&&t-r.t<=520&&r.env<0.18)diamSebelumnya=true;
+          if(t-r.t>=60&&t-r.t<=150&&r.env<0.3)baruNaik=true;
+        }
+        if(diamSebelumnya&&baruNaik){
+          kagetSampai=t+950;kagetCooldownSampai=t+2600;kejadian="kaget";
+        }
+      }
+      /* --- semangat: sangat keras berkelanjutan --- */
+      if(env>0.8){if(!kerasSejak)kerasSejak=t}
+      else if(env<0.62)kerasSejak=0;
+      if(kerasSejak&&t-kerasSejak>350&&t>=ketawaSampai){
+        if(t>=semangatSampai)kejadian="semangat";
+        semangatSampai=t+550;
+      }
+      /* --- ketawa: burst pendek berulang dengan lembah dalam --- */
+      if(!diBurst&&env>=tinggi){diBurst=true;burstMulai=t;burstPuncak=env}
+      if(diBurst){
+        if(env>burstPuncak)burstPuncak=env;
+        if(env<rendah){
+          diBurst=false;
+          var durasi=t-burstMulai;
+          if(durasi>=40&&durasi<=300){
+            bursts.push({t:burstMulai,puncak:burstPuncak,durasi:durasi});
+            bursts=bursts.filter(function(b){return t-b.t<1250});
+            if(polaTawaValid(bursts,tinggi)){
+              if(t>=ketawaSampai)kejadian="ketawa";
+              ketawaSampai=t+950;
+              intensitasKetawa=Math.min(1,0.55+burstPuncak*0.5);
+            }
+          }else{
+            bursts=[]; /* burst kepanjangan = bicara/teriak, bukan tawa */
+          }
+        }
+      }
+      var emosi=t<ketawaSampai?"ketawa"
+        :t<semangatSampai?"semangat"
+        :t<kagetSampai?"kaget"
+        :env>0.1?"bicara":"diam";
+      var intensitas=emosi==="ketawa"?intensitasKetawa*(0.6+0.4*env)
+        :emosi==="semangat"?Math.min(1,env)
+        :emosi==="kaget"?Math.max(0,(kagetSampai-t)/950)
+        :env;
+      return{emosi:emosi,intensitas:intensitas,env:env,kejadian:kejadian,
+        burst:bursts.length,ketawaSampai:ketawaSampai};
+    }
+  };
+}
+var emosiAktif=true,sensTawa=5;
+var detektorEmosi=buatDetektorEmosi(sensTawa);
+var emosiSekarang="diam",emosiIntensitas=0,emosiEnv=0;
+var ngakakAmt=0,semangatAmt=0,kagetAmt=0;
+var ketawaVisualSampai=0,ketawaVisualIntensitas=0;
+var semangatVisualSampai=0,kagetVisualSampai=0;
+var tesEmosiSampai=0,tesEmosiJenis="";
+var popTawaTerakhir=-10000,popTawaGiliran=0,partikelEmosiTerakhir=0;
+var emosiExprAuto=false,emosiStatusKunci="";
+var LABEL_EMOSI={
+  diam:"Emosi terdeteksi: Diam",
+  bicara:"Emosi terdeteksi: Bicara — mulut presisi mengikuti suaramu.",
+  ketawa:"Emosi terdeteksi: Ketawa — karakter ikut NGAKAK!",
+  semangat:"Emosi terdeteksi: Semangat — karakter melonjak!",
+  kaget:"Emosi terdeteksi: Kaget — karakter tersentak!",
+  mati:"Emosi otomatis mati — nyalakan supaya karakter ikut ngakak saat kamu ketawa."
+};
+function perbaruiStatusEmosi(){
+  var kunci=emosiSekarang+"|"+(analyser?"mic":"tanpa-mic");
+  if(kunci===emosiStatusKunci)return;
+  emosiStatusKunci=kunci;
+  var kotak=$("#emosiStatus"),teks=$("#emosiStatusTeks");
+  if(!kotak||!teks)return;
+  kotak.setAttribute("data-emosi",emosiSekarang);
+  teks.textContent=emosiSekarang==="diam"&&!analyser
+    ?"Emosi terdeteksi: Diam — aktifkan mikrofon di kartu 3, lalu bicara / ketawa untuk mengetesnya."
+    :LABEL_EMOSI[emosiSekarang];
+}
+function bolehGantiExprEmosi(t){
+  return t>=reaksiPopSampai&&t-state.exprManualAt>1200;
+}
+function mulaiKetawaVisual(t,intensitas){
+  ketawaVisualSampai=Math.max(ketawaVisualSampai,t+950);
+  ketawaVisualIntensitas=Math.max(0.55,Math.min(1,intensitas||0.9));
+  if(t>=reaksiPopSampai&&t-popTawaTerakhir>4200){
+    popTawaTerakhir=t;
+    pop(popTawaGiliran++%2?"WKWKWK":"HAHAHA!",popTawaGiliran%2?"#ff7aa8":"#ffc94d");
+  }
+  spawnParticles("tawa",26);
+  partikelEmosiTerakhir=t;
+  if(bolehGantiExprEmosi(t)){setExpr("ngakak",true,true);emosiExprAuto=true;
+    bubble.textContent="HAHAHA!";showBubble()}
+}
+function mulaiSemangatVisual(t){
+  semangatVisualSampai=Math.max(semangatVisualSampai,t+1400);
+  spawnParticles("api",22);spawnParticles("kilat",10);
+  partikelEmosiTerakhir=t;
+  if(bolehGantiExprEmosi(t)){setExpr("senang",true,true);emosiExprAuto=true;
+    bubble.textContent="Ayo, semangat!";showBubble()}
+}
+function mulaiKagetVisual(t){
+  kagetVisualSampai=Math.max(kagetVisualSampai,t+950);
+  spawnParticles("kilat",12);
+  partikelEmosiTerakhir=t;
+  if(bolehGantiExprEmosi(t)){setExpr("kaget",true,true);emosiExprAuto=true;
+    bubble.textContent="Wah, kaget!";showBubble()}
+}
+function tesEmosi(nama){
+  var t=performance.now();
+  tesEmosiJenis=nama;
+  if(nama==="ngakak"){tesEmosiSampai=t+3400;mulaiKetawaVisual(t,0.95)}
+  else if(nama==="semangat"){tesEmosiSampai=t+2200;mulaiSemangatVisual(t)}
+  else{tesEmosiSampai=t+1150;mulaiKagetVisual(t)}
+  window.scrollTo({top:0,behavior:"instant"}); /* langsung ke karakter, jangan sampai efeknya terlewat */
+}
+function prosesEmosiLive(t,meterLevel,dt){
+  if(!emosiAktif){
+    emosiSekarang="mati";emosiIntensitas=0;emosiEnv=0;
+  }else if(t<tesEmosiSampai){
+    /* simulasi dari tombol Tes: pola burst tawa / teriak / lonjakan */
+    emosiSekarang=tesEmosiJenis==="ngakak"?"ketawa":tesEmosiJenis;
+    emosiEnv=tesEmosiJenis==="ngakak"
+      ?0.15+0.8*Math.pow(Math.abs(Math.sin(t/68)),1.5)
+      :tesEmosiJenis==="semangat"?0.92
+      :Math.max(0.1,(tesEmosiSampai-t)/1150);
+    emosiIntensitas=tesEmosiJenis==="ngakak"?0.95:0.9;
+    if(tesEmosiJenis==="ngakak")ketawaVisualSampai=Math.max(ketawaVisualSampai,t+400);
+    if(tesEmosiJenis==="semangat")semangatVisualSampai=Math.max(semangatVisualSampai,t+400);
+    if(tesEmosiJenis==="kaget")kagetVisualSampai=Math.max(kagetVisualSampai,t+200);
+  }else if(analyser&&state.mouthMode==="mic"){
+    var hasil=detektorEmosi.proses(meterLevel,t);
+    emosiSekarang=hasil.emosi;emosiIntensitas=hasil.intensitas;emosiEnv=hasil.env;
+    if(hasil.kejadian==="ketawa")mulaiKetawaVisual(t,hasil.intensitas);
+    else if(hasil.kejadian==="semangat")mulaiSemangatVisual(t);
+    else if(hasil.kejadian==="kaget")mulaiKagetVisual(t);
+    if(hasil.emosi==="ketawa"){
+      ketawaVisualSampai=Math.max(ketawaVisualSampai,t+700);
+      ketawaVisualIntensitas=Math.max(ketawaVisualIntensitas,hasil.intensitas);
+    }
+    if(hasil.emosi==="semangat")semangatVisualSampai=Math.max(semangatVisualSampai,t+600);
+    if(hasil.emosi==="kaget")kagetVisualSampai=Math.max(kagetVisualSampai,t+300);
+  }else{
+    emosiSekarang="diam";emosiIntensitas=0;emosiEnv=0;
+  }
+  /* partikel berkala selama ngakak/semangat berlangsung */
+  if(emosiAktif&&(emosiSekarang==="ketawa"||emosiSekarang==="semangat")
+     &&t-partikelEmosiTerakhir>650){
+    partikelEmosiTerakhir=t;
+    spawnParticles(emosiSekarang==="ketawa"?"tawa":"api",12);
+  }
+  /* kembali ke wajah normal setelah emosi otomatis selesai */
+  if(emosiExprAuto&&(emosiSekarang==="diam"||emosiSekarang==="bicara"||emosiSekarang==="mati")
+     &&t>=ketawaVisualSampai&&t>=semangatVisualSampai&&t>=kagetVisualSampai){
+    emosiExprAuto=false;
+    if(state.expr==="ngakak"||state.expr==="senang"||state.expr==="kaget")
+      setExpr("normal",true,true);
+  }
+  /* amplitudo visual dihaluskan: masuk cepat, keluar lembut */
+  function dekati(nilai,target,tauNaik,tauTurun){
+    var tau=target>nilai?tauNaik:tauTurun;
+    var baru=nilai+(target-nilai)*(1-Math.exp(-dt/tau));
+    return Math.abs(baru-target)<0.004?target:baru;
+  }
+  ngakakAmt=dekati(ngakakAmt,
+    emosiAktif&&t<ketawaVisualSampai?ketawaVisualIntensitas:0,90,280);
+  semangatAmt=dekati(semangatAmt,
+    emosiAktif&&t<semangatVisualSampai?1:0,110,300);
+  kagetAmt=dekati(kagetAmt,
+    emosiAktif&&t<kagetVisualSampai?Math.min(1,(kagetVisualSampai-t)/520):0,40,220);
+  $("#charWrap").classList.toggle("ngakak",state.expr==="ngakak"||ngakakAmt>0.22);
+  perbaruiStatusEmosi();
+}
+/* Panel emosi: nyala/mati, sensitivitas tawa, tombol tes */
+$("#btnEmosi").addEventListener("click",function(){
+  emosiAktif=!emosiAktif;
+  this.setAttribute("aria-pressed",emosiAktif?"true":"false");
+  this.classList.toggle("off",!emosiAktif);
+  this.textContent=emosiAktif?"Emosi otomatis: nyala":"Emosi otomatis: mati";
+  if(!emosiAktif){detektorEmosi.reset();tesEmosiSampai=0}
+  emosiStatusKunci="";perbaruiStatusEmosi();
+});
+$("#sensTawa").addEventListener("input",function(){
+  sensTawa=parseInt(this.value,10)||5;
+  $("#sensTawaNilai").textContent=sensTawa;
+  detektorEmosi.setSensitivitas(sensTawa);
+});
+$("#btnTesNgakak").addEventListener("click",function(){tesEmosi("ngakak")});
+$("#btnTesSemangat").addEventListener("click",function(){tesEmosi("semangat")});
+$("#btnTesKaget").addEventListener("click",function(){tesEmosi("kaget")});
+/* Uji pola mock dengan detektor yang sama persis: bicara normal tidak
+   boleh memicu ngakak, burst tawa harus, teriakan -> semangat,
+   lonjakan dari diam -> kaget. */
+function levelPolaUji(nama,t){
+  if(nama==="bicara"){
+    var siklus=270,i=Math.floor(t/siklus),fase=(t%siklus)/siklus;
+    var amp=0.4+0.13*Math.sin(i*2.7); /* puncak 0,27-0,53 */
+    return 0.14+amp*Math.pow(Math.sin(Math.PI*fase),1.2);
+  }
+  if(nama==="ketawa"){
+    if(t<300||t>2500)return 0.04;
+    var p=(t-300)%215;
+    return p<125?0.08+0.84*Math.sin(Math.PI*p/125):0.05;
+  }
+  if(nama==="teriak"){
+    if(t<400)return 0.92*(t/400);
+    if(t<1500)return 0.92;
+    return 0.04;
+  }
+  if(nama==="kaget"){
+    return t>=700&&t<860?0.92:0.04;
+  }
+  return 0.04;
+}
+function ujiPolaEmosi(nama){
+  var det=buatDetektorEmosi(sensTawa);
+  var kejadian=[],terlihat=[],emosiAkhir="diam";
+  for(var t=0;t<=3400;t+=16){
+    var h=det.proses(levelPolaUji(nama,t),t);
+    if(h.kejadian)kejadian.push({jenis:h.kejadian,t:t});
+    if(terlihat.indexOf(h.emosi)<0)terlihat.push(h.emosi);
+    emosiAkhir=h.emosi;
+  }
+  return{pola:nama,kejadian:kejadian,emosiTerlihat:terlihat,emosiAkhir:emosiAkhir,
+    pernahKetawa:terlihat.indexOf("ketawa")>=0,
+    pernahSemangat:terlihat.indexOf("semangat")>=0,
+    pernahKaget:terlihat.indexOf("kaget")>=0};
 }
 stage.addEventListener("pointermove",function(ev){
   var r=stage.getBoundingClientRect();
@@ -2073,8 +1839,11 @@ function drawPip(t){ if(t-lastPip<33)return; lastPip=t;
   for(var y=0;y<3;y++)for(var x=0;x<8;x++){c.fillStyle=(x+y)%2?"rgba(70,100,140,.45)":"rgba(220,232,248,.22)";
     c.fillRect(x*45,300+y*22,45,22)}
   c.fillStyle="rgba(255,255,255,.09)";c.font="104px Georgia";c.fillText("♔",12,112);
-  var bob=Math.sin(t*0.002)*4-state.level*8;
-  var tilt=((state.baseTilt||0)+(state.lookX||0)*2.2)*Math.PI/180;
+  var bob=Math.sin(t*0.002)*4-state.level*8
+    +ngakakAmt*(emosiEnv*6-Math.abs(Math.sin(t*0.022))*4)
+    -semangatAmt*Math.abs(Math.sin(t*0.011))*10-kagetAmt*6;
+  var tilt=((state.baseTilt||0)+(state.lookX||0)*2.2
+    +ngakakAmt*Math.sin(t*0.045)*3.4+ngakakAmt*emosiEnv*2.2)*Math.PI/180;
   function gambarKarakter(im){
     if(!im.complete||!im.naturalWidth)return null;
     var sc=Math.min(316/im.naturalWidth,330/im.naturalHeight);
@@ -2096,8 +1865,11 @@ function drawPip(t){ if(t-lastPip<33)return; lastPip=t;
       c.save();c.translate(W/2,H-14+bob);c.rotate(tilt);c.translate(-W/2,-(H-14+bob));
       /* pipi + bayang rahang halus, sama seperti di stage */
       var openAmtP=state.expr==="ngakak"?Math.max(0.55,state.level):state.level;
+      if(ngakakAmt>0.03)openAmtP=Math.max(openAmtP,ngakakAmt*(0.62+0.38*emosiEnv));
+      if(semangatAmt>0.03)openAmtP=Math.max(openAmtP,semangatAmt*(0.35+0.45*emosiEnv));
+      if(kagetAmt>0.03)openAmtP=Math.max(openAmtP,kagetAmt*0.5);
       var senyumP=(state.expr==="senang"||state.expr==="ngakak")?0.16:0;
-      var pipiP=Math.min(0.34,Math.max(0,state.level-0.5)*0.55+senyumP*(0.4+state.level));
+      var pipiP=Math.min(0.42,Math.max(0,state.level-0.5)*0.55+senyumP*(0.4+state.level)+ngakakAmt*0.28);
       function elipsWajah(cx,cy,rx,ry,warna,op){
         if(op<=0.01)return;
         c.save();c.globalAlpha=op;c.fillStyle=warna;
@@ -2255,19 +2027,21 @@ window.awokOverlay={level:function(){return state.level},
   /* aturKedip(0..1) menahan kelopak untuk pengujian; aturKedip(null) melepas */
   aturKedip:function(v){state.blinkPaksa=(v===null||v===undefined)?null:Math.min(1,Math.max(0,v));if(state.blinkPaksa!==null)terapkanKedip(state.blinkPaksa)},
   kedipSekarang:function(){state.blinkPaksa=null;kedipMulai=0;kedipBerikutnya=performance.now()},
-  /* perintahSuara("skakmat","interim"|"final") mensimulasikan transkrip */
-  perintahSuara:function(teks,jenis){return prosesPerintahSuara(teks,jenis||"final")},
-  statusPerintahSuara:function(){return{ didukung:!!SRKonstruktor,aktif:voiceOn,berjalan:recognitionJalan,
-    transkripTerakhir:transkripTerakhir,modeMic:modeMic,bahasa:voiceLang,
-    eventTerakhir:vDiag.eventTerakhir,hasilAsli:vDiag.hasilAsli,restart:voiceRestartCount,
-    bicaraTerdeteksi:bicaraTerdeteksi,streamMeterAktif:!!micStream,analyserAktif:!!analyser,
-    trackPalsuBerhenti:tesTrackBerhenti}},
-  /* aturModeMic("presisi"|"perintah") — perpindahan mode yang sama persis
-     dengan tombol pilihan mode di kartu 1. */
-  aturModeMic:function(mode){aturModeMic(mode)},
-  /* statusMic(): keadaan meter presisi untuk pengujian perpindahan mode */
-  statusMic:function(){var tr=trackMic();return{modeMic:modeMic,
-    sumberDeteksi:sumberDeteksiMulut(),
+  /* statusEmosi(): emosi otomatis yang sedang terdeteksi + amplitudo visual */
+  statusEmosi:function(){return{aktif:emosiAktif,sensitivitasTawa:sensTawa,
+    emosi:emosiSekarang,intensitas:emosiIntensitas,env:emosiEnv,
+    ngakak:ngakakAmt,semangat:semangatAmt,kaget:kagetAmt,
+    popText:state.popText,expr:state.expr}},
+  tesEmosi:function(nama){tesEmosi(nama||"ngakak");return this.statusEmosi()},
+  /* ujiPolaEmosi("bicara"|"ketawa"|"teriak"|"kaget"): pola mock lewat
+     detektor yang sama persis dengan siaran langsung */
+  ujiPolaEmosi:function(nama){return ujiPolaEmosi(nama)},
+  aturSensitivitasTawa:function(v){sensTawa=Math.min(10,Math.max(1,v||5));
+    $("#sensTawa").value=sensTawa;$("#sensTawaNilai").textContent=sensTawa;
+    detektorEmosi.setSensitivitas(sensTawa);return sensTawa},
+  setEmosiAktif:function(on){if(!!on!==emosiAktif)$("#btnEmosi").click();return emosiAktif},
+  /* statusMic(): keadaan meter presisi untuk pengujian */
+  statusMic:function(){var tr=trackMic();return{
     streamAktif:!!micStream,analyserAktif:!!analyser,
     trackSehat:trackMicSehat(),
     trackState:tr?(tr.readyState||"live")+(tr.muted?"/muted":""):"tidak ada",
@@ -2295,36 +2069,14 @@ window.awokOverlay={level:function(){return state.level},
       fraksiTutup:tutup/n,fraksiLebar:lebar/n,
       amplitudoBerbeda:Object.keys(ampUnik).length};
   },
-  /* simulasiRecognition("speechstart"|"result"|"error"|"end"|..., teks)
-     menjalankan handler recognition yang sama persis dengan event asli,
-     memakai objek recognition palsu — untuk pengujian tanpa mic. */
-  simulasiRecognition:function(nama,teks){
-    if(!recognition){
-      recognition={start:function(){},stop:function(){},abort:function(){}};
-      voiceOn=true;modeMic="perintah";hentikanStreamMicMeter();perbaruiModeMicUI();setBicara(true);
-      voiceMulaiPada=performance.now();
-      pasangHandlerRecognition(recognition);
-    }
-    var rec=recognition;
-    if(nama==="result"||nama==="result-interim"){
-      var hasil=[{transcript:teks||"brilian",confidence:0.92}];
-      hasil.isFinal=nama==="result";
-      rec.onresult({resultIndex:0,results:[hasil]});
-    }else if(nama==="error"){
-      rec.onerror({error:teks||"network"});
-    }else if(rec["on"+nama]){
-      rec["on"+nama]();
-    }
-    return this.statusPerintahSuara();
-  },
-  /* pasangStreamMicPalsu(): aliran meter palsu untuk menguji bahwa mode
-     perintah benar-benar menghentikan track meter (anti-rebutan). */
+  /* pasangStreamMicPalsu(rms): aliran meter palsu untuk menguji meter
+     presisi dan deteksi emosi tanpa mikrofon sungguhan. */
   pasangStreamMicPalsu:function(rmsPalsu){
     var track={onmute:null,onunmute:null,onended:null,readyState:"live",muted:false,
-      stop:function(){tesTrackBerhenti++;this.readyState="ended"}};
+      stop:function(){this.readyState="ended"}};
     micStream={getTracks:function(){return[track]},getAudioTracks:function(){return[track]}};
     /* analyser palsu: gelombang sinus dengan RMS sesuai permintaan,
-       supaya meter presisi bisa diuji tanpa mikrofon sungguhan */
+       supaya meter presisi + emosi bisa diuji tanpa mikrofon sungguhan */
     var amplitudo=Math.min(0.95,(rmsPalsu===undefined?0.03:rmsPalsu)*Math.SQRT2);
     analyser={fftSize:1024,frequencyBinCount:512,disconnect:function(){},
       getByteTimeDomainData:function(arr){
@@ -2337,7 +2089,6 @@ window.awokOverlay={level:function(){return state.level},
     resetKalibrasiMic();calibratingUntil=0;calibSamples=[];
     return true;
   },
-  diagPerintahSuara:function(){return JSON.parse(JSON.stringify(vDiag))},
   reaksi:function(nama){reaksi(nama)},
   partikelPip:function(){return pipParticles.length},
   tesMulut:function(){state.simLevel=null;state.testUntil=performance.now()+2600},
