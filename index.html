@@ -42,7 +42,6 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .brand h1 .live{background:linear-gradient(92deg,var(--biru-terang),var(--biru) 70%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .brand p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
-body.clean .brand{display:none}
 
 /* stage */
 .stage-col{position:sticky;top:10px;align-self:start;min-width:0}
@@ -77,7 +76,6 @@ body.clean .brand{display:none}
   font-size:10.5px;font-weight:700;padding:4px 10px}
 .safe.top{top:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent)}
 .safe.bottom{bottom:0;background:linear-gradient(0deg,rgba(0,0,0,.4),transparent)}
-body.clean .safe{display:none}
 #stage.mode-catur .safe.bottom,#stage.mode-kecil .safe{display:none}
 .name-badge{position:absolute;z-index:7;bottom:12px;left:12px;background:rgba(3,10,24,.88);border:1.5px solid var(--biru);box-shadow:0 0 16px rgba(46,166,255,.35);
   color:#fff;font-weight:800;padding:6px 12px;border-radius:999px;font-size:14px;display:flex;gap:7px;align-items:center}
@@ -123,12 +121,10 @@ body.clean .safe{display:none}
 .guide-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;
   opacity:0;transition:opacity .25s ease}
 .guide-ov.tampil{opacity:1}
-body.clean .guide-ov{display:none}
 /* mode atur posisi: tiga objek seret (mata kiri, mata kanan, mulut).
-   Hanya di pratinjau stage — tidak digambar ke PiP dan hilang di mode bersih. */
+   Hanya di pratinjau stage — tidak digambar ke PiP. */
 .drag-layer{position:absolute;inset:0;z-index:6;display:none}
 .char-wrap.mode-atur .drag-layer{display:block}
-body.clean .drag-layer,body.clean #btnSelesaiAturMellyang{display:none!important}
 /* Hanya objek terpilih yang menonjol; yang lain outline sangat tipis
    tanpa pegangan/label, jadi tidak menghalangi pandangan dan tidak
    ketarik tidak sengaja. Objek terkunci ditandai ikon kunci kecil. */
@@ -198,7 +194,6 @@ body.clean .drag-layer,body.clean #btnSelesaiAturMellyang{display:none!important
 /* bar pilihan objek di bawah pratinjau (hanya selama mode atur) */
 .obj-pilih-bar{display:none;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:7px;margin-top:9px}
 body.mode-atur-posisi .obj-pilih-bar{display:grid}
-body.clean .obj-pilih-bar{display:none!important}
 .obj-pilih-bar button{min-height:46px;padding:7px 4px;font-size:12.5px;border-radius:12px;
   background:var(--panel2);color:var(--text);border:1.5px solid var(--line);
   transition:opacity .15s ease}
@@ -219,7 +214,6 @@ body.clean .obj-pilih-bar{display:none!important}
   box-shadow:0 0 3px rgba(0,0,0,.7);pointer-events:none}
 #loupeSeret::before{left:50%;top:8%;bottom:8%;width:1.5px;transform:translateX(-50%)}
 #loupeSeret::after{top:50%;left:8%;right:8%;height:1.5px;transform:translateY(-50%)}
-body.clean #loupeSeret{display:none!important}
 /* selama jari menyeret: label, bar pilihan, tombol melayang, panduan, dan
    pegangan lain memudar/hilang; pegangan aktif semi-transparan */
 body.sedang-seret-objek .obj-seret .label-obj,
@@ -270,8 +264,8 @@ body.mode-atur-posisi #btnSelesaiAturMellyang{display:block}
 .pip-preview .grow{flex:1;min-width:0}
 .pip-preview .cap{font-size:12px;font-weight:800;color:var(--muted);margin:0}
 .pip-preview .status{margin-top:3px}
-.secondary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
-.secondary button,.secondary a{min-height:44px;display:flex;align-items:center;justify-content:center;
+.secondary{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.secondary a{min-height:44px;display:flex;align-items:center;justify-content:center;
   border-radius:12px;background:var(--panel2);color:var(--text);border:1.5px solid var(--line);
   font-weight:700;font-size:13.5px;text-decoration:none;padding:8px 4px;text-align:center}
 
@@ -421,16 +415,6 @@ input[type=color]{width:58px;height:40px;border:1.5px solid var(--line);border-r
 .skor-baris .chip[aria-pressed="true"]{background:linear-gradient(160deg,var(--biru-terang),var(--biru) 65%);
   color:#04182e;border-color:var(--biru-terang)}
 
-/* clean / overlay mode */
-#exitClean{position:fixed;right:12px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;
-  width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.35);color:rgba(255,255,255,.85);font-size:19px;display:none}
-body.clean{padding:0;background:#000}
-body.clean .app{display:block;padding:0;max-width:none}
-body.clean .controls,body.clean .actions,body.clean .secondary,body.clean .pip-preview,body.clean #micStatus,body.clean .pip-hint{display:none}
-body.clean .stage-col{position:static}
-body.clean #stage{border:0;border-radius:0;width:100vw;height:100dvh;aspect-ratio:auto;max-height:none}
-body.clean #exitClean{display:block}
-#stage:fullscreen{border:0;border-radius:0;width:100%;height:100%;aspect-ratio:auto;max-height:none}
 </style>
 </head>
 <body>
@@ -556,8 +540,8 @@ body.clean #exitClean{display:block}
         <button class="chip bg-thumb" data-bg="transparan" aria-pressed="false"><span class="bg-art-mini mini-transparan"></span><span class="bg-nama">Transparan</span></button>
         <button class="chip bg-thumb" data-bg="hijau" aria-pressed="false"><span class="bg-art-mini mini-hijau"></span><span class="bg-nama">Hijau Chroma</span></button>
       </div>
-      <p class="note-line">Pilihan latar tersimpan di browser ini. Latar yang sama tampil di pratinjau, Mode Bersih, dan jendela PiP melayang.</p>
-      <p class="note-line" id="pipBgNote" hidden>Di jendela PiP, latar Transparan tampil gelap elegan — jendela PiP memang tidak bisa transparan. Di layar penuh tetap transparan.</p>
+      <p class="note-line">Pilihan latar tersimpan di browser ini. Latar yang sama tampil di pratinjau dan jendela PiP melayang.</p>
+      <p class="note-line" id="pipBgNote" hidden>Di jendela PiP, latar Transparan tampil gelap elegan — jendela PiP memang tidak bisa transparan.</p>
       <label class="field">Posisi karakter</label>
       <div class="chip-row" id="posRow">
         <button class="chip" data-pos="kiri" aria-pressed="false">Kiri bawah</button>
@@ -581,10 +565,8 @@ body.clean #exitClean{display:block}
       <input type="range" id="sizeRange" min="34" max="92" value="58">
       <label class="field" for="nameInput">Nama tampil di layar</label>
       <input type="text" id="nameInput" value="@tawok_" maxlength="24">
-      <label class="field">Mode bersih &amp; layar penuh</label>
+      <label class="field">Main catur</label>
       <div class="secondary" style="margin-top:0">
-        <button id="btnBersih" type="button">Mode Bersih</button>
-        <button id="btnPenuh" type="button">Layar Penuh</button>
         <a href="https://www.chess.com/play/online" target="_blank" rel="noopener">Buka chess.com</a>
       </div>
       <p class="note-line pip-hint">Jendela melayang bisa <b>digeser ke pojok mana pun</b>. Di beberapa HP, <b>cubit atau tarik sudutnya</b> untuk mengubah ukuran langsung; pilihan <b>Kecil / Sedang / Besar</b> di Tampilan adalah cara pasti dari halaman ini.</p>
@@ -774,14 +756,13 @@ body.clean #exitClean{display:block}
         <p class="kal-judul">Di PC — OBS / TikTok LIVE Studio</p>
         <ol class="langkah">
           <li>Buka NongolLive di Chrome PC, <b>Aktifkan Mikrofon</b> dan tes bicara.</li>
-          <li>Di tab <b>Tampilan</b> pilih latar <b>Hijau Chroma</b>, lalu nyalakan <b>Mode Bersih</b> (atau Layar Penuh) supaya yang tampil hanya karakter di atas hijau.</li>
-          <li>Di OBS / LIVE Studio tambah sumber <b>Window Capture</b> (Tangkap Jendela) untuk jendela Chrome itu, lalu beri filter <b>Chroma Key</b> warna hijau — latarnya hilang, tinggal karakter.</li>
+          <li>Di tab <b>Tampilan</b> pilih latar <b>Hijau Chroma</b> supaya karakter tampil di atas hijau.</li>
+          <li>Di OBS / LIVE Studio tambah sumber <b>Window Capture</b> (Tangkap Jendela) untuk jendela Chrome itu, potong (crop) ke area pratinjau karakter, lalu beri filter <b>Chroma Key</b> warna hijau — latarnya hilang, tinggal karakter.</li>
           <li>Kecilkan dan geser karakternya ke pojok scene, di atas papan catur. Skor Chess.com dari tab <b>Skor</b> ikut tampil di strip bawah karakter.</li>
         </ol>
     </section>
   </main>
 </div>
-<button id="exitClean" aria-label="Keluar dari mode bersih">✕</button>
 <button id="btnSelesaiAturMellyang" type="button">Selesai mengatur</button>
 <div id="loupeSeret" aria-hidden="true"><canvas id="loupeCanvas" width="296" height="296"></canvas></div>
 
@@ -2312,19 +2293,9 @@ $("#nameInput").addEventListener("input",function(){
   gambarUlangPip();
 });
 
-/* ---------- mode bersih & layar penuh ---------- */
+/* jaga layar tetap nyala selama karakter melayang */
 var wakeLock=null;
 function mintaWakeLock(){if("wakeLock" in navigator){navigator.wakeLock.request("screen").then(function(w){wakeLock=w}).catch(function(){})}}
-$("#btnBersih").addEventListener("click",function(){document.body.classList.add("clean");mintaWakeLock();window.scrollTo(0,0)});
-$("#exitClean").addEventListener("click",function(){document.body.classList.remove("clean")});
-$("#btnPenuh").addEventListener("click",function(){
-  document.body.classList.add("clean"); mintaWakeLock();
-  var el=document.documentElement;
-  if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
-});
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape")document.body.classList.remove("clean");
-});
 
 /* parameter URL untuk OBS / LIVE Studio */
 var params=new URLSearchParams(location.search);
@@ -2332,7 +2303,6 @@ var bgParam={green:"hijau",transparent:"transparan",dark:"gelap",gradient:"grada
   black:"hitam",hitam:"hitam",kamar:"kamar",kota:"kota",senja:"senja",bambu:"bambu",
   bintang:"bintang"}[params.get("bg")];
 if(bgParam)setBg(bgParam,false);
-if(params.get("overlay")==="1")document.body.classList.add("clean");
 /* ?mulut=0..1 menahan bukaan mulut untuk pratinjau/pengujian tampilan */
 if(params.get("mulut")!==null){var mv=parseFloat(params.get("mulut"));if(!isNaN(mv))state.simLevel=Math.min(1,Math.max(0,mv))}
 /* ?kedip=0..1 menahan kelopak (0 terbuka, 0.5 setengah, 1 tertutup) untuk pengujian */
@@ -2425,7 +2395,7 @@ function tunjukPanduan(durasi){
 }
 /* Saat slider digeser: panduan tampil + kedip dan mulut tes sesaat,
    supaya langsung kelihatan pas atau tidak. Panduan hanya di pratinjau
-   stage — tidak digambar ke canvas PiP dan disembunyikan di mode bersih. */
+   stage — tidak digambar ke canvas PiP. */
 function tesKalibrasi(durasi){
   if(!state.customOn)return;
   tunjukPanduan(durasi||2600);
@@ -2717,7 +2687,7 @@ $("#btnHapusKarakter").addEventListener("click",function(){
    dan kedua pegangan ikut miring bersama objeknya.
    Pointer events + touch-action:none, jadi halaman tidak ikut scroll
    saat menyeret dengan jari. Pegangan hanya ada di pratinjau stage:
-   tidak digambar ke canvas PiP dan disembunyikan di mode bersih. */
+   tidak digambar ke canvas PiP. */
 var OBJEK_SERET={
   mataKiri:{x:"eyeLX",y:"eyeLY",w:"eyeLW",h:"eyeLH",rot:"eyeLRot",minW:2.5,maxW:26,minH:0.8,maxH:14},
   mataKanan:{x:"eyeRX",y:"eyeRY",w:"eyeRW",h:"eyeRH",rot:"eyeRRot",minW:2.5,maxW:26,minH:0.8,maxH:14},
@@ -3468,7 +3438,7 @@ var pipVideo=$("#pipVideo");
 $("#btnPip").addEventListener("click",function(){
   var st=$("#pipStatus");
   if(!document.pictureInPictureEnabled||!pipVideo.requestPictureInPicture||!pipCanvas.captureStream){
-    st.innerHTML="Browser/HP ini belum mendukung jendela melayang (PiP). Tenang — pakai <b>Mode Bersih</b> layar penuh, hasilnya tetap bagus.";
+    st.innerHTML="Browser/HP ini belum mendukung jendela melayang (PiP). Coba buka NongolLive di <b>Chrome Android terbaru</b>.";
     st.className="status warn";return;
   }
   if(document.pictureInPictureElement){document.exitPictureInPicture().catch(function(){});return}
@@ -3479,11 +3449,11 @@ $("#btnPip").addEventListener("click",function(){
       st.innerHTML="<b>Karakter sudah melayang!</b> Pindah ke tab chess.com dan geser jendelanya ke pojok. Mengubah tampilan di halaman ini langsung mengubah jendela melayangnya.";
       st.className="status"; mintaWakeLock();
     }).catch(function(){
-      st.innerHTML="Jendela melayang gagal dibuka. Coba lagi dan pastikan kamu memakai Chrome Android terbaru, atau pakai <b>Mode Bersih</b> layar penuh.";
+      st.innerHTML="Jendela melayang gagal dibuka. Coba lagi dan pastikan kamu memakai Chrome Android terbaru.";
       st.className="status warn";
     });
   }catch(err){
-    st.innerHTML="Jendela melayang tidak bisa dibuka di browser ini. Pakai <b>Mode Bersih</b> layar penuh.";
+    st.innerHTML="Jendela melayang tidak bisa dibuka di browser ini. Coba Chrome Android terbaru.";
     st.className="status warn";
   }
 });
