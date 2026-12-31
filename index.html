@@ -245,6 +245,20 @@ body.mode-atur-posisi #btnSelesaiAturMellyang{display:block}
 .mouth-ov svg{display:block;width:100%;height:100%;overflow:visible}
 .face-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
 
+/* pilihan mode mulut dekat tombol utama: ikut mic atau otomatis tanpa
+   mic (untuk live TikTok, supaya TikTok yang memegang mikrofon) */
+.mode-mulut-utama{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.mode-mulut-utama button{min-height:54px;padding:9px 8px;border-radius:13px;
+  background:var(--panel2);color:var(--muted);border:1.5px solid var(--line);
+  font-size:13.5px;line-height:1.3;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.mode-mulut-utama button[aria-pressed="true"]{background:linear-gradient(160deg,var(--biru-terang),var(--biru) 65%);
+  color:#04182e;border-color:var(--biru-terang);box-shadow:0 5px 18px rgba(46,166,255,.35)}
+.mode-mulut-note{font-size:12.5px;color:#ffd9a8;line-height:1.5;margin:7px 2px 0}
+.mode-mulut-note b{color:#ffe9c4}
+#mouthModes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#mouthModes .chip{border-radius:13px;min-height:50px;line-height:1.3}
+#mouthModes .chip[data-mode="tahan"]{grid-column:1/-1;min-height:42px}
+
 /* primary actions */
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .actions button{padding:14px 8px;font-size:15.5px}
@@ -503,6 +517,11 @@ input[type=color]{width:58px;height:40px;border:1.5px solid var(--line);border-r
       <button type="button" data-pilih="mulut" aria-pressed="true">Mulut <span class="tanda-kunci" aria-hidden="true">🔒</span></button>
       <button type="button" id="btnKunciObjek" aria-pressed="false">🔒 Kunci Mulut</button>
     </div>
+    <div class="mode-mulut-utama" role="group" aria-label="Pilih mode mulut karakter">
+      <button type="button" class="mode-mulut-btn" data-mode="mic" aria-pressed="true">Mulut ikut mic</button>
+      <button type="button" class="mode-mulut-btn" data-mode="otomatis" aria-pressed="false">Mulut otomatis tanpa mic</button>
+    </div>
+    <p class="mode-mulut-note">Kalau penonton tidak mendengar suaramu saat live, pakai <b>tanpa mic</b> — TikTok bebas memakai mikrofon.</p>
     <div class="actions">
       <button id="btnMic" type="button">Aktifkan Mikrofon</button>
       <button id="btnPip" type="button">Melayangkan Karakter</button>
@@ -574,10 +593,11 @@ input[type=color]{width:58px;height:40px;border:1.5px solid var(--line);border-r
     <section class="card tab-panel" id="panel-suara" role="tabpanel" aria-labelledby="tab-suara" tabindex="0" hidden>
       <h2>Suara — mikrofon &amp; mulut</h2>
       <div class="chip-row" id="mouthModes">
-        <button class="chip" data-mode="mic" aria-pressed="true">Mikrofon HP</button>
-        <button class="chip" data-mode="otomatis" aria-pressed="false">Otomatis tanpa mic</button>
-        <button class="chip" data-mode="tahan" aria-pressed="false">Tahan karakter</button>
+        <button class="chip mode-mulut-btn" data-mode="mic" aria-pressed="true">Mulut ikut mic</button>
+        <button class="chip mode-mulut-btn" data-mode="otomatis" aria-pressed="false">Mulut otomatis (tanpa mic) — untuk live TikTok</button>
+        <button class="chip mode-mulut-btn" data-mode="tahan" aria-pressed="false">Tahan karakter (tanpa mic)</button>
       </div>
+      <p class="mode-mulut-note">Kalau penonton tidak mendengar suaramu saat live, pakai <b>tanpa mic</b> — NongolLive melepas mikrofon sepenuhnya dan TikTok bebas memakainya.</p>
       <div id="micPanel">
         <div class="mic-warn" id="micWarn" hidden role="alert">
           <b>Mikrofon kemungkinan diblokir di tempat kamu membuka halaman ini.</b>
@@ -597,12 +617,14 @@ input[type=color]{width:58px;height:40px;border:1.5px solid var(--line);border-r
         <label class="field" for="sens">Sensitivitas mikrofon — <span class="val" id="sensNilai">19</span></label>
         <input type="range" id="sens" min="4" max="30" step="1" value="19">
         <div class="btn-row">
-          <button id="btnBicara" type="button" aria-pressed="false">Mulut: Mati</button>
-          <button class="chip" id="btnTesMulut" type="button">Tes gerakan mulut</button>
           <button class="chip" id="btnMatikanMic" type="button" hidden>Matikan mikrofon</button>
         </div>
-        <p id="micLog" aria-live="polite"></p>
       </div>
+      <div class="btn-row">
+        <button id="btnBicara" type="button" aria-pressed="false">Mulut: Mati</button>
+        <button class="chip" id="btnTesMulut" type="button">Tes gerakan mulut</button>
+      </div>
+      <p id="micLog" aria-live="polite"></p>
       <p class="status" id="mouthHint"><b>Mikrofon:</b> aktifkan mic dulu, tes sampai meter bergerak, baru mulai live TikTok supaya mic tidak direbut.</p>
       <label class="field" for="gerakRange">Keaktifan gerak — <span class="val" id="gerakNilai">Sedang</span></label>
       <input type="range" id="gerakRange" min="1" max="10" step="1" value="5">
@@ -611,6 +633,7 @@ input[type=color]{width:58px;height:40px;border:1.5px solid var(--line);border-r
         <div class="mic-diag" id="micDiag" aria-label="Diagnosis mikrofon">
           <p class="diag-judul">Diagnosis mikrofon — screenshot kotak ini kalau mic masih gagal</p>
           <dl>
+            <dt>Mode mulut</dt><dd id="diagModeMulut">memeriksa…</dd>
             <dt>Konteks</dt><dd id="diagKonteks">memeriksa…</dd>
             <dt>Koneksi aman (HTTPS)</dt><dd id="diagAman">memeriksa…</dd>
             <dt>mediaDevices</dt><dd id="diagMedia">memeriksa…</dd>
@@ -624,9 +647,9 @@ input[type=color]{width:58px;height:40px;border:1.5px solid var(--line);border-r
           <p class="diag-note">Konteks harus <b>Halaman langsung</b>. Kalau “Di dalam aplikasi lain” atau “File lokal”, buka link https NongolLive langsung di Chrome.</p>
         </div>
         <ol class="langkah">
-          <li>Izin ditolak? Chrome <b>⋮ → Setelan → Setelan situs → Mikrofon</b> → izinkan situs ini. Cek juga <b>Setelan HP → Aplikasi → Chrome → Izin → Mikrofon</b>.</li>
-          <li>Urutan pakai: buka NongolLive di Chrome → aktifkan mic + tes → melayangkan karakter → tab chess.com → baru live TikTok.</li>
-          <li>Meter tetap 0%? Mic kemungkinan dipakai aplikasi lain. Tutup dulu, aktifkan mic di sini, baru live. Mode <b>Otomatis</b> selalu bisa jadi cadangan.</li>
+          <li><b>Penonton tidak mendengar suaramu?</b> Itu rebutan mic Chrome vs TikTok. Pilih <b>Mulut otomatis (tanpa mic)</b> — mikrofon dilepas total dari NongolLive, jadi TikTok yang memakainya untuk penonton. Mulut karakter tetap bergerak berpola frasa-jeda.</li>
+          <li>Urutan live yang aman: pilih <b>tanpa mic</b> → melayangkan karakter → tab chess.com → mulai live TikTok dan pastikan mic TikTok menyala.</li>
+          <li>Mode <b>Mulut ikut mic</b> hanya kalau penonton tetap bisa mendengarmu saat dites. Izin ditolak? Chrome <b>⋮ → Setelan → Setelan situs → Mikrofon</b> → izinkan situs ini. Cek juga <b>Setelan HP → Aplikasi → Chrome → Izin → Mikrofon</b>.</li>
         </ol>
       </details>
     </section>
@@ -747,10 +770,18 @@ input[type=color]{width:58px;height:40px;border:1.5px solid var(--line);border-r
       <h2>Panduan — cara live dari HP</h2>
         <ol class="langkah">
           <li>Sekali saja, izinkan PiP Chrome: <b>Setelan → Perlindungan privasi → Izin khusus → Picture-in-picture → Chrome</b>.</li>
-          <li>Di halaman ini: <b>Aktifkan Mikrofon</b> → tes bicara → kalau mau skor tampil, <b>Mulai skor otomatis</b> di tab <b>Skor</b> → <b>Melayangkan Karakter</b>. Strip skornya ikut melayang di jendela yang sama.</li>
+          <li><b>Pilih mode mulut dulu.</b> Untuk live TikTok, pakai <b>Mulut otomatis tanpa mic</b>: NongolLive tidak memegang mikrofon sama sekali, jadi suara penonton diambil TikTok. Mulut karakter bergerak sendiri berpola frasa dan jeda napas.</li>
+          <li>Kalau mau skor tampil, <b>Mulai skor otomatis</b> di tab <b>Skor</b>, lalu <b>Melayangkan Karakter</b>. Strip skornya ikut melayang di jendela yang sama.</li>
           <li>Pindah ke tab <b>chess.com</b>, geser jendela karakter ke pojok yang tidak menutupi papan dan jam.</li>
-          <li>TikTok: <b>+ → LIVE → Mobile gaming</b> → Portrait → <b>Go LIVE</b> → izinkan berbagi seluruh layar → kembali ke chess.com.</li>
+          <li>TikTok: <b>+ → LIVE → Mobile gaming</b> → Portrait → <b>Go LIVE</b> → izinkan berbagi seluruh layar → pastikan ikon mic TikTok menyala → kembali ke chess.com.</li>
           <li>Biar tidak mati di tengah live (MIUI): kunci Chrome di Recent Apps (ikon gembok), baterai Chrome “Tidak ada batasan”, colok charger, nyalakan Jangan Ganggu.</li>
+        </ol>
+        <p class="kal-judul">Penonton tidak mendengar suaramu?</p>
+        <ol class="langkah">
+          <li>Penyebabnya biasanya rebutan mic: Chrome memegang mikrofon untuk menggerakkan mulut, TikTok jadi tidak kebagian suara.</li>
+          <li>Ganti ke <b>Mulut otomatis tanpa mic</b> di atas pratinjau atau tab <b>Suara</b>. Statusnya harus berbunyi <b>“Mikrofon dilepas, TikTok bebas memakai mic”</b>.</li>
+          <li>Kalau live sudah berjalan dan suara tetap mati, akhiri live sebentar, pastikan mode tanpa mic aktif, lalu mulai live lagi supaya TikTok mengambil mic dari awal.</li>
+          <li>Mode <b>Mulut ikut mic</b> tetap ada untuk tes atau live yang terbukti tidak rebutan; beralih kembali ke mode itu akan meminta mikrofon lagi dari ketukanmu.</li>
         </ol>
         <p class="note-line">Semua isi layar ikut tampil ke penonton, termasuk notifikasi — Jangan Ganggu itu wajib. Tes dulu 1 menit sebelum live beneran.</p>
         <p class="kal-judul">Di PC — OBS / TikTok LIVE Studio</p>
@@ -787,7 +818,18 @@ var KAL_BAWAAN={eyeLX:42.5,eyeLY:27,eyeLW:9,eyeLH:3.2,eyeLRot:0,
   kunciMataKiri:0,kunciMataKanan:0,kunciMulut:0,
   tutupMulutAsli:0,tambalUkuran:130,warnaTambal:"#f1cfc6",
   warnaKelopak:"#f1cfc6",warnaBibir:"#7d4b4e",warnaRongga:"#3c1820"};
-var state={tampilan:{layar:"catur",bg:"hitam",pos:"kanan",ukuran:58,ukuranPip:"sedang",nama:"@tawok_"},mouthMode:"mic",bicara:false,tahan:false,custom:{url:null},customOn:false,customAspect:1,modeAtur:false,objTerpilih:"mulut",kal:Object.assign({},KAL_BAWAAN),level:0,openAmt:0,pipiAmt:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,pitch:0.5,gerakFaktor:0.96,gerak:{x:0,y:0,rot:0,skala:1,miring:0},simLevel:null,blinkAmt:0,blinkPaksa:null};
+/* Mode mulut terakhir diingat. "otomatis" dan "tahan" tidak pernah
+   memegang mikrofon; hanya "mic" yang boleh memanggil getUserMedia,
+   dan itu pun hanya dari ketukan pengguna. */
+var MODE_MULUT_KUNCI="nongollive-mode-mulut";
+function modeMulutTersimpan(){
+  try{
+    var m=localStorage.getItem(MODE_MULUT_KUNCI);
+    if(m==="mic"||m==="otomatis"||m==="tahan")return m;
+  }catch(e){}
+  return "mic";
+}
+var state={tampilan:{layar:"catur",bg:"hitam",pos:"kanan",ukuran:58,ukuranPip:"sedang",nama:"@tawok_"},mouthMode:modeMulutTersimpan(),bicara:false,tahan:false,custom:{url:null},customOn:false,customAspect:1,modeAtur:false,objTerpilih:"mulut",kal:Object.assign({},KAL_BAWAAN),level:0,openAmt:0,pipiAmt:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,pitch:0.5,gerakFaktor:0.96,gerak:{x:0,y:0,rot:0,skala:1,miring:0},simLevel:null,blinkAmt:0,blinkPaksa:null};
 
 /* ---------- gerak karakter (ekspresi lewat gerakan saja) ----------
    Tidak ada tulisan besar atau hiasan beterbangan: yang bergerak hanya
@@ -815,14 +857,35 @@ var lastRawRms=0,lastRawDb=-100,lastMeterLevel=0,lastLevelUpdate=0;
 
 /* ---------- mulut: mikrofon / otomatis / tahan ---------- */
 var btnBicara=$("#btnBicara");
+function segarkanTombolUtamaMulut(){
+  var btn=$("#btnMic");if(!btn)return;
+  if(state.mouthMode==="otomatis"){
+    btn.textContent=state.bicara?"Mulut Otomatis Aktif ✓":"Mulut Otomatis Dijeda";
+    btn.setAttribute("aria-pressed",state.bicara?"true":"false");
+  }else if(state.mouthMode==="tahan"){
+    btn.textContent="Mode Tahan Karakter";
+    btn.setAttribute("aria-pressed","false");
+  }else{
+    btn.textContent=(typeof trackMicSehat==="function"&&trackMicSehat())
+      ?"Mikrofon Aktif ✓":"Aktifkan Mikrofon";
+    btn.setAttribute("aria-pressed",
+      (typeof trackMicSehat==="function"&&trackMicSehat())?"true":"false");
+  }
+}
 function setBicara(on){state.bicara=on;
   if(on&&typeof resetPolaBicara==="function")resetPolaBicara();
   btnBicara.classList.toggle("on",on);
   btnBicara.setAttribute("aria-pressed",on?"true":"false");
-  btnBicara.textContent=on?"Mulut: Aktif":"Mulut: Mati";}
+  btnBicara.textContent=on?"Mulut: Aktif":"Mulut: Mati";
+  segarkanTombolUtamaMulut();}
 btnBicara.addEventListener("click",function(){
   if(state.mouthMode==="mic"&&!trackMicSehat()){startMic();return}
   setBicara(!state.bicara);
+  if(state.mouthMode==="otomatis"){
+    micMsg(state.bicara
+      ?"<b>Mikrofon dilepas, TikTok bebas memakai mic.</b> Mulut otomatis bergerak berpola frasa-jeda di pratinjau dan PiP."
+      :"Mulut otomatis dijeda. <b>Mikrofon tetap dilepas</b>, jadi TikTok tetap bebas memakai mic.");
+  }
 });
 
 /* --- mikrofon: izin, kalibrasi, diagnosis --- */
@@ -848,6 +911,9 @@ function diDalamIframe(){
    nol terus — meter 0% padahal mic aktif. Karena itu dibuat & di-resume di
    dalam ketukan pengguna, dan dicek lagi setelah aliran datang. */
 function pastikanAudioCtx(){
+  /* Mode tanpa mic tidak boleh membuat/membangunkan AudioContext sama
+     sekali — tidak ada alasan audio apa pun di halaman ini saat itu. */
+  if(state.mouthMode!=="mic")return null;
   try{
     if(!audioCtx){var AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC()}
     if(audioCtx&&(audioCtx.state==="suspended"||audioCtx.state==="interrupted")){
@@ -888,6 +954,11 @@ function petaLevelSuara(rms,floor,sens){
 }
 function perbaruiLevelMentahUI(pct){
   var el=$("#levelMentah");if(!el)return;
+  if(state.mouthMode!=="mic"){
+    el.innerHTML="Level mentah: <b>—</b> · meter <b>0%</b> · "+
+      "<span class=\"ok\">mikrofon dilepas — TikTok bebas memakai mic</span>";
+    return;
+  }
   var status;
   if(!micStream)status="<span class=\"tunggu\">mikrofon belum aktif — tekan Aktifkan Mikrofon</span>";
   else if(performance.now()<calibratingUntil)status="<span class=\"tunggu\">kalibrasi suara ruangan… diam sebentar</span>";
@@ -898,14 +969,14 @@ function perbaruiLevelMentahUI(pct){
 /* Track mati/mute/bisu: restart aliran SEKALI otomatis, lalu beri pesan
    jelas. Tidak mengulang membabi buta. */
 function jadwalRestartMicSekali(sebab,jeda){
-  if(micManualOff)return false;
+  if(state.mouthMode!=="mic"||micManualOff)return false;
   if(micRestartOtomatis>=1)return false;
   micRestartOtomatis++;
   clearTimeout(micRestartTimer);
   micMsg("<b>"+sebab+"</b> Menyalakan ulang aliran mikrofon sekali secara otomatis…");
   micRestartTimer=setTimeout(function(){
     micRestartTimer=null;
-    if(micManualOff)return;
+    if(state.mouthMode!=="mic"||micManualOff)return;
     /* lepas aliran lama tuntas, lalu mulai aliran + analyser baru */
     micGeneration++;
     if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
@@ -939,18 +1010,43 @@ function segarkanDiagnosis(){
   var errorTerakhir=typeof diagErrorTerakhir!=="undefined"&&diagErrorTerakhir?diagErrorTerakhir:"— belum ada";
   errEl.textContent=errorTerakhir;
   errEl.className=errorTerakhir.indexOf("—")===0?"":"buruk";
+  var modeEl=$("#diagModeMulut");
+  if(modeEl){
+    modeEl.textContent=state.mouthMode==="otomatis"
+      ?"Mulut otomatis (tanpa mic) — mikrofon dilepas"
+      :state.mouthMode==="tahan"
+      ?"Tahan karakter (tanpa mic) — mikrofon dilepas"
+      :"Mulut ikut mic";
+    modeEl.className=state.mouthMode==="mic"?"":"bagus";
+  }
   var levelEl=$("#diagLevelMentah"),ctxEl=$("#diagAudioCtx"),trackEl=$("#diagTrack");
   if(levelEl)levelEl.textContent=micStream
     ?"RMS "+lastRawRms.toFixed(3)+" ("+Math.round(lastRawDb)+" dB) · meter "+Math.round(lastMeterLevel*100)+"%"+(suaraTerdeteksi?" · suara terdeteksi ✓":"")
-    :"— mic belum aktif";
-  if(levelEl)levelEl.className=suaraTerdeteksi?"bagus":"";
-  if(ctxEl){ctxEl.textContent=audioCtx?audioCtx.state:"belum dibuat";
-    ctxEl.className=audioCtx&&audioCtx.state==="running"?"bagus":audioCtx?"buruk":""}
+    :(state.mouthMode!=="mic"?"— mikrofon dilepas, tidak diukur":"— mic belum aktif");
+  if(levelEl)levelEl.className=suaraTerdeteksi||state.mouthMode!=="mic"?"bagus":"";
+  if(ctxEl){ctxEl.textContent=audioCtx?audioCtx.state
+      :(state.mouthMode!=="mic"?"ditutup / tidak dibuat":"belum dibuat");
+    ctxEl.className=audioCtx&&audioCtx.state==="running"?"bagus"
+      :audioCtx?"buruk":state.mouthMode!=="mic"?"bagus":""}
   if(trackEl){
     var tr=trackMic();
-    trackEl.textContent=!tr?"tidak ada aliran"
-      :(tr.readyState||"live")+(tr.muted?" · muted (bisu)":"")+(analyser?" · analyser terhubung":" · analyser TIDAK terhubung");
-    trackEl.className=tr&&tr.readyState!=="ended"&&!tr.muted&&analyser?"bagus":tr?"buruk":"";
+    var setelan="";
+    if(tr&&tr.getSettings){
+      try{
+        var s=tr.getSettings();
+        setelan=" · EC "+(s.echoCancellation?"nyala":"mati")+
+          " · NS "+(s.noiseSuppression?"nyala":"mati")+
+          " · AGC "+(s.autoGainControl?"nyala":"mati");
+      }catch(e){}
+    }
+    trackEl.textContent=!tr
+      ?(state.mouthMode!=="mic"
+        ?"tidak ada aliran — mikrofon dilepas, TikTok bebas memakai mic"
+        :"tidak ada aliran")
+      :(tr.readyState||"live")+(tr.muted?" · muted (bisu)":"")+
+        (analyser?" · analyser terhubung":" · analyser TIDAK terhubung")+setelan;
+    trackEl.className=tr&&tr.readyState!=="ended"&&!tr.muted&&analyser?"bagus"
+      :tr?"buruk":state.mouthMode!=="mic"?"bagus":"";
   }
 }
 function catatErrorMic(err){
@@ -991,13 +1087,17 @@ function tampilkanPeringatanKonteks(m){
 var MIC_ERRORS={
  NotAllowedError:"Izin mikrofon <b>ditolak</b>. Di Chrome ketuk <b>⋮ → Setelan → Setelan situs → Mikrofon</b> lalu izinkan situs ini, dan cek <b>Setelan HP → Aplikasi → Chrome → Izin → Mikrofon → Izinkan</b>. Setelah itu tekan Aktifkan Mikrofon lagi.",
  NotFoundError:"Mikrofon <b>tidak ditemukan</b> di perangkat ini. Lepas headset Bluetooth yang mungkin bermasalah, lalu coba lagi.",
- NotReadableError:"Mikrofon <b>sedang dipakai aplikasi lain</b> (seringnya TikTok yang sudah live). Aktifkan mic di sini <b>sebelum</b> mulai live TikTok, atau tutup aplikasi lain yang memakai mic, lalu coba lagi.",
+ NotReadableError:"Mikrofon <b>sedang dipakai aplikasi lain</b> (seringnya TikTok yang sudah live). Untuk live, pilih <b>Mulut otomatis tanpa mic</b> supaya TikTok yang memegang mikrofon untuk penonton.",
  OverconstrainedError:"Pengaturan mikrofon tidak cocok dengan perangkat. Coba tekan Aktifkan Mikrofon sekali lagi.",
  SecurityError:"Browser memblokir mikrofon di halaman ini. Buka <b>link NongolLive langsung</b> di <b>Chrome Android</b> (bukan Muse di Chrome, bukan dari dalam aplikasi lain), lalu coba lagi.",
  AbortError:"Permintaan mikrofon terputus. Tekan Aktifkan Mikrofon sekali lagi."
 };
 function startMic(opsi){
   opsi=opsi||{};
+  /* Pagar utama anti-rebutan: mode otomatis/tahan tidak pernah boleh
+     memanggil getUserMedia, dari jalur mana pun (tombol, visibility,
+     restart otomatis, atau pemanggilan basi). */
+  if(state.mouthMode!=="mic")return false;
   micManualOff=false;
   if(!opsi.restartOtomatis)micRestartOtomatis=0;
   /* AudioContext dibuat & di-resume di dalam ketukan yang sama — setelah
@@ -1029,7 +1129,7 @@ function startMic(opsi){
   /* Peringatan konteks hanya ditampilkan — TIDAK menghentikan permintaan.
      Ketukan chip/tombol ini selalu benar-benar memanggil getUserMedia,
      juga saat terdeteksi iframe, supaya hasil/error aslinya kelihatan. */
-  var masalah=masalahKonteksMic();
+  var masalah=state.mouthMode==="mic"?masalahKonteksMic():null;
   if(masalah)tampilkanPeringatanKonteks(masalah);
   micMsg("Meminta izin mikrofon sekarang… kalau Chrome bertanya, pilih <b>Izinkan</b>."+(masalah?" (Konteks terdeteksi bermasalah, tapi permintaan tetap dikirim — hasil/error persisnya akan muncul di sini dan di kotak Diagnosis.)":""));
   segarkanDiagnosis();
@@ -1037,7 +1137,7 @@ function startMic(opsi){
     var errKosong={name:"TypeError",message:"navigator.mediaDevices.getUserMedia tidak tersedia di browser/webview ini"};
     catatErrorMic(errKosong);perbaruiStatusIzin();
     micStep("izin","err");
-    micMsg("<b>TypeError</b> — "+errKosong.message+". Ini biasanya karena halaman dibuka di dalam aplikasi lain. Buka <b>link NongolLive langsung</b> di Chrome Android (langkah Share link di kotak merah di atas), bukan Muse di Chrome. Mode <b>Otomatis</b> tetap bisa dipakai sementara.",true);
+    micMsg("<b>TypeError</b> — "+errKosong.message+". Ini biasanya karena halaman dibuka di dalam aplikasi lain. Buka <b>link NongolLive langsung</b> di Chrome Android (langkah Share link di kotak merah di atas), bukan Muse di Chrome. Mode <b>Mulut otomatis tanpa mic</b> tetap bisa dipakai.",true);
     return;
   }
   var izinSelesai=false;
@@ -1049,17 +1149,23 @@ function startMic(opsi){
   },12000);
   function mulaiGetUserMedia(){
     if(generasi!==micGeneration)return;
-    /* autoGainControl WAJIB menyala di HP: tanpa itu level mentah mic
-       Android sangat kecil sehingga bicara normal tidak melewati ambang. */
-    var constraints={audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}};
+    /* Constraint dilonggarkan total: echoCancellation, noiseSuppression,
+       dan autoGainControl semuanya mati. Pemrosesan suara itu yang
+       membuat sebagian HP mengunci mic untuk satu aplikasi; tanpa itu
+       peluang TikTok ikut memakai mic lebih besar. Deteksi mulut tetap
+       peka karena ambangnya rendah & adaptif mengikuti ruangan. */
+    var constraints={audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}};
     diagPanggilCount++;diagPanggilJam=new Date().toLocaleTimeString("id-ID",{hour12:false});segarkanDiagnosis();
     navigator.mediaDevices.getUserMedia(constraints)
       .catch(function(errAwal){
-        /* Ulangi dengan pengaturan polos HANYA bila pengaturan awal tidak cocok.
-           Penolakan izin tidak diulang, supaya error aslinya tidak tertutup. */
+        /* Ulangi HANYA bila pengaturan awal tidak cocok, dan tetap dengan
+           pemrosesan suara mati — jangan sampai fallback menyalakannya
+           lagi. Penolakan izin tidak diulang, supaya error aslinya
+           tidak tertutup. */
         if(errAwal&&(errAwal.name==="OverconstrainedError"||errAwal.name==="TypeError")){
           diagPanggilCount++;diagPanggilJam=new Date().toLocaleTimeString("id-ID",{hour12:false});segarkanDiagnosis();
-          return navigator.mediaDevices.getUserMedia({audio:true});
+          return navigator.mediaDevices.getUserMedia({audio:{
+            echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
         }
         throw errAwal;
       })
@@ -1086,7 +1192,7 @@ function startMic(opsi){
             if(generasi!==micGeneration)return;
             segarkanDiagnosis();
             if(!jadwalRestartMicSekali("Mikrofon ter-<b>mute</b> oleh sistem/aplikasi lain (track bisu).",1200)){
-              micMsg("Mikrofon ter-<b>mute</b> oleh sistem/aplikasi lain dan restart otomatis sudah pernah dicoba. Kalau sedang live TikTok, mic kemungkinan direbut TikTok — aktifkan mic di sini <b>sebelum</b> mulai live, atau tekan <b>Aktifkan Mikrofon</b> lagi untuk mencoba manual.",true);
+              micMsg("Mikrofon ter-<b>mute</b> oleh sistem/aplikasi lain dan restart otomatis sudah pernah dicoba. Kalau sedang live TikTok, ini rebutan mic — pilih <b>Mulut otomatis tanpa mic</b> supaya TikTok bebas memakai mikrofon untuk penonton.",true);
             }
           };
           track.onunmute=function(){
@@ -1139,88 +1245,232 @@ function startMic(opsi){
           :diDalamIframe()
           ?" <b>Konteksnya masih “Di dalam aplikasi lain”</b> (lihat kotak Diagnosis) — ini yang paling mungkin memblokirnya, dan membuka Muse di Chrome tetap terhitung seperti itu. Buka <b>link https NongolLive langsung</b> di Chrome lewat menu <b>Share link / Bagikan</b> (langkahnya di kotak merah di atas), lalu tekan tombol ini lagi di sana."
           :"";
-        micMsg("<b>"+info.nama+"</b>"+(pesanAman?" — “"+pesanAman+"”":"")+". "+(MIC_ERRORS[info.nama]||"Mikrofon gagal diaktifkan. Coba lagi, atau pakai mode <b>Otomatis</b> sebagai cadangan.")+tambahanIframe,true);
+        micMsg("<b>"+info.nama+"</b>"+(pesanAman?" — “"+pesanAman+"”":"")+". "+(MIC_ERRORS[info.nama]||"Mikrofon gagal diaktifkan. Coba lagi, atau pakai <b>Mulut otomatis tanpa mic</b>.")+tambahanIframe,true);
       });
   }
   mulaiGetUserMedia();
 }
-$("#btnMic").addEventListener("click",function(){startMic()});
+/* Melepas mikrofon TUNTAS: generasi dinaikkan (hasil getUserMedia yang
+   masih menunggu izin akan langsung dihentikan begitu datang), semua
+   track di-stop, analyser/source diputus, dan AudioContext ditutup.
+   Setelah ini Chrome tidak memegang mic sama sekali, jadi TikTok bebas
+   memakainya untuk penonton. */
+function lepasMikrofon(){
+  micManualOff=true;
+  micGeneration++;
+  clearTimeout(micRestartTimer);micRestartTimer=null;
+  clearTimeout(micMulaiTimer);micMulaiTimer=null;
+  if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
+  if(analyser){try{analyser.disconnect()}catch(e){}analyser=null}
+  if(micStream){
+    micStream.getTracks().forEach(function(t){
+      t.onmute=null;t.onunmute=null;t.onended=null;
+      try{t.stop()}catch(e){}
+    });
+    micStream=null;
+  }
+  micData=null;micFreq=null;
+  if(audioCtx){
+    var ctxLama=audioCtx;audioCtx=null;
+    if(ctxLama.state!=="closed"){
+      try{
+        var janjiTutup=ctxLama.close();
+        if(janjiTutup&&janjiTutup.catch)janjiTutup.catch(function(){});
+      }catch(e){}
+    }
+  }
+  lastRawRms=0;lastRawDb=-100;lastMeterLevel=0;suaraTerdeteksi=false;
+  calibSamples=[];micMaxRms=0;
+  ["izin","stream","kalibrasi","suara"].forEach(function(n){micStep(n,"")});
+  var btnMatikan=$("#btnMatikanMic");if(btnMatikan)btnMatikan.hidden=true;
+  var badge=$("#suaraBadge");if(badge)badge.classList.remove("tampil");
+  var meter=$("#meterFill");if(meter)meter.style.width="0%";
+  var angka=$("#levelAngka");if(angka)angka.textContent="0%";
+  segarkanTombolUtamaMulut();
+  segarkanDiagnosis();perbaruiLevelMentahUI(0);
+}
+/* Satu pintu pergantian mode mulut — dipakai pilihan dekat tombol
+   utama, tab Suara, dan pemulihan pilihan terakhir saat halaman dibuka.
+   opsi.dariKetukan: hanya ketukan pengguna yang boleh meminta mic lagi;
+   memulihkan mode "mic" dari simpanan tidak memanggil getUserMedia. */
+function terapkanModeMulut(mode,opsi){
+  opsi=opsi||{};
+  if(mode!=="mic"&&mode!=="otomatis"&&mode!=="tahan")return state.mouthMode;
+  state.mouthMode=mode;
+  state.tahan=false;
+  if(opsi.simpan!==false){
+    try{localStorage.setItem(MODE_MULUT_KUNCI,mode)}catch(e){}
+  }
+  $$(".mode-mulut-btn").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.mode===mode?"true":"false");
+  });
+  $("#micPanel").hidden=mode!=="mic";
+  $("#mouthHint").innerHTML={
+    mic:"<b>Mulut ikut mic:</b> mulut mengikuti suaramu persis. Kalau penonton TikTok tidak mendengar suaramu, ganti ke <b>tanpa mic</b> — itu rebutan mikrofon.",
+    otomatis:"<b>Mulut otomatis (tanpa mic) — untuk live TikTok:</b> NongolLive tidak memegang mikrofon sama sekali, jadi TikTok bebas memakai mic untuk penonton. Mulut bergerak berpola frasa, jeda kata, dan jeda napas. Jeda/nyalakan lewat tombol utama atau tombol Mulut.",
+    tahan:"<b>Tahan karakter (tanpa mic):</b> mikrofon dilepas; tekan &amp; tahan karakter saat bicara, lepas saat diam."
+  }[mode];
+  if(mode!=="mic"){
+    lepasMikrofon();
+    setBicara(mode==="otomatis");
+    if(opsi.umumkan!==false){
+      micMsg(mode==="otomatis"
+        ?"<b>Mikrofon dilepas, TikTok bebas memakai mic.</b> Mulut otomatis bergerak berpola frasa-jeda di pratinjau dan PiP. Sekarang mulai live TikTok seperti biasa."
+        :"<b>Mikrofon dilepas, TikTok bebas memakai mic.</b> Tekan &amp; tahan karakter saat bicara.");
+    }
+  }else if(trackMicSehat()){
+    micManualOff=false;
+    setBicara(true);
+    if(opsi.umumkan!==false)
+      micMsg("Mikrofon aktif — mulut mengikuti suaramu. Kalau penonton tidak mendengarmu saat live, ganti ke <b>Mulut otomatis tanpa mic</b>.");
+  }else{
+    setBicara(false);
+    if(opsi.dariKetukan){
+      startMic();
+    }else if(opsi.umumkan!==false){
+      micMsg("Mode <b>Mulut ikut mic</b>. Tekan <b>Aktifkan Mikrofon</b> untuk meminta mikrofon, tes bicara sampai meter bergerak, lalu melayangkan karakter.");
+    }
+  }
+  segarkanTombolUtamaMulut();
+  segarkanDiagnosis();perbaruiLevelMentahUI(0);
+  return state.mouthMode;
+}
+$$(".mode-mulut-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    terapkanModeMulut(b.dataset.mode,{dariKetukan:true,simpan:true});
+  });
+});
+$("#btnMic").addEventListener("click",function(){
+  if(state.mouthMode==="otomatis"){
+    setBicara(!state.bicara);
+    micMsg(state.bicara
+      ?"<b>Mikrofon dilepas, TikTok bebas memakai mic.</b> Mulut otomatis bergerak berpola frasa-jeda di pratinjau dan PiP."
+      :"Mulut otomatis dijeda. <b>Mikrofon tetap dilepas</b>, jadi TikTok tetap bebas memakai mic.");
+    return;
+  }
+  if(state.mouthMode==="tahan"){
+    micMsg("<b>Mikrofon dilepas, TikTok bebas memakai mic.</b> Tekan &amp; tahan karakter saat bicara, lepas saat diam.");
+    return;
+  }
+  startMic();
+});
 $("#sens").addEventListener("input",function(){$("#sensNilai").textContent=this.value});
 $("#btnMatikanMic").addEventListener("click",function(){
-  micManualOff=true;micGeneration++;
-  clearTimeout(micRestartTimer);clearTimeout(micMulaiTimer);
-  if(micSource){try{micSource.disconnect()}catch(e){}micSource=null}
-  if(micStream){micStream.getTracks().forEach(function(t){t.onmute=null;t.onunmute=null;t.onended=null;t.stop()});micStream=null}
-  if(analyser){try{analyser.disconnect()}catch(e){}analyser=null}
-  lastRawRms=0;lastRawDb=-100;lastMeterLevel=0;suaraTerdeteksi=false;
-  ["izin","stream","kalibrasi","suara"].forEach(function(n){micStep(n,"")});
-  $("#btnMic").textContent="Aktifkan Mikrofon";this.hidden=true;
-  $("#suaraBadge").classList.remove("tampil");
-  micMsg("Mikrofon dimatikan. Tekan <b>Aktifkan Mikrofon</b> untuk menyalakan lagi.");
-  segarkanDiagnosis();perbaruiLevelMentahUI(0);
+  lepasMikrofon();
+  setBicara(false);
+  micMsg("Mikrofon dimatikan dan dilepas. Tekan <b>Aktifkan Mikrofon</b> untuk menyalakan lagi, atau pilih <b>Mulut otomatis tanpa mic</b> untuk live TikTok.");
+  segarkanTombolUtamaMulut();segarkanDiagnosis();perbaruiLevelMentahUI(0);
 });
 $("#btnTesMulut").addEventListener("click",function(){
   state.simLevel=null;state.testUntil=performance.now()+2600;
-  micMsg("Tes gerakan mulut berjalan 2,6 detik — mulut karakter harus membuka-menutup. Kalau bergerak, animasinya sehat; tinggal mikrofonnya yang perlu diaktifkan.");
+  micMsg(state.mouthMode==="mic"
+    ?"Tes gerakan mulut berjalan 2,6 detik — mulut karakter harus membuka-menutup berpola frasa-jeda."
+    :"Tes gerakan mulut berjalan 2,6 detik — <b>mikrofon tetap dilepas</b>, TikTok bebas memakai mic.");
 });
 document.addEventListener("visibilitychange",function(){
   if(document.visibilityState!=="visible")return;
+  /* Mode tanpa mic: kembali ke tab tidak boleh menyentuh audio sama sekali. */
+  if(state.mouthMode!=="mic")return;
   pastikanAudioCtx();
-  if(micPernahAktif&&!trackMicSehat()&&state.mouthMode==="mic"&&!micManualOff){
+  if(micPernahAktif&&!trackMicSehat()&&!micManualOff){
     micMsg("Kembali ke halaman ini — menyambung ulang <b>meter presisi</b> otomatis…");
     startMic();
   }
 });
-$$("#mouthModes .chip").forEach(function(b){b.addEventListener("click",function(){
-  state.mouthMode=b.dataset.mode;
-  $$("#mouthModes .chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-  $("#micPanel").hidden=state.mouthMode!=="mic";
-  $("#mouthHint").innerHTML={
-    mic:"<b>Mikrofon:</b> aktifkan mic dulu, tes sampai meter bergerak, baru mulai live TikTok supaya mic tidak direbut.",
-    otomatis:"<b>Otomatis:</b> mulut bergerak sendiri tanpa mic. Matikan lewat tombol Mulut saat kamu diam.",
-    tahan:"<b>Tahan:</b> tekan &amp; tahan karakter saat bicara, lepas saat diam."
-  }[state.mouthMode];
-  if(state.mouthMode==="mic"&&!trackMicSehat())startMic();
-  segarkanDiagnosis();
-  if(state.mouthMode!=="mic")setBicara(true);
-})});
 
-/* Pola bicara natural untuk mulut otomatis tanpa mic. Bukan gerakan seragam: tiap suku kata amplitudonya
-   beda, di antara suku kata mulut menutup (bunyi m/b/p), tiap beberapa
-   suku kata ada jeda antar kata yang menutup penuh, dan sesekali ada
-   penekanan yang membuka lebih lebar. Lebar/kebulatan mulut juga berganti
-   tiap suku kata seperti viseme. */
+/* Pola bicara natural untuk mulut otomatis tanpa mic. Strukturnya
+   meniru orang ngomong, bukan robot buka-tutup teratur:
+   - frasa beberapa kata (energi, tempo, dan nada dasarnya beda tiap frasa),
+   - kata 1-5 suku kata, tiap suku kata amplitudo/durasi/viseme-nya beda,
+   - penutupan singkat antar suku kata (bunyi m/b/p) dan jeda antar kata,
+   - sesudah frasa selesai: jeda napas, kadang diam lebih lama.
+   Level yang sama menggerakkan mulut, anggukan, bounce badan, dan
+   miring kepala di frame(), jadi geraknya menyatu seperti mode mic. */
+function frasaBicaraBaru(p){
+  p.frasaKataTotal=3+Math.floor(Math.random()*5); /* frasa 3-7 kata */
+  p.frasaKataSisa=p.frasaKataTotal;
+  p.frasaAmp=0.6+Math.random()*0.4;               /* energi frasa ini */
+  p.tempo=0.86+Math.random()*0.36;                /* tempo frasa ini */
+  p.nadaDasar=0.36+Math.random()*0.3;             /* intonasi dasar */
+  p.jumlahFrasa=(p.jumlahFrasa||0)+1;
+}
+function kataBicaraBaru(p){
+  /* kata pendek lebih sering: 1-5 suku kata */
+  p.kataSisa=1+Math.floor(Math.pow(Math.random(),0.75)*5);
+  if(p.kataSisa>5)p.kataSisa=5;
+}
 function polaBicaraBaru(){
-  return{fase:"suku",mulai:0,durasi:140,amp:0.45,kataSisa:3,wide:0.95,round:0.25};
+  var p={fase:"suku",mulai:0,durasi:140,amp:0.45,kataSisa:3,
+    wide:0.95,round:0.25,pitch:0.5,kataSelesai:false,jumlahFrasa:0};
+  frasaBicaraBaru(p);
+  kataBicaraBaru(p);
+  return p;
 }
 function sukuKataBerikutnya(p,t){
+  if(p.frasaKataSisa===undefined)frasaBicaraBaru(p);
   p.fase="suku";p.mulai=t;
-  p.durasi=110+Math.random()*110; /* 110-220ms per suku kata */
-  /* kebanyakan sedang-kecil, ±16% penekanan membuka lebar */
-  p.amp=Math.random()<0.16?0.72+Math.random()*0.22
-    :0.28+Math.pow(Math.random(),1.5)*0.42;
-  p.wide=0.78+Math.random()*0.32;          /* 0,78-1,10 */
-  p.round=Math.max(0,Math.min(0.75,(1.02-p.wide)*1.6+Math.random()*0.18));
+  var kemajuanFrasa=p.frasaKataTotal>0
+    ?1-(p.frasaKataSisa/p.frasaKataTotal):0;
+  var penekanan=Math.random()<0.15;
+  var lemah=!penekanan&&Math.random()<0.14; /* suku kata fungsi yang pelan */
+  p.durasi=(95+Math.random()*125)*p.tempo*(penekanan?1.18:1);
+  /* kontur frasa: naik di awal, melandai di akhir; suku kata terakhir
+     frasa biasanya lebih pelan dan sedikit lebih panjang */
+  var kontur=0.86+0.22*Math.sin(Math.PI*Math.min(1,kemajuanFrasa+0.12));
+  var ampDasar=penekanan?0.74+Math.random()*0.22
+    :lemah?0.14+Math.random()*0.16
+    :0.3+Math.pow(Math.random(),1.45)*0.42;
+  p.amp=Math.min(0.98,ampDasar*p.frasaAmp*kontur+0.08);
+  p.wide=0.76+Math.random()*0.36;          /* 0,76-1,12 */
+  p.round=Math.max(0,Math.min(0.78,(1.03-p.wide)*1.6+Math.random()*0.2));
+  /* intonasi: nada dasar frasa, menurun pelan ke akhir, naik saat
+     penekanan — dipakai miring kepala di frame() */
+  p.pitch=Math.min(0.92,Math.max(0.08,
+    p.nadaDasar+(Math.random()-0.5)*0.17-kemajuanFrasa*0.13+(penekanan?0.09:0)));
   p.kataSelesai=false;
-  if(--p.kataSisa<=0){p.kataSisa=2+Math.floor(Math.random()*4);p.kataSelesai=true} /* kata 2-5 suku */
+  if(--p.kataSisa<=0){
+    kataBicaraBaru(p); /* panjang kata berikutnya ditentukan sekarang */
+    p.kataSelesai=true;
+    if(p.frasaKataSisa<=1)p.durasi*=1.22; /* pemanjangan akhir frasa */
+  }
+}
+function selesaiKataBicara(p,t){
+  p.frasaKataSisa--;
+  if(p.frasaKataSisa>0){
+    /* jeda antar kata di dalam frasa: singkat, kadang agak lama */
+    p.fase="jeda";p.mulai=t;
+    p.durasi=75+Math.random()*175+(Math.random()<0.12?150+Math.random()*160:0);
+    return;
+  }
+  /* frasa selesai: napas dulu. Kebanyakan jeda napas biasa, sebagian
+     diam lebih lama (mikir / dengar lawan / lihat papan). */
+  var r=Math.random();
+  if(r<0.66){p.fase="napas";p.durasi=340+Math.random()*520}
+  else if(r<0.93){p.fase="napas";p.durasi=900+Math.random()*800}
+  else{p.fase="diam";p.durasi=1900+Math.random()*1700}
+  p.mulai=t;
+  frasaBicaraBaru(p); /* frasa berikutnya siap begitu jeda selesai */
 }
 function levelPolaBicara(p,t){
-  if(p.fase==="jeda"){
-    if(t-p.mulai<p.durasi)return 0; /* jeda antar kata: menutup penuh */
+  if(p.fase==="jeda"||p.fase==="napas"||p.fase==="diam"){
+    if(t-p.mulai<p.durasi)return 0; /* mulut menutup penuh saat jeda */
     sukuKataBerikutnya(p,t);
   }else if(p.fase==="tutup"){
     if(t-p.mulai<p.durasi)return 0.015; /* penutupan antar suku kata */
     if(p.kataSelesai){
-      /* kata selesai: jeda antar kata, mulut menutup penuh */
       p.kataSelesai=false;
-      p.fase="jeda";p.mulai=t;p.durasi=110+Math.random()*190;
+      selesaiKataBicara(p,t);
       return 0;
     }
     sukuKataBerikutnya(p,t);
   }
   var prog=(t-p.mulai)/p.durasi;
+  /* timestamp rAF bisa sedikit lebih awal dari performance.now() saat
+     pola di-reset dari ketukan; prog negatif membuat Math.pow(sin)
+     menghasilkan NaN yang menular ke seluruh animasi. */
+  if(!(prog>=0))return 0;
   if(prog>=1){
-    p.fase="tutup";p.mulai=t;p.durasi=22+Math.random()*36;
+    p.fase="tutup";p.mulai=t;p.durasi=20+Math.random()*38;
     return 0.015;
   }
   /* amplop suku kata: membuka lalu menutup, bukan kotak seragam */
@@ -1231,6 +1481,9 @@ function resetPolaBicara(t){
   polaBicara=polaBicaraBaru();
   sukuKataBerikutnya(polaBicara,t||performance.now());
 }
+/* Pulihkan mode mulut terakhir. Mode otomatis langsung bergerak tanpa
+   menyentuh mikrofon; mode mic hanya menunggu ketukan Aktifkan. */
+terapkanModeMulut(state.mouthMode,{dariKetukan:false,simpan:false});
 var mouthOv=$("#mouthOv"), charBounce=$("#charBounce"), meterFill=$("#meterFill"),
     levelAngka=$("#levelAngka"), suaraBadge=$("#suaraBadge");
 var smooth=0,suaraTerdeteksi=false,frameTerakhir=0;
@@ -1347,7 +1600,7 @@ function micLevel(t){
     zeroWarned=true;
     pastikanAudioCtx();
     if(!jadwalRestartMicSekali("Mikrofon aktif tapi level mentah selalu <b>~0</b> (track bisu — sering terjadi habis ganti mode atau mic direbut aplikasi lain).",500)){
-      micMsg("Mikrofon aktif tapi level mentah tetap <b>~0</b> walau sudah di-restart sekali — mic kemungkinan sedang dipakai TikTok/aplikasi lain. Aktifkan mic di sini <b>sebelum</b> mulai live TikTok. Screenshot kotak Diagnosis kalau mau dicek.",true);
+      micMsg("Mikrofon aktif tapi level mentah tetap <b>~0</b> walau sudah di-restart sekali — mic kemungkinan sedang dipakai TikTok/aplikasi lain. Untuk live, pilih <b>Mulut otomatis tanpa mic</b> supaya TikTok yang memegang mikrofon.",true);
       segarkanDiagnosis();
     }
   }
@@ -1356,10 +1609,14 @@ function micLevel(t){
 function frame(t){
   var target=0,meterLevel=0;
   var dt=Math.min(64,Math.max(1,t-(frameTerakhir||t)));frameTerakhir=t;
-  if(analyser){meterLevel=micLevel(t)}
-  /* Mulut otomatis: pola bicara natural — amplitudo tiap suku kata beda,
-     jeda antar kata menutup, sesekali penekanan membuka lebar. */
+  if(state.mouthMode==="mic"&&analyser){meterLevel=micLevel(t)}
+  /* Mulut otomatis: pola frasa-jeda natural — amplitudo tiap suku kata
+     beda, jeda kata/napas menutup penuh, sesekali diam lebih lama. */
   var auto=levelPolaBicara(polaBicara,t);
+  if(state.mouthMode!=="mic"||t<state.testUntil){
+    /* intonasi pola menggerakkan miring kepala seperti nada suara asli */
+    state.pitch+=((polaBicara.pitch||0.5)-state.pitch)*(1-Math.exp(-dt/130));
+  }
   /* Gerak badan dibaca dari aliran suara yang sama (tanpa deteksi kata):
      ledakan berirama, suara lantang berkelanjutan, lonjakan mendadak. */
   var sumberLevel=(state.simLevel!==null&&state.simLevel!==undefined)?state.simLevel
@@ -1381,6 +1638,7 @@ function frame(t){
      release ±110ms (menutup lembut), lebih cepat saat benar-benar diam. */
   var tau=target>smooth?35:(target===0?70:110);
   smooth+=(target-smooth)*(1-Math.exp(-dt/tau));
+  if(!isFinite(smooth))smooth=0;
   if(smooth<0.004&&target===0)smooth=0;
   state.level=smooth;
   /* Lebar & kebulatan mulut: dari viseme mic presisi, atau dari suku kata
@@ -3470,14 +3728,14 @@ pipVideo.addEventListener("leavepictureinpicture",function(){
 });
 /* deteksi konteks mic sejak halaman dibuka, supaya pengguna langsung tahu */
 (function(){
-  var masalah=masalahKonteksMic();
+  var masalah=state.mouthMode==="mic"?masalahKonteksMic():null;
   if(masalah)tampilkanPeringatanKonteks(masalah);
   perbaruiStatusIzin();
   try{
     if(navigator.permissions&&navigator.permissions.query){
       navigator.permissions.query({name:"microphone"}).then(function(st){
         diagIzinState=st.state;segarkanDiagnosis();
-        if(st.state==="denied"){
+        if(st.state==="denied"&&state.mouthMode==="mic"){
           micStep("izin","err");
           micMsg("Izin mikrofon untuk situs ini berstatus <b>denied (ditolak)</b> — lihat kotak Diagnosis di atas. Di Chrome: <b>⋮ → Setelan → Setelan situs → Mikrofon</b> → izinkan situs ini. Cek juga <b>Setelan HP → Aplikasi → Chrome → Izin → Mikrofon → Izinkan</b>. Lalu tekan Aktifkan Mikrofon. Kalau konteksnya “Di dalam aplikasi lain”, buka dulu <b>link NongolLive langsung</b> di Chrome (bukan Muse di Chrome).",true);
         }
@@ -4438,7 +4696,18 @@ window.awokOverlay={bukaTab:function(nama){bukaTab(nama);return tabAktif},
     var el=$("#gerakRange");el.value=v;el.dispatchEvent(new Event("input"));
     return state.gerakFaktor},
   /* statusMic(): keadaan meter presisi untuk pengujian */
+  /* modeMulut()/aturModeMulut(mode): mode mulut untuk pengujian.
+     aturModeMulut tidak meminta mic (itu hanya dari ketukan pengguna);
+     beralih ke otomatis/tahan melepaskan mic tuntas. */
+  modeMulut:function(){return{mode:state.mouthMode,bicara:state.bicara,
+    micDipegang:!!micStream,analyserAktif:!!analyser,
+    audioCtxState:audioCtx?audioCtx.state:"tidak ada",
+    panggilanGetUserMedia:diagPanggilCount}},
+  aturModeMulut:function(mode){
+    terapkanModeMulut(mode,{dariKetukan:false,simpan:true});
+    return this.modeMulut()},
   statusMic:function(){var tr=trackMic();return{
+    mode:state.mouthMode,bicara:state.bicara,micDipegang:!!micStream,
     streamAktif:!!micStream,analyserAktif:!!analyser,
     trackSehat:trackMicSehat(),
     trackState:tr?(tr.readyState||"live")+(tr.muted?"/muted":""):"tidak ada",
@@ -4455,20 +4724,30 @@ window.awokOverlay={bukaTab:function(nama){bukaTab(nama);return tabAktif},
   contohPolaBicara:function(durasiMs){
     var p=polaBicaraBaru();sukuKataBerikutnya(p,0);
     var n=0,maks=0,jumlah=0,tutup=0,lebar=0,ampUnik={};
+    var diamBeruntun=0,jedaTerpanjang=0,jedaPanjang=0,sedangJedaPanjang=false;
     for(var t=0;t<(durasiMs||6000);t+=16){
       var v=levelPolaBicara(p,t);n++;jumlah+=v;
       if(v>maks)maks=v;
-      if(v<0.03)tutup++;
+      if(v<0.03){
+        tutup++;diamBeruntun+=16;
+        if(diamBeruntun>jedaTerpanjang)jedaTerpanjang=diamBeruntun;
+        if(diamBeruntun>=400&&!sedangJedaPanjang){
+          jedaPanjang++;sedangJedaPanjang=true;
+        }
+      }else{diamBeruntun=0;sedangJedaPanjang=false}
       if(v>0.65)lebar++;
       ampUnik[p.amp.toFixed(2)]=true;
     }
     return{sampel:n,maks:maks,rataRata:jumlah/n,
       fraksiTutup:tutup/n,fraksiLebar:lebar/n,
-      amplitudoBerbeda:Object.keys(ampUnik).length};
+      amplitudoBerbeda:Object.keys(ampUnik).length,
+      jumlahFrasa:p.jumlahFrasa,jedaPanjang:jedaPanjang,
+      jedaTerpanjangMs:jedaTerpanjang};
   },
   /* pasangStreamMicPalsu(rms): aliran meter palsu untuk menguji meter
      presisi dan gerak suara tanpa mikrofon sungguhan. */
   pasangStreamMicPalsu:function(rmsPalsu){
+    terapkanModeMulut("mic",{dariKetukan:false,simpan:false,umumkan:false});
     var track={onmute:null,onunmute:null,onended:null,readyState:"live",muted:false,
       stop:function(){this.readyState="ended"}};
     micStream={getTracks:function(){return[track]},getAudioTracks:function(){return[track]}};
@@ -4482,8 +4761,9 @@ window.awokOverlay={bukaTab:function(nama){bukaTab(nama);return tabAktif},
       },
       getByteFrequencyData:function(arr){for(var i=0;i<arr.length;i++)arr[i]=0}};
     micData=new Uint8Array(1024);micFreq=new Uint8Array(512);
-    micPernahAktif=true;micStartedAt=performance.now();
+    micPernahAktif=true;micStartedAt=performance.now();micManualOff=false;
     resetKalibrasiMic();calibratingUntil=0;calibSamples=[];
+    setBicara(true);segarkanDiagnosis();
     return true;
   },
   tesMulut:function(){state.simLevel=null;state.testUntil=performance.now()+2600},
