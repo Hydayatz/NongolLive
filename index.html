@@ -96,12 +96,12 @@ body.clean .drag-layer,body.clean #btnSelesaiAturMellyang{display:none!important
 .obj-seret:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .obj-seret.sedang-diseret{border-style:solid;background:rgba(184,230,46,.3);cursor:grabbing;z-index:5}
 .obj-seret[data-obj="mulut"].sedang-diseret{background:rgba(255,201,77,.34)}
-.obj-seret .label-obj{position:absolute;left:50%;bottom:calc(100% + 15px);transform:translateX(-50%);
+.obj-seret .label-obj{position:absolute;left:50%;bottom:calc(100% + 58px);transform:translateX(-50%);
   background:rgba(4,12,28,.92);color:#fff;border:1.5px solid var(--lime);border-radius:999px;
   font-size:11px;font-weight:800;line-height:1;padding:5px 9px;white-space:nowrap;pointer-events:none}
 .obj-seret[data-obj="mulut"] .label-obj{border-color:var(--amber);bottom:auto;top:calc(100% + 15px)}
-.obj-seret[data-obj="mataKiri"] .label-obj{transform:translateX(-88%)}
-.obj-seret[data-obj="mataKanan"] .label-obj{transform:translateX(-12%)}
+.obj-seret[data-obj="mataKiri"] .label-obj{transform:translateX(-112%)}
+.obj-seret[data-obj="mataKanan"] .label-obj{transform:translateX(12%)}
 /* selama mode atur karakter diperbesar & ditengahkan di pratinjau
    supaya wajah gampang disentuh; pengaturan tampilan tidak berubah */
 #stage.mode-atur-stage{aspect-ratio:4/4.7;max-height:none}
@@ -112,6 +112,26 @@ body.clean .drag-layer,body.clean #btnSelesaiAturMellyang{display:none!important
   box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .drag-layer .ubah-ukuran::before{content:"⤡";position:absolute;inset:0;display:flex;
   align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#17300c;pointer-events:none}
+/* pegangan putar: lingkaran panah di atas objek, diseret memutar mengelilingi
+   pusat objek (seperti editor gambar). Tangkainya menunjuk ke pusat objek dan
+   ikut miring bersama objek; lencana derajat tampil selama memutar. */
+.drag-layer .putar-obj{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;z-index:7;
+  border-radius:50%;background:#10233c;border:2.5px solid var(--lime);cursor:grab;touch-action:none;
+  box-shadow:0 2px 8px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.drag-layer .putar-obj[data-obj="mulut"]{border-color:var(--amber)}
+.drag-layer .putar-obj::before{content:"";position:absolute;left:50%;top:calc(100% - 2px);width:2.5px;
+  height:var(--stem,14px);background:var(--lime);transform:translateX(-50%);pointer-events:none}
+.drag-layer .putar-obj[data-obj="mulut"]::before{background:var(--amber)}
+.drag-layer .putar-obj::after{content:"↻";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#fff;pointer-events:none}
+.drag-layer .putar-obj.sedang-diputar{background:var(--lime);cursor:grabbing}
+.drag-layer .putar-obj[data-obj="mulut"].sedang-diputar{background:var(--amber)}
+.drag-layer .putar-obj.sedang-diputar::after{color:#17300c}
+.drag-layer .derajat-putar{position:absolute;transform:translate(-50%,-50%);z-index:8;display:none;
+  background:rgba(4,12,28,.94);color:#fff;border:1.5px solid var(--lime);border-radius:999px;
+  font-size:12.5px;font-weight:800;line-height:1;padding:5px 10px;pointer-events:none;white-space:nowrap}
+.drag-layer .derajat-putar[data-obj="mulut"]{border-color:var(--amber)}
+.drag-layer .derajat-putar.tampil{display:block}
 #btnAturPosisi{width:100%;background:var(--lime);color:#17300c;padding:14px 10px;font-size:15.5px;margin-top:4px}
 #btnAturPosisi[aria-pressed="true"]{background:#fff;color:#10233c}
 #btnSelesaiAturMellyang{position:fixed;left:50%;transform:translateX(-50%);z-index:60;display:none;
@@ -278,12 +298,18 @@ body.clean #exitClean{display:block}
               <ellipse id="guideMulut" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
             </svg>
             <div class="drag-layer" id="dragLayer">
-              <div class="obj-seret" data-obj="mataKiri" tabindex="0" role="slider" aria-label="Mata kiri. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran. Tombol panah juga bisa."><span class="label-obj">Mata kiri</span></div>
-              <div class="obj-seret" data-obj="mataKanan" tabindex="0" role="slider" aria-label="Mata kanan. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran. Tombol panah juga bisa."><span class="label-obj">Mata kanan</span></div>
-              <div class="obj-seret" data-obj="mulut" tabindex="0" role="slider" aria-label="Mulut. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran. Tombol panah juga bisa."><span class="label-obj">Mulut</span></div>
+              <div class="obj-seret" data-obj="mataKiri" tabindex="0" role="slider" aria-label="Mata kiri. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mata kiri</span></div>
+              <div class="obj-seret" data-obj="mataKanan" tabindex="0" role="slider" aria-label="Mata kanan. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mata kanan</span></div>
+              <div class="obj-seret" data-obj="mulut" tabindex="0" role="slider" aria-label="Mulut. Seret untuk memindah, seret pegangan sudut untuk mengubah ukuran, seret pegangan putar di atasnya untuk memiringkan. Tombol panah juga bisa, koma dan titik untuk memiringkan."><span class="label-obj">Mulut</span></div>
               <span class="ubah-ukuran" data-obj="mataKiri" aria-hidden="true"></span>
               <span class="ubah-ukuran" data-obj="mataKanan" aria-hidden="true"></span>
               <span class="ubah-ukuran" data-obj="mulut" aria-hidden="true"></span>
+              <span class="putar-obj" data-obj="mataKiri" aria-hidden="true"></span>
+              <span class="putar-obj" data-obj="mataKanan" aria-hidden="true"></span>
+              <span class="putar-obj" data-obj="mulut" aria-hidden="true"></span>
+              <span class="derajat-putar" data-obj="mataKiri" aria-hidden="true">0°</span>
+              <span class="derajat-putar" data-obj="mataKanan" aria-hidden="true">0°</span>
+              <span class="derajat-putar" data-obj="mulut" aria-hidden="true">0°</span>
             </div>
             </div>
           </div>
@@ -407,14 +433,14 @@ body.clean #exitClean{display:block}
       <div class="isi">
         <ol class="langkah" style="font-size:13.5px">
           <li><b>Pilih 1 gambar</b> karaktermu (PNG latar transparan, mulut tertutup normal).</li>
-          <li>Ketuk <b>Atur posisi mata &amp; mulut</b>, lalu <b>seret mata kiri, mata kanan, dan mulut</b> di pratinjau sampai pas. Pegangan putih di sudut untuk mengubah ukuran.</li>
+          <li>Ketuk <b>Atur posisi mata &amp; mulut</b>, lalu <b>seret mata kiri, mata kanan, dan mulut</b> di pratinjau sampai pas. Pegangan putih di sudut untuk mengubah ukuran, dan seret pegangan putar ↻ di atas objek untuk memiringkannya mengikuti pose karakter.</li>
           <li>Ketuk <b>Selesai mengatur</b>, tes, lalu melayangkan karakter seperti biasa.</li>
         </ol>
         <label class="file-label" style="margin-top:10px">Pilih gambar karakter (PNG transparan)<input type="file" id="upKarakter" accept="image/png,image/webp,image/gif"></label>
         <p class="status" id="upStatus">Masih memakai karakter bawaan (hoodie AWOK). Kedip dan mulut ngomongnya digambar otomatis di atas gambarmu — tidak perlu gambar mulut terbuka.</p>
         <div id="kalPanel" hidden>
           <button id="btnAturPosisi" type="button" aria-pressed="false">Atur posisi mata &amp; mulut</button>
-          <p class="note-line" id="aturHint">Ketuk <b>Atur posisi</b>, seret <b>mata kiri</b>, <b>mata kanan</b>, dan <b>mulut</b> satu per satu sampai pas dengan wajah karaktermu, lalu ketuk <b>Selesai mengatur</b>. Seret pegangan putih di sudut objek untuk mengubah ukurannya. Tiap mata bebas sendiri-sendiri, jadi karakter asimetris pun bisa pas.</p>
+          <p class="note-line" id="aturHint">Ketuk <b>Atur posisi</b>, seret <b>mata kiri</b>, <b>mata kanan</b>, dan <b>mulut</b> satu per satu sampai pas dengan wajah karaktermu, lalu ketuk <b>Selesai mengatur</b>. Seret pegangan putih di sudut objek untuk mengubah ukurannya, dan seret pegangan putar ↻ di atas objek untuk memiringkannya. Tiap mata dan mulut bebas sendiri-sendiri — posisi, ukuran, dan kemiringannya — jadi karakter asimetris atau matanya agak belok karena pose pun bisa pas.</p>
           <div class="warna-row"><label for="kalWarnaKelopak">Warna kelopak / kulit</label>
             <input type="color" id="kalWarnaKelopak" value="#f1cfc6"></div>
           <div class="warna-row"><label for="kalWarnaBibir">Warna bibir</label>
@@ -433,6 +459,8 @@ body.clean #exitClean{display:block}
                 <input type="range" id="kalEyeLW" min="2.5" max="26" step="0.5"></div>
               <div><label class="field" for="kalEyeLH">Tinggi kelopak — <span class="val" id="kalEyeLHNilai"></span></label>
                 <input type="range" id="kalEyeLH" min="0.8" max="14" step="0.2"></div>
+              <div><label class="field" for="kalEyeLRot">Kemiringan — <span class="val" id="kalEyeLRotNilai"></span></label>
+                <input type="range" id="kalEyeLRot" min="-45" max="45" step="1"></div>
             </div>
             <p class="kal-judul">Mata kanan</p>
             <div class="kal-grid">
@@ -444,6 +472,8 @@ body.clean #exitClean{display:block}
                 <input type="range" id="kalEyeRW" min="2.5" max="26" step="0.5"></div>
               <div><label class="field" for="kalEyeRH">Tinggi kelopak — <span class="val" id="kalEyeRHNilai"></span></label>
                 <input type="range" id="kalEyeRH" min="0.8" max="14" step="0.2"></div>
+              <div><label class="field" for="kalEyeRRot">Kemiringan — <span class="val" id="kalEyeRRotNilai"></span></label>
+                <input type="range" id="kalEyeRRot" min="-45" max="45" step="1"></div>
             </div>
             <p class="kal-judul">Mulut ngomong</p>
             <div class="kal-grid">
@@ -455,6 +485,8 @@ body.clean #exitClean{display:block}
                 <input type="range" id="kalMouthW" min="2.5" max="26" step="0.5"></div>
               <div><label class="field" for="kalMouthOpen">Besar bukaan — <span class="val" id="kalMouthOpenNilai"></span></label>
                 <input type="range" id="kalMouthOpen" min="40" max="190" step="5"></div>
+              <div><label class="field" for="kalMouthRot">Kemiringan — <span class="val" id="kalMouthRotNilai"></span></label>
+                <input type="range" id="kalMouthRot" min="-45" max="45" step="1"></div>
             </div>
           </details>
           <div class="btn-row">
@@ -497,9 +529,9 @@ var stage=$("#stage");
    punya posisi dan ukuran sendiri (persen dari ukuran gambar), jadi
    bisa diseret satu per satu mengikuti desain karakter apa pun,
    termasuk yang matanya asimetris. */
-var KAL_BAWAAN={eyeLX:42.5,eyeLY:27,eyeLW:9,eyeLH:3.2,
-  eyeRX:57.5,eyeRY:27,eyeRW:9,eyeRH:3.2,
-  mouthX:50,mouthY:36,mouthW:8,mouthOpen:100,
+var KAL_BAWAAN={eyeLX:42.5,eyeLY:27,eyeLW:9,eyeLH:3.2,eyeLRot:0,
+  eyeRX:57.5,eyeRY:27,eyeRW:9,eyeRH:3.2,eyeRRot:0,
+  mouthX:50,mouthY:36,mouthW:8,mouthOpen:100,mouthRot:0,
   warnaKelopak:"#f1cfc6",warnaBibir:"#7d4b4e",warnaRongga:"#3c1820"};
 var state={tampilan:{layar:"catur",bg:"scene",pos:"kanan",ukuran:58,nama:"@tawok_"},mouthMode:"mic",bicara:false,tahan:false,custom:{url:null},customOn:false,customAspect:1,modeAtur:false,kal:Object.assign({},KAL_BAWAAN),level:0,openAmt:0,pipiAmt:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,pitch:0.5,gerakFaktor:0.96,gerak:{x:0,y:0,rot:0,skala:1,miring:0},simLevel:null,blinkAmt:0,blinkPaksa:null};
 
@@ -1118,7 +1150,7 @@ function frame(t){
   var tinggi=Math.min(1.25,openAmt*(1.12-state.mouthWide*0.14)*(state.customOn?state.kal.mouthOpen/100:1));
   var lebar=state.mouthWide*(0.9+openAmt*0.1);
   mouthOv.style.opacity=openAmt<=0.02?"0":Math.min(1,0.3+openAmt*2.4).toFixed(3);
-  mouthOv.style.transform="translate(-50%,-32%) rotate("+(state.customOn?0:6)+"deg)";
+  mouthOv.style.transform="translate(-50%,-32%) rotate("+(state.customOn?(state.kal.mouthRot||0):6)+"deg)";
   if(openAmt>0.02){
     var dMulut=bentukMulutPath(lebar,Math.max(0.06,tinggi),state.mouthRound);
     if(ronggaPath)ronggaPath.setAttribute("d",dMulut);
@@ -1237,6 +1269,16 @@ function jalurKelopak(m,a){
     garis:"M"+m.x0+" "+n(y0)+" Q"+m.bx+" "+n(by)+" "+m.x1+" "+n(y1)
   };
 }
+/* Putaran visual yang benar di dalam SVG preserveAspectRatio="none":
+   sumbu y ruang viewBox terentang mengikuti aspek gambar, jadi matriksnya
+   dikoreksi aspek supaya sudut di layar persis derajat yang diatur. */
+function transformPutarSvg(cx,cy,deg){
+  if(!deg)return null;
+  var a=Math.max(0.2,state.customAspect||1),rad=deg*Math.PI/180;
+  var c=Math.cos(rad),sn=Math.sin(rad);
+  return "translate("+cx+" "+cy+") matrix("+c.toFixed(5)+" "+(sn/a).toFixed(5)+" "+
+    (-sn*a).toFixed(5)+" "+c.toFixed(5)+" 0 0) translate("+(-cx)+" "+(-cy)+")";
+}
 var kelopakKiriEl=document.getElementById("kelopakKiri"),kelopakKananEl=document.getElementById("kelopakKanan"),
     garisMataKiriEl=document.getElementById("garisMataKiri"),garisMataKananEl=document.getElementById("garisMataKanan");
 function terapkanKedip(a){
@@ -1248,6 +1290,15 @@ function terapkanKedip(a){
   var op=a<=0.12?0:Math.min(1,(a-0.12)/0.5);
   if(garisMataKiriEl){garisMataKiriEl.setAttribute("d",k.garis);garisMataKiriEl.setAttribute("opacity",op.toFixed(3))}
   if(garisMataKananEl){garisMataKananEl.setAttribute("d",r.garis);garisMataKananEl.setAttribute("opacity",op.toFixed(3))}
+  /* kemiringan per mata (karakter sendiri): kelopak + garis mata tertutup
+     berputar mengelilingi pusat mata masing-masing; AWOK tanpa transform */
+  var putarKiri=state.customOn?transformPutarSvg(state.kal.eyeLX*10,state.kal.eyeLY*10,state.kal.eyeLRot||0):null;
+  var putarKanan=state.customOn?transformPutarSvg(state.kal.eyeRX*10,state.kal.eyeRY*10,state.kal.eyeRRot||0):null;
+  [[kelopakKiriEl,putarKiri],[garisMataKiriEl,putarKiri],
+   [kelopakKananEl,putarKanan],[garisMataKananEl,putarKanan]].forEach(function(p){
+    if(!p[0])return;
+    if(p[1])p[0].setAttribute("transform",p[1]);else p[0].removeAttribute("transform");
+  });
 }
 var kedipBerikutnya=performance.now()+1600,kedipMulai=0,kedipDurasi=150,kedipGanda=false;
 function jadwalKedip(t){
@@ -1546,15 +1597,17 @@ function tinggiMulutPersen(){
 }
 function gambarPanduan(){
   var k=state.kal;
-  function atur(id,cx,cy,rx,ry){
+  function atur(id,cx,cy,rx,ry,rot){
     var el=document.getElementById(id);if(!el)return;
     el.setAttribute("cx",cx);el.setAttribute("cy",cy);
     el.setAttribute("rx",Math.max(0.4,rx));el.setAttribute("ry",Math.max(0.3,ry));
+    var putar=transformPutarSvg(cx,cy,rot||0);
+    if(putar)el.setAttribute("transform",putar);else el.removeAttribute("transform");
   }
-  atur("guideMataKiri",k.eyeLX,k.eyeLY,k.eyeLW/2,k.eyeLH/2);
-  atur("guideMataKanan",k.eyeRX,k.eyeRY,k.eyeRW/2,k.eyeRH/2);
+  atur("guideMataKiri",k.eyeLX,k.eyeLY,k.eyeLW/2,k.eyeLH/2,k.eyeLRot);
+  atur("guideMataKanan",k.eyeRX,k.eyeRY,k.eyeRW/2,k.eyeRH/2,k.eyeRRot);
   atur("guideMulut",k.mouthX,k.mouthY+tinggiMulutPersen()*0.18,
-    k.mouthW/2,tinggiMulutPersen()/2);
+    k.mouthW/2,tinggiMulutPersen()/2,k.mouthRot);
 }
 function tunjukPanduan(durasi){
   if(!state.customOn)return;
@@ -1590,6 +1643,7 @@ function terapkanKalibrasi(){
     mouthOv.style.width=k.mouthW+"%";
     mouthOv.style.height="auto";
     mouthOv.style.aspectRatio="60 / 26";
+    mouthOv.style.transformOrigin="50% 50%"; /* miring berporos di pusat mulut */
     setStop("kulitStop1",campurWarna(k.warnaKelopak,"#ffffff",0.22));
     setStop("kulitStop2",k.warnaKelopak);
     setStop("kulitStop3",campurWarna(k.warnaKelopak,"#000000",0.16));
@@ -1604,7 +1658,7 @@ function terapkanKalibrasi(){
   }else{
     faceOv.setAttribute("viewBox","0 0 1000 1039");
     mouthOv.style.left="";mouthOv.style.top="";
-    mouthOv.style.width="";mouthOv.style.height="";mouthOv.style.aspectRatio="";
+    mouthOv.style.width="";mouthOv.style.height="";mouthOv.style.aspectRatio="";mouthOv.style.transformOrigin="";
     setStop("kulitStop1","#f6dbd3");setStop("kulitStop2","#f1cfc6");setStop("kulitStop3","#e6bab0");
     setStop("ronggaStop1","#5a2730");setStop("ronggaStop2","#3c1820");setStop("ronggaStop3","#271016");
     if(bibirAtasEl)bibirAtasEl.setAttribute("stroke","#7d4b4e");
@@ -1636,6 +1690,9 @@ function muatKalibrasi(){
       var v=data[kunci];
       if(typeof KAL_BAWAAN[kunci]==="number"&&typeof v==="number"&&isFinite(v))state.kal[kunci]=v;
       if(typeof KAL_BAWAAN[kunci]==="string"&&typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v))state.kal[kunci]=v;
+    });
+    ["eyeLRot","eyeRRot","mouthRot"].forEach(function(kunci){
+      state.kal[kunci]=Math.min(45,Math.max(-45,state.kal[kunci]||0));
     });
   }catch(e){}
 }
@@ -1761,8 +1818,9 @@ var KAL_SLIDER=[
   ["kalEyeLW","eyeLW","%"],["kalEyeLH","eyeLH","%"],
   ["kalEyeRX","eyeRX","%"],["kalEyeRY","eyeRY","%"],
   ["kalEyeRW","eyeRW","%"],["kalEyeRH","eyeRH","%"],
+  ["kalEyeLRot","eyeLRot","°"],["kalEyeRRot","eyeRRot","°"],
   ["kalMouthX","mouthX","%"],["kalMouthY","mouthY","%"],["kalMouthW","mouthW","%"],
-  ["kalMouthOpen","mouthOpen","%"]
+  ["kalMouthOpen","mouthOpen","%"],["kalMouthRot","mouthRot","°"]
 ];
 var KAL_WARNA=[
   ["kalWarnaKelopak","warnaKelopak"],["kalWarnaBibir","warnaBibir"],
@@ -1816,35 +1874,81 @@ $("#btnHapusKarakter").addEventListener("click",function(){
 
 /* --- mode atur posisi: klik-seret mata kiri, mata kanan, mulut ---
    Tiga objek terpisah di pratinjau. Seret badan objek untuk memindah,
-   seret pegangan putih di sudut untuk mengubah lebar & tinggi.
+   seret pegangan putih di sudut untuk mengubah lebar & tinggi, dan
+   seret pegangan putar ↻ di atas objek untuk memiringkannya (-45°..45°)
+   mengelilingi pusatnya — tiap objek bebas sendiri-sendiri, jadi mata
+   yang agak belok karena pose asimetris bisa dipaskan. Outline, label,
+   dan kedua pegangan ikut miring bersama objeknya.
    Pointer events + touch-action:none, jadi halaman tidak ikut scroll
    saat menyeret dengan jari. Pegangan hanya ada di pratinjau stage:
    tidak digambar ke canvas PiP dan disembunyikan di mode bersih. */
 var OBJEK_SERET={
-  mataKiri:{x:"eyeLX",y:"eyeLY",w:"eyeLW",h:"eyeLH",minW:2.5,maxW:26,minH:0.8,maxH:14},
-  mataKanan:{x:"eyeRX",y:"eyeRY",w:"eyeRW",h:"eyeRH",minW:2.5,maxW:26,minH:0.8,maxH:14},
-  mulut:{x:"mouthX",y:"mouthY",w:"mouthW",h:null,minW:2.5,maxW:26}
+  mataKiri:{x:"eyeLX",y:"eyeLY",w:"eyeLW",h:"eyeLH",rot:"eyeLRot",minW:2.5,maxW:26,minH:0.8,maxH:14},
+  mataKanan:{x:"eyeRX",y:"eyeRY",w:"eyeRW",h:"eyeRH",rot:"eyeRRot",minW:2.5,maxW:26,minH:0.8,maxH:14},
+  mulut:{x:"mouthX",y:"mouthY",w:"mouthW",h:null,rot:"mouthRot",minW:2.5,maxW:26}
 };
 function jepit(v,min,maks){return Math.min(maks,Math.max(min,v))}
 function posisiPeganganSeret(){
   var k=state.kal;
+  var tiltEl=$("#charTilt");
+  var W=tiltEl?tiltEl.clientWidth:0,H=tiltEl?tiltEl.clientHeight:0;
+  function pusat(o){
+    return{cx:k[o.x],cy:o.h?k[o.y]:k[o.y]+tinggiMulutPersen()*0.18,
+      hh:o.h?k[o.h]:tinggiMulutPersen(),rot:k[o.rot]||0};
+  }
   $$(".obj-seret").forEach(function(el){
     var o=OBJEK_SERET[el.dataset.obj];if(!o)return;
-    el.style.left=k[o.x]+"%";
-    el.style.top=(o.h?k[o.y]:k[o.y]+tinggiMulutPersen()*0.18)+"%";
+    var p=pusat(o);
+    el.style.left=p.cx+"%";
+    el.style.top=p.cy+"%";
     el.style.width=k[o.w]+"%";
-    el.style.height=(o.h?k[o.h]:tinggiMulutPersen())+"%";
+    el.style.height=p.hh+"%";
+    el.style.transform="translate(-50%,-50%) rotate("+p.rot+"deg)";
     el.setAttribute("aria-valuetext",
-      "posisi "+Math.round(k[o.x])+"%, "+Math.round(k[o.y])+"%, lebar "+Math.round(k[o.w])+"%");
+      "posisi "+Math.round(k[o.x])+"%, "+Math.round(k[o.y])+"%, lebar "+
+      Math.round(k[o.w])+"%, miring "+Math.round(p.rot)+" derajat");
   });
+  /* Pegangan diletakkan dalam piksel dari pusat objek lalu diputar bersama
+     kemiringannya, jadi pegangan sudut tetap di sudut objek yang miring dan
+     pegangan putar tetap di atasnya, tidak bentrok satu sama lain. */
+  function letakkan(el,dxPx,dyPx){
+    var o=OBJEK_SERET[el.dataset.obj];if(!o)return;
+    var p=pusat(o),rad=p.rot*Math.PI/180;
+    var rx=dxPx*Math.cos(rad)-dyPx*Math.sin(rad);
+    var ry=dxPx*Math.sin(rad)+dyPx*Math.cos(rad);
+    el.style.left="calc("+p.cx+"% + "+rx.toFixed(1)+"px)";
+    el.style.top="calc("+p.cy+"% + "+ry.toFixed(1)+"px)";
+    el.style.transform="translate(-50%,-50%) rotate("+p.rot+"deg)";
+  }
   $$(".drag-layer .ubah-ukuran").forEach(function(el){
     var o=OBJEK_SERET[el.dataset.obj];if(!o)return;
-    var cy=o.h?k[o.y]:k[o.y]+tinggiMulutPersen()*0.18;
-    var hh=o.h?k[o.h]:tinggiMulutPersen();
-    el.style.left="calc("+k[o.x]+"% + max("+(k[o.w]/2)+"%, 23px))";
-    el.style.top="calc("+cy+"% + max("+(hh/2)+"%, 17px))";
+    var p=pusat(o);
+    if(!W||!H){ /* pratinjau belum terukur: perkiraan persen seperti semula */
+      el.style.left="calc("+p.cx+"% + max("+(k[o.w]/2)+"%, 23px))";
+      el.style.top="calc("+p.cy+"% + max("+(p.hh/2)+"%, 17px))";
+      el.style.transform="translate(-50%,-50%) rotate("+p.rot+"deg)";
+      return;
+    }
+    letakkan(el,Math.max(k[o.w]/200*W,23),Math.max(p.hh/200*H,17));
+  });
+  $$(".drag-layer .putar-obj").forEach(function(el){
+    var o=OBJEK_SERET[el.dataset.obj];if(!o)return;
+    var p=pusat(o);
+    var setengahTinggi=Math.max(p.hh/200*H,15);
+    var jarak=setengahTinggi+34;
+    letakkan(el,0,-jarak);
+    el.style.setProperty("--stem",Math.max(6,jarak-19-setengahTinggi).toFixed(1)+"px");
+  });
+  $$(".drag-layer .derajat-putar").forEach(function(el){
+    var o=OBJEK_SERET[el.dataset.obj];if(!o)return;
+    var p=pusat(o);
+    var jarak=Math.max(p.hh/200*H,15)+34+36;
+    letakkan(el,0,-jarak);
+    el.style.transform="translate(-50%,-50%)"; /* angka tetap tegak dibaca */
+    el.textContent=(p.rot>0?"+":"")+Math.round(p.rot)+"°";
   });
 }
+window.addEventListener("resize",function(){if(state.modeAtur)posisiPeganganSeret()});
 function setModeAtur(masuk,tanpaTes){
   if(masuk&&!state.customOn)return;
   state.modeAtur=!!masuk;
@@ -1870,12 +1974,15 @@ function setModeAtur(masuk,tanpaTes){
 $("#btnAturPosisi").addEventListener("click",function(){setModeAtur(!state.modeAtur)});
 $("#btnSelesaiAturMellyang").addEventListener("click",function(){setModeAtur(false)});
 var seretAktif=null;
-function mulaiSeret(el,ev,ubahUkuran){
+function lencanaDerajat(namaObj){
+  return document.querySelector('.derajat-putar[data-obj="'+namaObj+'"]');
+}
+function mulaiSeret(el,ev,jenis,peganganEl){
   if(!state.modeAtur||!state.customOn)return;
   ev.preventDefault();ev.stopPropagation();
   var rect=$("#charTilt").getBoundingClientRect();
   if(!rect.width||!rect.height)return;
-  if(!ubahUkuran){
+  if(!jenis){
     /* objek bisa tumpang tindih: yang diseret adalah yang pusatnya
        paling dekat dengan jari, bukan sekadar yang paling atas */
     var terdekat=el,jarakTerdekat=Infinity;
@@ -1887,27 +1994,56 @@ function mulaiSeret(el,ev,ubahUkuran){
     el=terdekat;
   }
   var o=OBJEK_SERET[el.dataset.obj];
-  seretAktif={el:el,id:ev.pointerId,ubahUkuran:ubahUkuran,
+  var kotak=el.getBoundingClientRect();
+  var pusatX=kotak.left+kotak.width/2,pusatY=kotak.top+kotak.height/2;
+  seretAktif={el:el,id:ev.pointerId,mode:jenis==="putar"?"putar":jenis?"ukuran":"pindah",
+    peganganEl:peganganEl||null,
     mulaiX:ev.clientX,mulaiY:ev.clientY,rect:rect,
     x0:state.kal[o.x],y0:state.kal[o.y],w0:state.kal[o.w],
-    h0:o.h?state.kal[o.h]:state.kal.mouthOpen};
+    h0:o.h?state.kal[o.h]:state.kal.mouthOpen,
+    rot0:state.kal[o.rot]||0,pusatX:pusatX,pusatY:pusatY,
+    sudutJari0:Math.atan2(ev.clientY-pusatY,ev.clientX-pusatX)*180/Math.PI};
   try{el.setPointerCapture(ev.pointerId)}catch(e){}
   el.classList.add("sedang-diseret");
+  if(seretAktif.mode==="putar"){
+    if(peganganEl)peganganEl.classList.add("sedang-diputar");
+    var lencana=lencanaDerajat(el.dataset.obj);
+    if(lencana){
+      lencana.textContent=(seretAktif.rot0>0?"+":"")+Math.round(seretAktif.rot0)+"°";
+      lencana.classList.add("tampil");
+    }
+  }
 }
 function gerakSeret(ev){
   if(!seretAktif||ev.pointerId!==seretAktif.id)return;
   ev.preventDefault();
   var o=OBJEK_SERET[seretAktif.el.dataset.obj];
-  var dx=(ev.clientX-seretAktif.mulaiX)/seretAktif.rect.width*100;
-  var dy=(ev.clientY-seretAktif.mulaiY)/seretAktif.rect.height*100;
-  if(seretAktif.ubahUkuran){
+  if(seretAktif.mode==="putar"){
+    /* sudut mengikuti jari mengelilingi pusat objek; selisih dari sudut
+       awal jari dipakai supaya objek tidak melompat saat pegangan disentuh */
+    var sudutJari=Math.atan2(ev.clientY-seretAktif.pusatY,ev.clientX-seretAktif.pusatX)*180/Math.PI;
+    var selisih=sudutJari-seretAktif.sudutJari0;
+    while(selisih>180)selisih-=360;
+    while(selisih<-180)selisih+=360;
+    var rot=jepit(seretAktif.rot0+selisih,-45,45);
+    if(Math.abs(rot)<2)rot=0; /* nempel ke tegak supaya gampang diluruskan */
+    state.kal[o.rot]=Math.round(rot*10)/10;
+  }else if(seretAktif.mode==="ukuran"){
+    /* gerak jari diproyeksikan ke sumbu objek yang miring, jadi sudut
+       objek tetap mengikuti jari walau objeknya sedang miring */
+    var rad=seretAktif.rot0*Math.PI/180;
+    var dxPx=ev.clientX-seretAktif.mulaiX,dyPx=ev.clientY-seretAktif.mulaiY;
+    var dx=(dxPx*Math.cos(rad)+dyPx*Math.sin(rad))/seretAktif.rect.width*100;
+    var dy=(-dxPx*Math.sin(rad)+dyPx*Math.cos(rad))/seretAktif.rect.height*100;
     /* pusat objek tetap, sudut mengikuti jari: lebar/tinggi berubah 2x jarak seret */
     state.kal[o.w]=jepit(seretAktif.w0+dx*2,o.minW,o.maxW);
     if(o.h)state.kal[o.h]=jepit(seretAktif.h0+dy*2,o.minH,o.maxH);
     else state.kal.mouthOpen=jepit(seretAktif.h0+dy*10,40,190);
   }else{
-    state.kal[o.x]=jepit(seretAktif.x0+dx,2,98);
-    state.kal[o.y]=jepit(seretAktif.y0+dy,2,95);
+    var dxP=(ev.clientX-seretAktif.mulaiX)/seretAktif.rect.width*100;
+    var dyP=(ev.clientY-seretAktif.mulaiY)/seretAktif.rect.height*100;
+    state.kal[o.x]=jepit(seretAktif.x0+dxP,2,98);
+    state.kal[o.y]=jepit(seretAktif.y0+dyP,2,95);
   }
   terapkanKalibrasi();
   segarkanKontrolKal();
@@ -1916,6 +2052,9 @@ function gerakSeret(ev){
 function selesaiSeret(ev){
   if(!seretAktif||(ev&&ev.pointerId!==seretAktif.id))return;
   seretAktif.el.classList.remove("sedang-diseret");
+  if(seretAktif.peganganEl)seretAktif.peganganEl.classList.remove("sedang-diputar");
+  var lencana=lencanaDerajat(seretAktif.el.dataset.obj);
+  if(lencana)lencana.classList.remove("tampil");
   seretAktif=null;
   simpanKalibrasi();
   terapkanKalibrasi();
@@ -1925,7 +2064,7 @@ $$(".obj-seret").forEach(function(el){
   el.addEventListener("pointermove",gerakSeret);
   el.addEventListener("pointerup",selesaiSeret);
   el.addEventListener("pointercancel",selesaiSeret);
-  /* keyboard: panah memindah, +/- mengubah lebar (Shift = langkah besar) */
+  /* keyboard: panah memindah, +/- mengubah lebar, koma/titik memiringkan (Shift = langkah besar) */
   el.addEventListener("keydown",function(ev){
     if(!state.modeAtur||!state.customOn)return;
     var o=OBJEK_SERET[el.dataset.obj];
@@ -1936,6 +2075,8 @@ $$(".obj-seret").forEach(function(el){
     else if(ev.key==="ArrowDown")state.kal[o.y]=jepit(state.kal[o.y]+langkah,2,95);
     else if(ev.key==="+"||ev.key==="=")state.kal[o.w]=jepit(state.kal[o.w]+langkah,o.minW,o.maxW);
     else if(ev.key==="-"||ev.key==="_")state.kal[o.w]=jepit(state.kal[o.w]-langkah,o.minW,o.maxW);
+    else if(ev.key===",")state.kal[o.rot]=jepit((state.kal[o.rot]||0)-(ev.shiftKey?5:1),-45,45);
+    else if(ev.key===".")state.kal[o.rot]=jepit((state.kal[o.rot]||0)+(ev.shiftKey?5:1),-45,45);
     else berubah=false;
     if(berubah){
       ev.preventDefault();
@@ -1943,17 +2084,19 @@ $$(".obj-seret").forEach(function(el){
     }
   });
 });
-$$(".drag-layer .ubah-ukuran").forEach(function(el){
+$$(".drag-layer .ubah-ukuran, .drag-layer .putar-obj").forEach(function(el){
   el.addEventListener("pointerdown",function(ev){
-    /* pegangan bisa tumpang tindih: yang dipakai yang pusatnya terdekat */
+    /* pegangan bisa tumpang tindih (mis. pegangan putar mata kiri dekat
+       badan mata kanan): yang dipakai adalah pegangan yang pusatnya
+       paling dekat dengan jari, apa pun jenisnya */
     var terdekat=el,jarakTerdekat=Infinity;
-    $$(".drag-layer .ubah-ukuran").forEach(function(lain){
+    $$(".drag-layer .ubah-ukuran, .drag-layer .putar-obj").forEach(function(lain){
       var r=lain.getBoundingClientRect();
       var d=Math.hypot(ev.clientX-(r.left+r.width/2),ev.clientY-(r.top+r.height/2));
       if(d<jarakTerdekat){jarakTerdekat=d;terdekat=lain}
     });
     var target=document.querySelector('.obj-seret[data-obj="'+terdekat.dataset.obj+'"]');
-    mulaiSeret(target,ev,true);
+    mulaiSeret(target,ev,terdekat.classList.contains("putar-obj")?"putar":true,terdekat);
   });
   el.addEventListener("pointermove",gerakSeret);
   el.addEventListener("pointerup",selesaiSeret);
@@ -1979,7 +2122,14 @@ function gambarWajahKalibrasiPip(c,r,tilt){
   c.save();c.translate(r.pivotX,r.pivotY);c.rotate(tilt);c.translate(-r.pivotX,-r.pivotY);
   if(state.blinkAmt>0.01){
     var mata=mataKalibrasi();
-    [mata.kiri,mata.kanan].forEach(function(m){
+    [[mata.kiri,k.eyeLRot||0,k.eyeLX,k.eyeLY],
+     [mata.kanan,k.eyeRRot||0,k.eyeRX,k.eyeRY]].forEach(function(pasangan){
+      var m=pasangan[0];
+      /* kemiringan per mata: kelopak berputar mengelilingi pusat matanya,
+         di dalam putaran gerakan karakter yang sudah diterapkan di atas */
+      var pusatMataX=r.x+r.w*pasangan[2]/100,pusatMataY=r.y+r.h*pasangan[3]/100;
+      c.save();c.translate(pusatMataX,pusatMataY);
+      c.rotate(pasangan[1]*Math.PI/180);c.translate(-pusatMataX,-pusatMataY);
       var a=state.blinkAmt;
       var y0=m.y0+(m.y0t-m.y0)*a,y1=m.y1+(m.y1t-m.y1)*a,by=m.cy+(m.by-m.cy)*a;
       function X(v){return r.x+r.w*v/1000} function Y(v){return r.y+r.h*v/1000}
@@ -1999,6 +2149,7 @@ function gambarWajahKalibrasiPip(c,r,tilt){
         c.beginPath();c.moveTo(X(m.x0),Y(y0));
         c.quadraticCurveTo(X(m.bx),Y(by),X(m.x1),Y(y1));c.stroke();c.restore();
       }
+      c.restore();
     });
   }
   var openAmt=state.openAmt;
@@ -2010,7 +2161,7 @@ function gambarWajahKalibrasiPip(c,r,tilt){
     var my=r.y+r.h*(k.mouthY+tinggiMulutPersen()*0.18)/100;
     var mrx=r.w*k.mouthW/200*lebarP;
     var mry=Math.max(0.6,r.h*tinggiMulutPersen()/200*Math.max(0.06,tinggiP));
-    c.save();c.translate(mx,my);
+    c.save();c.translate(mx,my);c.rotate((k.mouthRot||0)*Math.PI/180);
     c.globalAlpha=Math.min(1,0.3+openAmt*2.4);
     var sudutY=-mry*(0.55-bulatP*0.2);
     function bentukMulut(){
