@@ -276,7 +276,31 @@ body.mode-atur-posisi #btnSelesaiAturMellyang{display:block}
   font-weight:700;font-size:13.5px;text-decoration:none;padding:8px 4px;text-align:center}
 
 /* controls */
-.controls{display:flex;flex-direction:column;gap:12px;min-width:0}
+.controls{display:flex;flex-direction:column;gap:10px;min-width:0}
+/* menu tab pengaturan: satu panel tampil, sisanya sembunyi — halaman
+   tidak lagi panjang ke bawah. Bar-nya menempel di atas saat panel
+   digulir, jadi pindah menu selalu satu ketukan. */
+.tab-bar{position:sticky;top:8px;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  background:rgba(8,15,28,.92);border:1.5px solid var(--line);border-radius:16px;padding:4px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(111,211,255,.09);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tab-btn{position:relative;min-height:48px;padding:8px 2px;border-radius:12px;background:transparent;
+  color:var(--muted);font-size:13px;font-weight:800;letter-spacing:-.01em;
+  transition:background .15s ease,color .15s ease}
+.tab-btn:hover{color:var(--text)}
+.tab-btn[aria-selected="true"]{background:linear-gradient(160deg,var(--biru-terang),var(--biru) 65%);
+  color:#04182e;box-shadow:0 4px 16px rgba(46,166,255,.35)}
+.tab-titik{position:absolute;top:7px;right:calc(50% - 24px);width:8px;height:8px;border-radius:50%;
+  background:var(--amber);box-shadow:0 0 8px rgba(255,201,77,.8)}
+.tab-titik.aktif{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.8)}
+.tab-panel[hidden]{display:none}
+@media(max-width:900px){
+  /* bagian atas ringkas: pratinjau PiP kecil, status pendek */
+  .pip-preview{padding:8px 10px;gap:10px}
+  #pipCanvas{width:84px}
+  .pip-preview .status{font-size:12px;line-height:1.45}
+  .tab-btn{font-size:12.5px;min-height:50px}
+}
 .card{background:linear-gradient(180deg,#0c1626 0%,#080f1c 100%);
   border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;
   box-shadow:inset 0 1px 0 rgba(111,211,255,.09),0 12px 30px rgba(0,0,0,.38)}
@@ -499,25 +523,26 @@ body.clean #exitClean{display:block}
       <button id="btnMic" type="button">Aktifkan Mikrofon</button>
       <button id="btnPip" type="button">Melayangkan Karakter</button>
     </div>
-    <p class="note-line pip-hint">Jendela melayang bisa <b>digeser ke pojok mana pun</b>. Di beberapa HP, <b>cubit atau tarik sudutnya</b> untuk mengubah ukuran langsung; pilihan <b>Kecil / Sedang / Besar</b> di Tampilan adalah cara pasti dari halaman ini.</p>
     <p class="status" id="micStatus">Tekan <b>Aktifkan Mikrofon</b>, tes bicara sampai meter bergerak, lalu <b>Melayangkan Karakter</b> di atas chess.com.</p>
     <div class="pip-preview">
       <canvas id="pipCanvas" width="480" height="372" aria-label="Pratinjau jendela PiP melayang"></canvas>
       <div class="grow">
         <p class="cap" id="pipCap">Pratinjau PiP — Sedang (480×372)</p>
-        <p class="status" id="pipStatus">Ubah latar, posisi, ukuran jendela, atau nama di bawah — jendela melayangnya ikut berubah saat itu juga.</p>
+        <p class="status" id="pipStatus">Ubah latar, posisi, ukuran jendela, atau nama di tab <b>Tampilan</b> — jendela melayangnya ikut berubah saat itu juga.</p>
       </div>
-    </div>
-    <div class="secondary">
-      <button id="btnBersih" type="button">Mode Bersih</button>
-      <button id="btnPenuh" type="button">Layar Penuh</button>
-      <a href="https://www.chess.com/play/online" target="_blank" rel="noopener">Buka chess.com</a>
     </div>
     <video id="pipVideo" muted playsinline style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none"></video>
   </section>
 
   <main class="controls">
-    <section class="card">
+    <nav class="tab-bar" role="tablist" aria-label="Menu pengaturan">
+      <button type="button" class="tab-btn" id="tab-tampilan" role="tab" data-tab="tampilan" aria-controls="panel-tampilan" aria-selected="true">Tampilan</button>
+      <button type="button" class="tab-btn" id="tab-suara" role="tab" data-tab="suara" aria-controls="panel-suara" aria-selected="false" tabindex="-1">Suara</button>
+      <button type="button" class="tab-btn" id="tab-karakter" role="tab" data-tab="karakter" aria-controls="panel-karakter" aria-selected="false" tabindex="-1">Karakter</button>
+      <button type="button" class="tab-btn" id="tab-skor" role="tab" data-tab="skor" aria-controls="panel-skor" aria-selected="false" tabindex="-1">Skor<span class="tab-titik" id="titikSkor" hidden aria-hidden="true"></span></button>
+      <button type="button" class="tab-btn" id="tab-panduan" role="tab" data-tab="panduan" aria-controls="panel-panduan" aria-selected="false" tabindex="-1">Panduan</button>
+    </nav>
+    <section class="card tab-panel" id="panel-tampilan" role="tabpanel" aria-labelledby="tab-tampilan" tabindex="0">
       <h2>Tampilan</h2>
       <label class="field">Latar</label>
       <div class="bg-grid" id="bgRow" role="group" aria-label="Pilih latar">
@@ -554,50 +579,18 @@ body.clean #exitClean{display:block}
       <p class="note-line">Ini <b>bentuk jendela PiP-nya</b> di atas chess.com — <b>Kecil</b> jadi strip pendek di bawah papan, <b>Sedang</b> ukuran yang pas di pojok, <b>Besar</b> jadi jendela tinggi dengan karakter lebih menonjol. Pilihan tersimpan di browser ini. (Besar karakter di dalam jendela diatur slider di bawah.)</p>
       <label class="field" for="sizeRange">Ukuran karakter — <span class="val" id="sizeNilai">58%</span></label>
       <input type="range" id="sizeRange" min="34" max="92" value="58">
-      <label class="field" for="gerakRange">Keaktifan gerak — <span class="val" id="gerakNilai">Sedang</span></label>
-      <input type="range" id="gerakRange" min="1" max="10" step="1" value="5">
       <label class="field" for="nameInput">Nama tampil di layar</label>
       <input type="text" id="nameInput" value="@tawok_" maxlength="24">
+      <label class="field">Mode bersih &amp; layar penuh</label>
+      <div class="secondary" style="margin-top:0">
+        <button id="btnBersih" type="button">Mode Bersih</button>
+        <button id="btnPenuh" type="button">Layar Penuh</button>
+        <a href="https://www.chess.com/play/online" target="_blank" rel="noopener">Buka chess.com</a>
+      </div>
+      <p class="note-line pip-hint">Jendela melayang bisa <b>digeser ke pojok mana pun</b>. Di beberapa HP, <b>cubit atau tarik sudutnya</b> untuk mengubah ukuran langsung; pilihan <b>Kecil / Sedang / Besar</b> di Tampilan adalah cara pasti dari halaman ini.</p>
     </section>
-
-    <section class="card" id="kartuSkor">
-      <h2>Skor Chess.com otomatis</h2>
-      <p class="sub">Menang, seri, dan kalah terhitung sendiri dari total rekor Chess.com-mu (blitz, rapid, bullet, dan harian) selama sesi ini, lalu tampil sebagai strip di bawah karakter — di pratinjau dan di jendela PiP melayang yang sama. Tanpa login dan tanpa password, hanya data publik Chess.com.</p>
-      <label class="field" for="skorUsername">Username Chess.com</label>
-      <input type="text" id="skorUsername" placeholder="cth: awokse" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <div class="skor-aksi">
-        <button id="btnSkorMulai" type="button">Mulai skor otomatis</button>
-        <button id="btnSkorReset" type="button">Reset sesi</button>
-      </div>
-      <div class="skor-grid" aria-label="Skor sesi ini">
-        <div class="skor-kotak menang"><div class="skor-label">MENANG</div>
-          <div class="skor-angka" data-skor="menang">0</div>
-          <div class="skor-manual">
-            <button type="button" data-skor-manual="menang:-1" aria-label="Kurangi menang satu">−</button>
-            <button type="button" data-skor-manual="menang:1" aria-label="Tambah menang satu">+</button>
-          </div></div>
-        <div class="skor-kotak seri"><div class="skor-label">SERI</div>
-          <div class="skor-angka" data-skor="seri">0</div>
-          <div class="skor-manual">
-            <button type="button" data-skor-manual="seri:-1" aria-label="Kurangi seri satu">−</button>
-            <button type="button" data-skor-manual="seri:1" aria-label="Tambah seri satu">+</button>
-          </div></div>
-        <div class="skor-kotak kalah"><div class="skor-label">KALAH</div>
-          <div class="skor-angka" data-skor="kalah">0</div>
-          <div class="skor-manual">
-            <button type="button" data-skor-manual="kalah:-1" aria-label="Kurangi kalah satu">−</button>
-            <button type="button" data-skor-manual="kalah:1" aria-label="Tambah kalah satu">+</button>
-          </div></div>
-      </div>
-      <div class="skor-baris">
-        <button class="chip" id="btnSkorTampil" type="button" aria-pressed="true">Tampilkan skor: Aktif</button>
-      </div>
-      <p class="status" id="skorStatus" role="status">Isi username Chess.com, lalu tekan <b>Mulai skor otomatis</b> sebelum pertandingan pertama. Pertandingan lama tidak ikut terhitung.</p>
-      <p class="note-line">Skor dibaca dari data publik Chess.com tiap ±20–30 detik selama karakter melayang, dan langsung dicek lagi begitu kamu kembali ke tab ini. Biasanya berubah kurang dari semenit setelah pertandingan selesai. Sesi lama dipulihkan hanya dari data pertandingan yang lengkap — hasil tidak pernah ditebak. Tombol +/− hanya untuk koreksi manual kalau ada yang meleset.</p>
-    </section>
-
-    <section class="card" id="kartuMic">
-      <h2>Mikrofon &amp; mulut</h2>
+    <section class="card tab-panel" id="panel-suara" role="tabpanel" aria-labelledby="tab-suara" tabindex="0" hidden>
+      <h2>Suara — mikrofon &amp; mulut</h2>
       <div class="chip-row" id="mouthModes">
         <button class="chip" data-mode="mic" aria-pressed="true">Mikrofon HP</button>
         <button class="chip" data-mode="otomatis" aria-pressed="false">Otomatis tanpa mic</button>
@@ -629,6 +622,8 @@ body.clean #exitClean{display:block}
         <p id="micLog" aria-live="polite"></p>
       </div>
       <p class="status" id="mouthHint"><b>Mikrofon:</b> aktifkan mic dulu, tes sampai meter bergerak, baru mulai live TikTok supaya mic tidak direbut.</p>
+      <label class="field" for="gerakRange">Keaktifan gerak — <span class="val" id="gerakNilai">Sedang</span></label>
+      <input type="range" id="gerakRange" min="1" max="10" step="1" value="5">
       <details class="inner">
         <summary>Diagnosis &amp; panduan mikrofon</summary>
         <div class="mic-diag" id="micDiag" aria-label="Diagnosis mikrofon">
@@ -653,10 +648,8 @@ body.clean #exitClean{display:block}
         </ol>
       </details>
     </section>
-
-    <details class="card" id="kartuKarakter">
-      <summary>Gambar karakter sendiri</summary>
-      <div class="isi">
+    <section class="card tab-panel" id="panel-karakter" role="tabpanel" aria-labelledby="tab-karakter" tabindex="0" hidden>
+      <h2>Karakter — gambar sendiri</h2>
         <ol class="langkah" style="font-size:13.5px">
           <li><b>Pilih 1 gambar</b> karaktermu (PNG latar transparan). Paling gampang: karakter <b>tanpa mulut</b> atau mulutnya sangat kecil — mulut ngomongnya digambar otomatis. Kalau gambarnya sudah punya mulut, nyalakan <b>Tutup mulut asli</b> di bawah supaya mulut bawaan gambar tertutup tambalan warna kulit.</li>
           <li>Ketuk <b>Atur posisi mata &amp; mulut</b>. Di bawah pratinjau pilih <b>satu objek</b> (Mata kiri / Mata kanan / Mulut) — hanya objek terpilih yang pegangannya tampil, jadi tidak saling menghalangi. Seret sampai pas; selama menyeret ada <b>kaca pembesar</b> di atas jarimu. Urutan paling enak: <b>pasin mulut dulu, ketuk Kunci Mulut, baru atur mata</b> dengan tenang.</li>
@@ -732,22 +725,60 @@ body.clean #exitClean{display:block}
           </div>
           <p class="note-line">Gambar dan posisi mata/mulut ini hanya tersimpan di browser HP ini — tidak dikirim ke mana pun. Refresh halaman tidak perlu unggah dan atur ulang.</p>
         </div>
+    </section>
+    <section class="card tab-panel" id="panel-skor" role="tabpanel" aria-labelledby="tab-skor" tabindex="0" hidden>
+      <h2>Skor Chess.com otomatis</h2>
+      <p class="sub">Menang, seri, dan kalah terhitung sendiri dari total rekor Chess.com-mu (blitz, rapid, bullet, dan harian) selama sesi ini, lalu tampil sebagai strip di bawah karakter — di pratinjau dan di jendela PiP melayang yang sama. Tanpa login dan tanpa password, hanya data publik Chess.com.</p>
+      <label class="field" for="skorUsername">Username Chess.com</label>
+      <input type="text" id="skorUsername" placeholder="cth: awokse" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div class="skor-aksi">
+        <button id="btnSkorMulai" type="button">Mulai skor otomatis</button>
+        <button id="btnSkorReset" type="button">Reset sesi</button>
       </div>
-    </details>
-
-    <details class="card">
-      <summary>Cara live dari HP</summary>
-      <div class="isi">
+      <div class="skor-grid" aria-label="Skor sesi ini">
+        <div class="skor-kotak menang"><div class="skor-label">MENANG</div>
+          <div class="skor-angka" data-skor="menang">0</div>
+          <div class="skor-manual">
+            <button type="button" data-skor-manual="menang:-1" aria-label="Kurangi menang satu">−</button>
+            <button type="button" data-skor-manual="menang:1" aria-label="Tambah menang satu">+</button>
+          </div></div>
+        <div class="skor-kotak seri"><div class="skor-label">SERI</div>
+          <div class="skor-angka" data-skor="seri">0</div>
+          <div class="skor-manual">
+            <button type="button" data-skor-manual="seri:-1" aria-label="Kurangi seri satu">−</button>
+            <button type="button" data-skor-manual="seri:1" aria-label="Tambah seri satu">+</button>
+          </div></div>
+        <div class="skor-kotak kalah"><div class="skor-label">KALAH</div>
+          <div class="skor-angka" data-skor="kalah">0</div>
+          <div class="skor-manual">
+            <button type="button" data-skor-manual="kalah:-1" aria-label="Kurangi kalah satu">−</button>
+            <button type="button" data-skor-manual="kalah:1" aria-label="Tambah kalah satu">+</button>
+          </div></div>
+      </div>
+      <div class="skor-baris">
+        <button class="chip" id="btnSkorTampil" type="button" aria-pressed="true">Tampilkan skor: Aktif</button>
+      </div>
+      <p class="status" id="skorStatus" role="status">Isi username Chess.com, lalu tekan <b>Mulai skor otomatis</b> sebelum pertandingan pertama. Pertandingan lama tidak ikut terhitung.</p>
+      <p class="note-line">Skor dibaca dari data publik Chess.com tiap ±20–30 detik selama karakter melayang, dan langsung dicek lagi begitu kamu kembali ke tab ini. Biasanya berubah kurang dari semenit setelah pertandingan selesai. Sesi lama dipulihkan hanya dari data pertandingan yang lengkap — hasil tidak pernah ditebak. Tombol +/− hanya untuk koreksi manual kalau ada yang meleset.</p>
+    </section>
+    <section class="card tab-panel" id="panel-panduan" role="tabpanel" aria-labelledby="tab-panduan" tabindex="0" hidden>
+      <h2>Panduan — cara live dari HP</h2>
         <ol class="langkah">
           <li>Sekali saja, izinkan PiP Chrome: <b>Setelan → Perlindungan privasi → Izin khusus → Picture-in-picture → Chrome</b>.</li>
-          <li>Di halaman ini: <b>Aktifkan Mikrofon</b> → tes bicara → kalau mau skor tampil, <b>Mulai skor otomatis</b> di kartu Skor Chess.com → <b>Melayangkan Karakter</b>. Strip skornya ikut melayang di jendela yang sama.</li>
+          <li>Di halaman ini: <b>Aktifkan Mikrofon</b> → tes bicara → kalau mau skor tampil, <b>Mulai skor otomatis</b> di tab <b>Skor</b> → <b>Melayangkan Karakter</b>. Strip skornya ikut melayang di jendela yang sama.</li>
           <li>Pindah ke tab <b>chess.com</b>, geser jendela karakter ke pojok yang tidak menutupi papan dan jam.</li>
           <li>TikTok: <b>+ → LIVE → Mobile gaming</b> → Portrait → <b>Go LIVE</b> → izinkan berbagi seluruh layar → kembali ke chess.com.</li>
           <li>Biar tidak mati di tengah live (MIUI): kunci Chrome di Recent Apps (ikon gembok), baterai Chrome “Tidak ada batasan”, colok charger, nyalakan Jangan Ganggu.</li>
         </ol>
         <p class="note-line">Semua isi layar ikut tampil ke penonton, termasuk notifikasi — Jangan Ganggu itu wajib. Tes dulu 1 menit sebelum live beneran.</p>
-      </div>
-    </details>
+        <p class="kal-judul">Di PC — OBS / TikTok LIVE Studio</p>
+        <ol class="langkah">
+          <li>Buka NongolLive di Chrome PC, <b>Aktifkan Mikrofon</b> dan tes bicara.</li>
+          <li>Di tab <b>Tampilan</b> pilih latar <b>Hijau Chroma</b>, lalu nyalakan <b>Mode Bersih</b> (atau Layar Penuh) supaya yang tampil hanya karakter di atas hijau.</li>
+          <li>Di OBS / LIVE Studio tambah sumber <b>Window Capture</b> (Tangkap Jendela) untuk jendela Chrome itu, lalu beri filter <b>Chroma Key</b> warna hijau — latarnya hilang, tinggal karakter.</li>
+          <li>Kecilkan dan geser karakternya ke pojok scene, di atas papan catur. Skor Chess.com dari tab <b>Skor</b> ikut tampil di strip bawah karakter.</li>
+        </ol>
+    </section>
   </main>
 </div>
 <button id="exitClean" aria-label="Keluar dari mode bersih">✕</button>
@@ -998,7 +1029,7 @@ function startMic(opsi){
     micStep("izin","ok");micStep("stream","ok");
     $("#btnMic").textContent="Mikrofon Aktif ✓";$("#btnMatikanMic").hidden=false;
     setBicara(true);
-    micMsg("Mikrofon sudah aktif — kalibrasi di-reset. Diam sebentar, lalu <b>bicara</b>: level mentah, meter %, dan status “suara terdeteksi” harus berubah di bawah.");
+    micMsg("Mikrofon sudah aktif — kalibrasi di-reset. Diam sebentar, lalu <b>bicara</b>: level mentah, meter %, dan status “suara terdeteksi” di tab <b>Suara</b> harus berubah.");
     segarkanDiagnosis();
     return;
   }
@@ -1097,7 +1128,7 @@ function startMic(opsi){
         }
         /* kalibrasi di-reset tiap aliran baru masuk mode presisi */
         resetKalibrasiMic();
-        micMsg("Mikrofon aktif! Kalibrasi ruangan 0,7 detik (diam sebentar), lalu <b>bicara seperti biasa</b> — level mentah, meter %, dan status “suara terdeteksi” di bawah harus berubah.");
+        micMsg("Mikrofon aktif! Kalibrasi ruangan 0,7 detik (diam sebentar), lalu <b>bicara seperti biasa</b> — level mentah, meter %, dan status “suara terdeteksi” di tab <b>Suara</b> harus berubah.");
         $("#btnMic").textContent="Mikrofon Aktif ✓";$("#btnMatikanMic").hidden=false;
         setBicara(true);segarkanDiagnosis();perbaruiLevelMentahUI(0);
         /* Cek AudioContext sekali lagi: kalau masih tertidur, resume lagi;
@@ -4350,7 +4381,70 @@ muatSkor();
 if(skor.username)$("#skorUsername").value=skor.username;
 segarkanSkor();
 if(skor.berjalan){jadwalSkor();cekSkorSekarang()}
-window.awokOverlay={aturLatar:function(bg){setBg(bg,true);return state.tampilan.bg},
+
+/* ---------- menu tab pengaturan ----------
+   Pratinjau + tombol mikrofon/melayang selalu terlihat di atas; semua
+   pengaturan di bawahnya dibagi ke tab Tampilan / Suara / Karakter /
+   Skor / Panduan, satu panel tampil bergantian. Tab terakhir diingat
+   di browser. Panel tersembunyi memakai [hidden] — pratinjau dan
+   canvas PiP tidak berada di dalam panel, jadi animasi, skor, dan
+   kalibrasi seret tidak terpengaruh sama sekali. */
+var TAB_KUNCI="nongollive-tab";
+var tabAktif="tampilan";
+function bukaTab(nama,simpan){
+  var btn=$('.tab-btn[data-tab="'+nama+'"]');
+  if(!btn)return;
+  if(tabAktif==="karakter"&&nama!=="karakter"&&state.modeAtur)setModeAtur(false);
+  tabAktif=nama;
+  $$(".tab-btn").forEach(function(b){
+    var aktif=b===btn;
+    b.setAttribute("aria-selected",aktif?"true":"false");
+    b.tabIndex=aktif?0:-1;
+  });
+  $$(".tab-panel").forEach(function(panel){
+    panel.hidden=panel.id!=="panel-"+nama;
+  });
+  if(simpan!==false){try{localStorage.setItem(TAB_KUNCI,nama)}catch(e){}}
+  /* masuk tab Karakter saat mode atur masih menyala: ukur ulang
+     pegangan seret setelah panel benar-benar tampil */
+  if(nama==="karakter"&&state.modeAtur)
+    requestAnimationFrame(function(){posisiPeganganSeret()});
+}
+$$(".tab-btn").forEach(function(btn,idx,daftar){
+  btn.addEventListener("click",function(){bukaTab(btn.dataset.tab)});
+  btn.addEventListener("keydown",function(ev){
+    var tujuan=null;
+    if(ev.key==="ArrowRight")tujuan=daftar[(idx+1)%daftar.length];
+    else if(ev.key==="ArrowLeft")tujuan=daftar[(idx-1+daftar.length)%daftar.length];
+    else if(ev.key==="Home")tujuan=daftar[0];
+    else if(ev.key==="End")tujuan=daftar[daftar.length-1];
+    if(tujuan){ev.preventDefault();bukaTab(tujuan.dataset.tab);tujuan.focus()}
+  });
+});
+(function pulihkanTab(){
+  var tersimpan=null;
+  try{tersimpan=localStorage.getItem(TAB_KUNCI)}catch(e){}
+  if(tersimpan&&$('.tab-btn[data-tab="'+tersimpan+'"]'))bukaTab(tersimpan,false);
+})();
+/* titik kecil di tab Skor: kuning = sesi belum dimulai padahal username
+   terisi, hijau = skor otomatis sedang berjalan — terlihat walau panel
+   Skor sedang tidak dibuka */
+function segarkanTitikSkor(){
+  var titik=$("#titikSkor");if(!titik)return;
+  var berjalan=$("#btnSkorMulai").classList.contains("berjalan");
+  var peringatan=$("#skorStatus").classList.contains("peringatan");
+  titik.hidden=!(berjalan||peringatan);
+  titik.classList.toggle("aktif",berjalan);
+}
+if(window.MutationObserver){
+  var pengamatSkor=new MutationObserver(segarkanTitikSkor);
+  pengamatSkor.observe($("#skorStatus"),{attributes:true,attributeFilter:["class"]});
+  pengamatSkor.observe($("#btnSkorMulai"),{attributes:true,attributeFilter:["class"]});
+}
+segarkanTitikSkor();
+
+window.awokOverlay={bukaTab:function(nama){bukaTab(nama);return tabAktif},
+  tabAktif:function(){return tabAktif},aturLatar:function(bg){setBg(bg,true);return state.tampilan.bg},
   tampilan:function(){return{layar:state.tampilan.layar,bg:state.tampilan.bg,
     pos:state.tampilan.pos,ukuran:state.tampilan.ukuran,
     ukuranPip:state.tampilan.ukuranPip,nama:state.tampilan.nama,
