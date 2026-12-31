@@ -552,7 +552,7 @@ body.clean #exitClean{display:block}
 
     <section class="card" id="kartuSkor">
       <h2>Skor Chess.com otomatis</h2>
-      <p class="sub">Menang, seri, dan kalah terhitung sendiri dari pertandingan Chess.com yang selesai selama sesi ini, lalu tampil sebagai strip di bawah karakter — di pratinjau dan di jendela PiP melayang yang sama. Tanpa login dan tanpa password, hanya data publik Chess.com.</p>
+      <p class="sub">Menang, seri, dan kalah terhitung sendiri dari total rekor Chess.com-mu (blitz, rapid, bullet, dan harian) selama sesi ini, lalu tampil sebagai strip di bawah karakter — di pratinjau dan di jendela PiP melayang yang sama. Tanpa login dan tanpa password, hanya data publik Chess.com.</p>
       <label class="field" for="skorUsername">Username Chess.com</label>
       <input type="text" id="skorUsername" placeholder="cth: awokse" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false">
       <div class="skor-aksi">
@@ -583,7 +583,7 @@ body.clean #exitClean{display:block}
         <button class="chip" id="btnSkorTampil" type="button" aria-pressed="true">Tampilkan skor: Aktif</button>
       </div>
       <p class="status" id="skorStatus" role="status">Isi username Chess.com, lalu tekan <b>Mulai skor otomatis</b> sebelum pertandingan pertama. Pertandingan lama tidak ikut terhitung.</p>
-      <p class="note-line">Skor dicek tiap ±20–30 detik selama karakter melayang, dan langsung dicek lagi begitu kamu kembali ke tab ini. Hasilnya bisa telat sampai ±1 menit setelah pertandingan selesai. Tombol +/− hanya untuk koreksi manual kalau ada yang meleset.</p>
+      <p class="note-line">Skor dibaca dari data publik Chess.com tiap ±20–30 detik selama karakter melayang, dan langsung dicek lagi begitu kamu kembali ke tab ini. Biasanya berubah kurang dari semenit setelah pertandingan selesai. Tombol +/− hanya untuk koreksi manual kalau ada yang meleset.</p>
     </section>
 
     <section class="card" id="kartuMic">
@@ -3322,26 +3322,43 @@ pipVideo.addEventListener("leavepictureinpicture",function(){$("#btnPip").textCo
   }catch(e){}
 })();
 /* ---------- skor otomatis Chess.com ----------
-   Hanya data publik api.chess.com (tanpa login/password). Saat sesi
-   dimulai, waktu mulai dicatat sebagai baseline: hanya pertandingan
-   yang selesai setelah itu yang terhitung, dan URL game yang sudah
-   terhitung disimpan di localStorage supaya refresh tidak dobel.
+   Hanya data publik api.chess.com (tanpa login/password). Sumber utama
+   skor adalah endpoint STATS (/pub/player/{username}/stats): kecil dan
+   segar, total record menang/seri/kalah gabungan blitz+rapid+bullet+
+   harian langsung naik begitu pertandingan selesai. Arsip bulanan
+   TIDAK dipakai sebagai sumber skor — arsip itu lambat masuk dan bisa
+   basi dari CDN, sehingga game yang baru selesai lama tidak terhitung
+   (terbukti di lapangan: menang & kalah tidak muncul >20 menit).
+   Cara hitung: saat sesi dimulai, total record stats disimpan sebagai
+   baselineStats; skor sesi = total stats sekarang − baselineStats
+   (tidak pernah negatif) + offset koreksi manual +/−. Karena berupa
+   selisih total, refresh/tab membeku tidak pernah menghitung dobel.
+   Arsip bulanan hanya dipakai sekali untuk memigrasikan sesi lama
+   (format arsip) dan sesekali untuk nama lawan terakhir.
    Skor tampil sebagai strip di bawah karakter — di stage dan di canvas
    PiP yang sama, karena HP hanya bisa satu jendela PiP. */
 var SKOR_KUNCI="nongollive-skor-chess-v1";
-/* baseline SELALU detik epoch, sama satuannya dengan end_time Chess.com.
-   terakhirDicek/terakhirSukses selalu milidetik (Date.now()). */
+/* baseline = waktu mulai sesi, SELALU detik epoch (sama satuan dengan
+   end_time Chess.com). terakhirDicek/terakhirSukses selalu milidetik.
+   baselineStats/totalTerakhir = total record {menang,seri,kalah}.
+   offset = koreksi manual di atas selisih stats. skorAwal = skor yang
+   tampil sebelum baselineStats ada (sesi lama / koreksi manual saja).
+   menungguBaselineStats = sesi baru, baseline stats belum sempat
+   diambil. migrasiArsip = sesi lama format arsip yang harus
+   dimigrasikan ke stats pada cek pertama. */
 var skor={username:"",tampil:true,berjalan:false,menang:0,seri:0,kalah:0,
-  baseline:null,terhitung:[],terakhir:null,terakhirDicek:null,terakhirSukses:null,
+  baseline:null,baselineStats:null,totalTerakhir:null,
+  offset:{menang:0,seri:0,kalah:0},skorAwal:{menang:0,seri:0,kalah:0},
+  menungguBaselineStats:false,migrasiArsip:false,jagaOffsetMigrasi:false,
+  ratingBlitz:null,ratingBlitzPada:null,
+  terhitung:[],terakhir:null,terakhirDicek:null,terakhirSukses:null,
   hasilCekTerakhir:""};
 var skorTimer=null,skorCekPromise=null,skorBerubahPada=0,skorGalat="";
-var skorCekMulaiPada=0,skorGenerasiCek=0,skorSedangCek=false;
+var skorCekMulaiPada=0,skorGenerasiCek=0,skorSedangCek=false,skorTokenSesi=0;
 var SKOR_JEDA_CEK_MS=20000;
+var SKOR_KATEGORI=["menang","seri","kalah"];
 /* Normalisasi satuan waktu. Sesi lama yang baseline-nya tersimpan
-   sebagai milidetik (mis. 1798705000000) dibagi 1000 menjadi detik,
-   supaya pertandingan yang selesai setelah sesi dimulai tetap
-   terhitung pada cek berikutnya, bukan hilang selamanya karena
-   end_time (detik) selalu lebih kecil dari baseline (milidetik). */
+   sebagai milidetik (mis. 1798705000000) dibagi 1000 menjadi detik. */
 function normalisasiDetik(v){
   if(typeof v!=="number"||!isFinite(v)||v<=0)return null;
   return v>1e11?v/1000:v;
@@ -3349,6 +3366,19 @@ function normalisasiDetik(v){
 function normalisasiMs(v){
   if(typeof v!=="number"||!isFinite(v)||v<=0)return null;
   return v<1e11?v*1000:v;
+}
+function angkaSkor(v){
+  return (typeof v==="number"&&isFinite(v)&&v>0)?Math.round(v):0;
+}
+function validasiTotalSkor(v){
+  if(!v||typeof v!=="object")return null;
+  var hasil={};
+  for(var i=0;i<SKOR_KATEGORI.length;i++){
+    var k=SKOR_KATEGORI[i];
+    if(typeof v[k]!=="number"||!isFinite(v[k])||v[k]<0)return null;
+    hasil[k]=Math.round(v[k]);
+  }
+  return hasil;
 }
 var SKOR_SERI={agreed:1,repetition:1,stalemate:1,insufficient:1,"50move":1,timevsinsufficient:1};
 function stripSkorTampil(){
@@ -3363,6 +3393,28 @@ function formatJamSkor(ms){
   catch(e){return new Date(ms).toLocaleTimeString()}
 }
 function simpanSkor(){try{localStorage.setItem(SKOR_KUNCI,JSON.stringify(skor))}catch(e){}}
+/* Selisih total stats sekarang terhadap baseline sesi; null bila
+   baseline stats / total terakhir belum ada. Tidak pernah negatif. */
+function selisihStats(){
+  if(!skor.baselineStats||!skor.totalTerakhir)return null;
+  var hasil={};
+  SKOR_KATEGORI.forEach(function(k){
+    hasil[k]=Math.max(0,skor.totalTerakhir[k]-skor.baselineStats[k]);
+  });
+  return hasil;
+}
+/* Skor tampil = selisih stats + offset manual (atau skorAwal + offset
+   sebelum baseline stats ada), tiap kategori minimal 0.
+   Mengembalikan true bila angka tampil berubah. */
+function hitungUlangSkorTampil(){
+  var selisih=selisihStats(),berubah=false;
+  SKOR_KATEGORI.forEach(function(k){
+    var dasar=selisih?selisih[k]:skor.skorAwal[k];
+    var baru=Math.max(0,dasar+skor.offset[k]);
+    if(baru!==skor[k]){skor[k]=baru;berubah=true}
+  });
+  return berubah;
+}
 function muatSkor(){
   try{
     var mentah=localStorage.getItem(SKOR_KUNCI);if(!mentah)return;
@@ -3370,11 +3422,30 @@ function muatSkor(){
     if(typeof s.username==="string")skor.username=s.username.slice(0,30);
     skor.tampil=s.tampil!==false;
     skor.berjalan=!!s.berjalan;
-    ["menang","seri","kalah"].forEach(function(k){
+    SKOR_KATEGORI.forEach(function(k){
       if(typeof s[k]==="number"&&isFinite(s[k]))skor[k]=Math.max(0,Math.round(s[k]))});
-    /* migrasi satuan: baseline lama milidetik -> detik (lihat
-       normalisasiDetik), terakhirDicek/Sukses detik -> milidetik */
+    /* migrasi satuan: baseline lama milidetik -> detik,
+       terakhirDicek/Sukses detik -> milidetik */
     skor.baseline=normalisasiDetik(s.baseline);
+    skor.baselineStats=validasiTotalSkor(s.baselineStats);
+    skor.totalTerakhir=validasiTotalSkor(s.totalTerakhir);
+    var offset=validasiTotalSkor(s.offset);
+    /* offset boleh negatif (koreksi manual ke bawah) */
+    if(s.offset&&typeof s.offset==="object"){
+      SKOR_KATEGORI.forEach(function(k){
+        if(typeof s.offset[k]==="number"&&isFinite(s.offset[k]))
+          skor.offset[k]=Math.round(s.offset[k]);
+      });
+    }else if(offset)skor.offset=offset;
+    var skorAwal=validasiTotalSkor(s.skorAwal);
+    /* format lama tidak punya skorAwal: skor tampil lama jadi titik awal */
+    skor.skorAwal=skorAwal||{menang:skor.menang,seri:skor.seri,kalah:skor.kalah};
+    skor.menungguBaselineStats=!!s.menungguBaselineStats;
+    skor.migrasiArsip=!!s.migrasiArsip;
+    skor.jagaOffsetMigrasi=!!s.jagaOffsetMigrasi;
+    if(typeof s.ratingBlitz==="number"&&isFinite(s.ratingBlitz))
+      skor.ratingBlitz=Math.round(s.ratingBlitz);
+    skor.ratingBlitzPada=normalisasiDetik(s.ratingBlitzPada);
     if(Array.isArray(s.terhitung))
       skor.terhitung=s.terhitung.filter(function(u){return typeof u==="string"}).slice(-2000);
     if(s.terakhir&&typeof s.terakhir==="object"){
@@ -3384,6 +3455,21 @@ function muatSkor(){
     skor.terakhirDicek=normalisasiMs(s.terakhirDicek);
     skor.terakhirSukses=normalisasiMs(s.terakhirSukses);
     if(typeof s.hasilCekTerakhir==="string")skor.hasilCekTerakhir=s.hasilCekTerakhir;
+    /* Sesi lama format arsip: ada waktu mulai tapi belum ada baseline
+       stats -> migrasikan pada cek pertama (arsip + stats), supaya
+       game yang sudah selesai selama sesi lama tidak hilang. */
+    if(skor.baseline&&!skor.baselineStats&&!skor.menungguBaselineStats)
+      skor.migrasiArsip=true;
+    /* Halaman dimuat ulang sebelum baseline stats sesi baru sempat
+       diambil: alihkan ke jalur migrasi yang sama (offset manual
+       dipertahankan), supaya game yang selesai selama jeda itu tetap
+       terhitung, bukan terserap jadi baseline. */
+    if(skor.menungguBaselineStats&&skor.baseline){
+      skor.menungguBaselineStats=false;
+      skor.migrasiArsip=true;
+      skor.jagaOffsetMigrasi=true;
+    }
+    hitungUlangSkorTampil();
     simpanSkor(); /* simpan hasil migrasi supaya tidak diulang */
   }catch(e){}
 }
@@ -3396,7 +3482,8 @@ function statusSkorHtml(){
   var barisTerakhir="";
   if(skor.terakhir&&skor.terakhir.hasil){
     barisTerakhir="<br>Game terakhir terhitung: <b>"+escHtmlSkor(skor.terakhir.hasil)+
-      "</b> vs "+escHtmlSkor(skor.terakhir.lawan||"?")+
+      "</b>"+(skor.terakhir.lawan&&skor.terakhir.lawan!=="?"
+        ?" vs "+escHtmlSkor(skor.terakhir.lawan):"")+
       (skor.terakhir.timeClass?" ("+escHtmlSkor(skor.terakhir.timeClass)+")":"")+
       (skor.terakhir.endTime?" • selesai jam "+formatJamSkor(skor.terakhir.endTime*1000):"")+".";
   }
@@ -3406,13 +3493,26 @@ function statusSkorHtml(){
       barisTerakhir;
   if(skor.berjalan){
     var sejak=skor.baseline?" sejak jam "+formatJamSkor(skor.baseline*1000):"";
-    var cek=skor.terakhirDicek
-      ?"terakhir dicek jam "+formatJamSkor(skor.terakhirDicek)+
-        (skor.hasilCekTerakhir?", "+escHtmlSkor(skor.hasilCekTerakhir):"")
-      :"sedang mengecek pertama kali…";
-    if(skorSedangCek&&skor.terakhirDicek)cek+=" (sedang mengecek lagi…)";
+    var cek;
+    if(!skor.baselineStats){
+      cek=skor.menungguBaselineStats
+        ?"sedang mengambil titik awal skor dari Chess.com…"
+        :"sedang memulihkan sesi lama dari Chess.com…";
+      if(skor.terakhirDicek)
+        cek+=" Terakhir dicek jam "+formatJamSkor(skor.terakhirDicek)+
+          (skor.hasilCekTerakhir?", "+escHtmlSkor(skor.hasilCekTerakhir):"")+".";
+    }else{
+      cek=skor.terakhirDicek
+        ?"terakhir dicek jam "+formatJamSkor(skor.terakhirDicek)+
+          (skor.hasilCekTerakhir?", "+escHtmlSkor(skor.hasilCekTerakhir):"")+"."
+        :"sedang mengecek pertama kali…";
+      if(skorSedangCek&&skor.terakhirDicek)cek+=" Sedang mengecek lagi…";
+    }
+    var rating=skor.ratingBlitz
+      ?" Rating blitz terakhir <b>"+skor.ratingBlitz+"</b>.":"";
     return "<b>Aktif</b> untuk <b>"+escHtmlSkor(skor.username)+"</b>"+sejak+" — "+cek+
-      ". Dicek tiap ±20–30 detik; main saja seperti biasa, skornya naik sendiri."+barisTerakhir;
+      rating+" Dicek tiap ±20–30 detik; main saja seperti biasa, skornya naik sendiri."+
+      barisTerakhir;
   }
   var nama=usernameSkorTerisi();
   if(skor.baseline||skor.menang+skor.seri+skor.kalah>0)
@@ -3451,24 +3551,54 @@ function denyutSkor(){
   strip.classList.add("berubah");
   gambarUlangPip();
 }
+/* Koreksi manual bekerja sebagai offset di atas selisih stats, jadi
+   poll berikutnya tidak menimpanya dan tidak menghitung dobel. */
 function ubahSkorManual(kategori,delta){
-  if(["menang","seri","kalah"].indexOf(kategori)<0)return;
+  if(SKOR_KATEGORI.indexOf(kategori)<0)return;
   var baru=Math.max(0,skor[kategori]+delta);
   if(baru===skor[kategori])return;
-  skor[kategori]=baru;
+  var selisih=selisihStats();
+  var dasar=selisih?selisih[kategori]:skor.skorAwal[kategori];
+  skor.offset[kategori]=baru-dasar;
+  hitungUlangSkorTampil();
   simpanSkor();segarkanSkor();denyutSkor();
 }
-function resetSesiSkor(){
+/* Tinggalkan cek yang sedang berjalan (hasil telatnya diabaikan lewat
+   nomor generasi) supaya Mulai/Reset langsung mengecek dari awal. */
+function batalkanCekSkor(){
+  skorGenerasiCek++;
+  skorCekPromise=null;
+  skorSedangCek=false;
+  skorCekMulaiPada=0;
+}
+function kosongkanSkorSesi(){
   skor.menang=0;skor.seri=0;skor.kalah=0;
-  skor.terhitung=[];skor.terakhir=null;skorGalat="";skor.hasilCekTerakhir="";
-  /* baseline digeser ke sekarang supaya game sebelum reset tidak
-     terhitung lagi pada cek berikutnya */
-  skor.baseline=skor.berjalan?Date.now()/1000:null;
+  skor.skorAwal={menang:0,seri:0,kalah:0};
+  skor.offset={menang:0,seri:0,kalah:0};
+  skor.baselineStats=null;skor.totalTerakhir=null;
+  skor.menungguBaselineStats=false;skor.migrasiArsip=false;
+  skor.jagaOffsetMigrasi=false;
+  skor.terhitung=[];skor.terakhir=null;
+  skorGalat="";skor.hasilCekTerakhir="";
+}
+function resetSesiSkor(){
+  skorTokenSesi++;
+  batalkanCekSkor();
+  kosongkanSkorSesi();
+  if(skor.berjalan){
+    /* baseline stats baru diambil pada cek yang langsung jalan ini;
+       game sebelum reset tidak terhitung lagi */
+    skor.baseline=Date.now()/1000;
+    skor.menungguBaselineStats=true;
+  }else{
+    skor.baseline=null;
+  }
   simpanSkor();
   segarkanSkor(skor.berjalan
-    ?"Sesi direset ke <b>0 · 0 · 0</b>. Skor otomatis tetap aktif untuk <b>"+escHtmlSkor(skor.username)+"</b> — pertandingan berikutnya yang selesai akan terhitung."
+    ?"Sesi direset ke <b>0 · 0 · 0</b>. Mengambil titik awal baru dari Chess.com untuk <b>"+escHtmlSkor(skor.username)+"</b> — pertandingan berikutnya yang selesai akan terhitung."
     :"Sesi direset ke <b>0 · 0 · 0</b>. Tekan <b>Mulai skor otomatis</b> sebelum pertandingan pertama.");
   denyutSkor();
+  if(skor.berjalan)cekSkorSekarang();
 }
 function mulaiSkor(){
   var input=$("#skorUsername");
@@ -3477,20 +3607,38 @@ function mulaiSkor(){
     segarkanSkor("Username Chess.com-nya belum benar. Isi username saja, contohnya <b>awokse</b> — tanpa @ dan tanpa spasi.");
     input.focus();return;
   }
-  if(username!==skor.username&&(skor.baseline||skor.menang+skor.seri+skor.kalah>0)){
+  if(username!==skor.username&&(skor.baseline||skor.baselineStats||
+      skor.menang+skor.seri+skor.kalah>0)){
     /* ganti akun = sesi baru, jangan campur skor dua akun */
-    skor.menang=0;skor.seri=0;skor.kalah=0;skor.terhitung=[];skor.terakhir=null;
+    kosongkanSkorSesi();
+    skor.baseline=null;skor.ratingBlitz=null;skor.ratingBlitzPada=null;
   }
-  /* Lanjut sesi yang sama (username sama, baseline < 12 jam): baseline
-     lama dipertahankan, bukan digeser ke sekarang. Jadi pertandingan
-     yang selesai saat skor sempat berhenti / tab membeku tetap
-     terhitung pada cek berikutnya; yang sudah terhitung tidak dobel
-     karena URL-nya tersimpan. Sesi baru penuh lewat Reset sesi. */
+  /* Lanjut sesi yang sama (username sama, mulai < 12 jam lalu):
+     baseline dipertahankan, jadi pertandingan yang selesai saat skor
+     sempat berhenti / tab membeku tetap terhitung pada cek berikutnya
+     dan tidak dobel karena skor berupa selisih total stats. Sesi lama
+     format arsip dimigrasikan pada cek pertama itu. Sesi baru penuh
+     lewat Reset sesi. */
   var lanjutSesi=username===skor.username&&!!skor.baseline&&
     (Date.now()/1000-skor.baseline)<12*3600;
+  skorTokenSesi++;
+  batalkanCekSkor();
+  if(!lanjutSesi){
+    /* sesi baru: skor tampil saat ini (koreksi manual) jadi offset,
+       baseline stats diambil pada cek pertama */
+    skor.offset={menang:skor.menang,seri:skor.seri,kalah:skor.kalah};
+    skor.skorAwal={menang:0,seri:0,kalah:0};
+    skor.baseline=Date.now()/1000;
+    skor.baselineStats=null;skor.totalTerakhir=null;
+    skor.menungguBaselineStats=true;skor.migrasiArsip=false;
+    skor.jagaOffsetMigrasi=false;
+    skor.terhitung=[];skor.terakhir=null;
+  }else if(!skor.baselineStats&&!skor.menungguBaselineStats){
+    skor.migrasiArsip=true;
+  }
   skor.username=username;input.value=username;
   skor.berjalan=true;skorGalat="";skor.hasilCekTerakhir="";
-  if(!lanjutSesi)skor.baseline=Date.now()/1000;
+  hitungUlangSkorTampil();
   simpanSkor();segarkanSkor();denyutSkor();
   jadwalSkor();
   cekSkorSekarang();
@@ -3498,28 +3646,52 @@ function mulaiSkor(){
 function berhentiSkor(){
   skor.berjalan=false;
   if(skorTimer){clearInterval(skorTimer);skorTimer=null}
+  /* Berhenti sebelum baseline stats sempat diambil: alihkan ke jalur
+     migrasi supaya game selama berhenti tetap terhitung saat lanjut. */
+  if(skor.menungguBaselineStats&&skor.baseline){
+    skor.menungguBaselineStats=false;
+    skor.migrasiArsip=true;
+    skor.jagaOffsetMigrasi=true;
+  }
   simpanSkor();segarkanSkor();
 }
 function jadwalSkor(){
   if(skorTimer)clearInterval(skorTimer);
   skorTimer=skor.berjalan?setInterval(cekSkorSekarang,30000):null;
 }
-/* Bulan arsip yang perlu dicek: dari baseline (atau cek sukses terakhir
-   dikurangi 2 hari, untuk game yang muncul telat) sampai bulan ini —
-   jadi sesi yang melewati tengah malam tanggal 1 tetap menghitung game
-   bulan sebelumnya. Maksimal 4 bulan terakhir. */
-function daftarBulanSkor(){
+/* Total record gabungan dari respons /stats: blitz + rapid + bullet +
+   harian, hanya kategori yang ada record-nya. */
+function totalDariStats(data){
+  var total={menang:0,seri:0,kalah:0};
+  ["chess_blitz","chess_rapid","chess_bullet","chess_daily"].forEach(function(k){
+    var rec=data&&data[k]&&data[k].record;
+    if(!rec)return;
+    total.menang+=angkaSkor(rec.win);
+    total.kalah+=angkaSkor(rec.loss);
+    total.seri+=angkaSkor(rec.draw);
+  });
+  return total;
+}
+function ratingBlitzDariStats(data){
+  var last=data&&data.chess_blitz&&data.chess_blitz.last;
+  if(!last||typeof last.rating!=="number"||!isFinite(last.rating))return null;
+  return{rating:Math.round(last.rating),date:normalisasiDetik(last.date)};
+}
+/* Bulan arsip yang perlu dicek untuk migrasi / nama lawan: dari bulan
+   baseline sesi sampai bulan ini (maksimal 4 bulan terakhir), jadi
+   sesi yang melewati tanggal 1 tetap menemukan game bulan sebelumnya. */
+function daftarBulanSkor(termasukBulanSebelum){
   var mulaiMs=(normalisasiDetik(skor.baseline)||Date.now()/1000)*1000;
-  if(skor.terakhirSukses)mulaiMs=Math.max(mulaiMs,skor.terakhirSukses-2*86400000);
   var d=new Date(mulaiMs),sekarang=new Date();
   var y=d.getFullYear(),m=d.getMonth();
+  if(termasukBulanSebelum){m--;if(m<0){m=11;y--}}
   var hasil=[];
   while(y<sekarang.getFullYear()||(y===sekarang.getFullYear()&&m<=sekarang.getMonth())){
     hasil.push({tahun:y,bulan:m+1});
     m++;if(m>11){m=0;y++}
     if(hasil.length>24)break;
   }
-  return hasil.slice(-4);
+  return hasil.slice(termasukBulanSebelum?-5:-4);
 }
 function klasifikasiHasilSkor(game,username){
   var u=String(username||"").toLowerCase();
@@ -3530,6 +3702,129 @@ function klasifikasiHasilSkor(game,username){
   var hasil=sisi.result==="win"?"menang":(SKOR_SERI[sisi.result]?"seri":"kalah");
   return{hasil:hasil,lawan:lawan?lawan.username:"?"};
 }
+function pengendaliBatalSkor(){
+  /* timeout 15 detik supaya fetch yang macet tidak menggantung */
+  var hasil={signal:null,timer:null};
+  try{
+    if(typeof AbortController!=="undefined"){
+      var pengendali=new AbortController();
+      hasil.signal=pengendali.signal;
+      hasil.timer=setTimeout(function(){try{pengendali.abort()}catch(e){}},15000);
+    }
+  }catch(e){}
+  return hasil;
+}
+function ambilJsonSkor(url,signal){
+  /* parameter anti-cache di URL + cache:"no-store": respons stats harus
+     segar, bukan salinan cache browser/CDN */
+  var opsi={headers:{Accept:"application/json"},cache:"no-store"};
+  if(signal)opsi.signal=signal;
+  return fetch(url,opsi).then(function(r){
+    if(r.status===404)return{tidakAda:true,data:null};
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json().then(function(d){return{tidakAda:false,data:d}});
+  });
+}
+/* Arsip bulanan — hanya untuk migrasi sesi lama dan nama lawan
+   terakhir, bukan sumber skor. 404 di sini artinya belum ada game di
+   bulan itu (username sudah terbukti ada lewat stats). */
+function ambilArsipSkor(username,signal,termasukBulanSebelum){
+  return Promise.all(daftarBulanSkor(termasukBulanSebelum).map(function(b){
+    var mm=(b.bulan<10?"0":"")+b.bulan;
+    var url="https://api.chess.com/pub/player/"+encodeURIComponent(username)+
+      "/games/"+b.tahun+"/"+mm+"?_="+Date.now();
+    return ambilJsonSkor(url,signal).then(function(h){
+      return h.tidakAda?[]:((h.data&&h.data.games)||[]);
+    });
+  })).then(function(perBulan){
+    var games=[];
+    perBulan.forEach(function(g){games=games.concat(g)});
+    games.sort(function(a,b){
+      return(normalisasiDetik(a&&a.end_time)||0)-(normalisasiDetik(b&&b.end_time)||0)});
+    return games;
+  });
+}
+/* Game arsip terbaru setelah baseline sesi, untuk baris "game terakhir
+   terhitung". Mengembalikan null bila arsip belum memuatnya. */
+function gameTerakhirDariArsip(games,username,baselineDetik){
+  var terbaru=null;
+  games.forEach(function(game){
+    if(!game||!game.url)return;
+    var endDetik=normalisasiDetik(game.end_time);
+    if(!endDetik||endDetik<=(baselineDetik||0))return;
+    var k=klasifikasiHasilSkor(game,username);
+    if(!k)return;
+    if(!terbaru||endDetik>terbaru.endTime)
+      terbaru={hasil:k.hasil==="menang"?"Menang":k.hasil==="seri"?"Seri":"Kalah",
+        lawan:k.lawan,timeClass:game.time_class||"",endTime:endDetik,url:game.url};
+  });
+  return terbaru;
+}
+/* Game sesi lama yang sudah masuk stats tapi belum masuk arsip.
+   Bukti nyatanya ada di stats sendiri: chess_blitz.last.date/rating
+   adalah game blitz terakhir yang selesai. Bila tanggal itu sesudah
+   waktu mulai sesi DAN sesudah game arsip terakhir di kategori yang
+   sama, berarti ada game yang belum terarsip; hasilnya dibaca dari
+   perubahan rating terhadap rating sesudah game arsip terakhir itu
+   (naik >= 3 menang, turun >= 3 kalah, berubah kecil seri). Contoh
+   terverifikasi: arsip terakhir menang rating 1174 jam 15.21, stats
+   blitz terakhir rating 1166 jam 15.37 -> satu kekalahan belum
+   terarsip. Tanpa ini kekalahan itu terserap ke baseline migrasi dan
+   hilang. Hanya game terakhir per kategori yang bisa disimpulkan
+   begini; yang lebih awal dari itu tidak terlihat dari stats. */
+function inferensiGameBelumArsip(dataStats,games,username,baselineDetik){
+  var peta={blitz:"chess_blitz",rapid:"chess_rapid",
+    bullet:"chess_bullet",daily:"chess_daily"};
+  var tambahan={menang:0,seri:0,kalah:0},terakhirInferensi=null;
+  var u=String(username||"").toLowerCase();
+  Object.keys(peta).forEach(function(tc){
+    var last=dataStats&&dataStats[peta[tc]]&&dataStats[peta[tc]].last;
+    if(!last||typeof last.rating!=="number"||!isFinite(last.rating))return;
+    var tanggal=normalisasiDetik(last.date);
+    if(!tanggal||tanggal<=(baselineDetik||0))return;
+    var terbaruArsip=null,ratingArsip=null;
+    games.forEach(function(game){
+      if(!game||game.time_class!==tc)return;
+      var endDetik=normalisasiDetik(game.end_time);
+      if(!endDetik)return;
+      var sisi=null;
+      if(game.white&&String(game.white.username||"").toLowerCase()===u)sisi=game.white;
+      else if(game.black&&String(game.black.username||"").toLowerCase()===u)sisi=game.black;
+      if(!sisi||typeof sisi.rating!=="number"||!isFinite(sisi.rating))return;
+      if(!terbaruArsip||endDetik>terbaruArsip){
+        terbaruArsip=endDetik;ratingArsip=sisi.rating;
+      }
+    });
+    if(!terbaruArsip||tanggal<=terbaruArsip+30)return;
+    var delta=Math.round(last.rating)-Math.round(ratingArsip);
+    var hasil=delta>=3?"menang":delta<=-3?"kalah":"seri";
+    tambahan[hasil]++;
+    if(!terakhirInferensi||tanggal>terakhirInferensi.endTime)
+      terakhirInferensi={hasil:hasil==="menang"?"Menang":hasil==="seri"?"Seri":"Kalah",
+        lawan:"",timeClass:tc,endTime:tanggal,url:""};
+  });
+  return{tambahan:tambahan,terakhir:terakhirInferensi};
+}
+/* Setelah selisih stats naik, coba segarkan nama lawan terakhir dari
+   arsip di latar. Arsip bisa telat — kalau belum ada, baris lama
+   tetap tampil; skornya sendiri tidak bergantung pada ini. */
+function segarkanTerakhirDariArsip(username,token){
+  if(!skor.baseline)return;
+  var baselineDetik=normalisasiDetik(skor.baseline);
+  var batal=pengendaliBatalSkor();
+  ambilArsipSkor(username,batal.signal).then(function(games){
+    if(batal.timer)clearTimeout(batal.timer);
+    if(token!==skorTokenSesi||username!==skor.username)return;
+    var terbaru=gameTerakhirDariArsip(games,username,baselineDetik);
+    if(terbaru&&(!skor.terakhir||terbaru.endTime>(skor.terakhir.endTime||0)||
+        (!skor.terakhir.url&&terbaru.endTime>=(skor.terakhir.endTime||0)))){
+      skor.terakhir=terbaru;
+      if(skor.terhitung.indexOf(terbaru.url)<0)skor.terhitung.push(terbaru.url);
+      if(skor.terhitung.length>2000)skor.terhitung=skor.terhitung.slice(-2000);
+      simpanSkor();segarkanSkor();
+    }
+  }).catch(function(){if(batal.timer)clearTimeout(batal.timer)});
+}
 /* Dipanggil tiap frame dari loop render (frame()). Selama PiP
    melayang loop itu tetap jalan walau tab NongolLive di latar —
    di situlah setInterval bisa ditahan/dibekukan Chrome Android
@@ -3538,6 +3833,15 @@ function mungkinCekSkorDariLoop(){
   if(typeof skor==="undefined"||!skor||!skor.berjalan||!skor.username)return;
   if(Date.now()-skorCekMulaiPada<SKOR_JEDA_CEK_MS)return;
   cekSkorSekarang();
+}
+function hasilCekSkor(jumlahBaru){
+  var selisih=selisihStats();
+  var totalSelisih=selisih?selisih.menang+selisih.seri+selisih.kalah:0;
+  /* "belum ada game baru" hanya bila selisih stats memang nol */
+  skor.hasilCekTerakhir=totalSelisih===0
+    ?"belum ada game baru"
+    :(jumlahBaru>0?jumlahBaru+" game baru terhitung":"skor sesi ini sudah terhitung");
+  return totalSelisih;
 }
 function cekSkorSekarang(){
   if(!skor.berjalan||!skor.username)return Promise.resolve(null);
@@ -3548,73 +3852,102 @@ function cekSkorSekarang(){
   if(skorCekPromise&&Date.now()-skorCekMulaiPada<45000)return skorCekPromise;
   var generasi=++skorGenerasiCek;
   skorCekMulaiPada=Date.now();
-  /* baseline defensif: pastikan detik sebelum dibandingkan dengan
-     end_time yang juga detik */
   var baselineDetik=normalisasiDetik(skor.baseline);
   if(baselineDetik!==skor.baseline){skor.baseline=baselineDetik;simpanSkor()}
   var username=skor.username;
-  var bulanList=daftarBulanSkor();
-  /* timeout 15 detik supaya fetch yang macet tidak menggantung */
-  var pengendali=null,timerBatal=null;
-  try{
-    if(typeof AbortController!=="undefined"){
-      pengendali=new AbortController();
-      timerBatal=setTimeout(function(){try{pengendali.abort()}catch(e){}},15000);
-    }
-  }catch(e){pengendali=null}
+  var token=skorTokenSesi;
+  var batal=pengendaliBatalSkor();
   skorSedangCek=true;
   segarkanSkor();
-  skorCekPromise=Promise.all(bulanList.map(function(b){
-    var mm=(b.bulan<10?"0":"")+b.bulan;
-    /* parameter anti-cache: cache:"no-store" hanya melewati cache
-       browser, arsip bulan ini juga bisa tersimpan di CDN Chess.com */
-    var url="https://api.chess.com/pub/player/"+encodeURIComponent(username)+
-      "/games/"+b.tahun+"/"+mm+"?_="+Date.now();
-    var opsi={headers:{Accept:"application/json"},cache:"no-store"};
-    if(pengendali)opsi.signal=pengendali.signal;
-    return fetch(url,opsi)
-      .then(function(r){
-        if(r.status===404)return{tidakAda:true,games:[]};
-        if(!r.ok)throw new Error("HTTP "+r.status);
-        return r.json().then(function(d){return{tidakAda:false,games:(d&&d.games)||[]}});
-      });
-  })).then(function(hasilBulan){
+  var urlStats="https://api.chess.com/pub/player/"+encodeURIComponent(username)+
+    "/stats?_="+Date.now();
+  skorCekPromise=ambilJsonSkor(urlStats,batal.signal).then(function(hasilStats){
     if(generasi!==skorGenerasiCek)return{berubah:false,basi:true};
     skor.terakhirDicek=Date.now();
-    if(hasilBulan.every(function(h){return h.tidakAda})){
+    if(hasilStats.tidakAda){
       skorGalat="Username “"+username+"” tidak ditemukan di Chess.com. Periksa ejaannya, tekan Berhenti, betulkan, lalu mulai lagi. Skor tidak berubah.";
       skor.hasilCekTerakhir="username tidak ditemukan";
       simpanSkor();segarkanSkor();
       return{berubah:false,galat:"tidak-ditemukan"};
     }
-    var games=[];
-    hasilBulan.forEach(function(h){games=games.concat(h.games)});
-    games.sort(function(a,b){
-      return(normalisasiDetik(a&&a.end_time)||0)-(normalisasiDetik(b&&b.end_time)||0)});
-    var jumlahBaru=0;
-    games.forEach(function(game){
-      if(!game||!game.url)return;
-      var endDetik=normalisasiDetik(game.end_time);
-      if(!endDetik)return;
-      if(endDetik<=(baselineDetik||0))return;
-      if(skor.terhitung.indexOf(game.url)>=0)return;
-      var k=klasifikasiHasilSkor(game,username);
-      if(!k)return;
-      skor[k.hasil]++;
-      skor.terhitung.push(game.url);
-      skor.terakhir={hasil:k.hasil==="menang"?"Menang":k.hasil==="seri"?"Seri":"Kalah",
-        lawan:k.lawan,timeClass:game.time_class||"",endTime:endDetik,url:game.url};
-      jumlahBaru++;
+    var totals=totalDariStats(hasilStats.data);
+    var rating=ratingBlitzDariStats(hasilStats.data);
+    if(rating){skor.ratingBlitz=rating.rating;skor.ratingBlitzPada=rating.date}
+    if(skor.menungguBaselineStats){
+      /* titik awal sesi baru: total record stats saat ini */
+      skor.baselineStats=totals;
+      skor.totalTerakhir=totals;
+      skor.menungguBaselineStats=false;
+      skor.terakhirSukses=Date.now();skorGalat="";
+      var berubahAwal=hitungUlangSkorTampil();
+      hasilCekSkor(0);
+      simpanSkor();segarkanSkor();
+      if(berubahAwal)denyutSkor();
+      return{berubah:berubahAwal,jumlahBaru:0,baselineBaru:true,
+        menang:skor.menang,seri:skor.seri,kalah:skor.kalah};
+    }
+    if(!skor.baselineStats){
+      /* Migrasi sesi lama format arsip: hitung game di arsip yang
+         selesai setelah waktu mulai sesi lama sebagai skor awal, lalu
+         baselineStats = total stats sekarang − skor awal itu. Game
+         yang sudah masuk stats tapi belum masuk arsip (arsip telat)
+         tetap muncul sebagai selisih pada poll ini juga, dan poll
+         berikutnya tidak menghitung dobel karena selisihnya tetap. */
+      return ambilArsipSkor(username,batal.signal,true).then(function(games){
+        if(generasi!==skorGenerasiCek)return{berubah:false,basi:true};
+        skor.terakhirDicek=Date.now();
+        var hitung={menang:0,seri:0,kalah:0},terlihat={};
+        games.forEach(function(game){
+          if(!game||!game.url||terlihat[game.url])return;
+          var endDetik=normalisasiDetik(game.end_time);
+          if(!endDetik||endDetik<=(baselineDetik||0))return;
+          var k=klasifikasiHasilSkor(game,username);
+          if(!k)return;
+          terlihat[game.url]=true;
+          hitung[k.hasil]++;
+        });
+        var inferensi=inferensiGameBelumArsip(
+          hasilStats.data,games,username,baselineDetik);
+        SKOR_KATEGORI.forEach(function(k){hitung[k]+=inferensi.tambahan[k]});
+        skor.baselineStats={
+          menang:Math.max(0,totals.menang-hitung.menang),
+          seri:Math.max(0,totals.seri-hitung.seri),
+          kalah:Math.max(0,totals.kalah-hitung.kalah)};
+        if(!skor.jagaOffsetMigrasi)skor.offset={menang:0,seri:0,kalah:0};
+        skor.jagaOffsetMigrasi=false;
+        skor.migrasiArsip=false;
+        skor.totalTerakhir=totals;
+        var terakhirArsip=gameTerakhirDariArsip(games,username,baselineDetik);
+        if(inferensi.terakhir&&(!terakhirArsip||
+            inferensi.terakhir.endTime>terakhirArsip.endTime))
+          skor.terakhir=inferensi.terakhir;
+        else if(terakhirArsip)skor.terakhir=terakhirArsip;
+        skor.terhitung=Object.keys(terlihat).slice(-2000);
+        skor.terakhirSukses=Date.now();skorGalat="";
+        var berubahMigrasi=hitungUlangSkorTampil();
+        var totalSelisih=hasilCekSkor(0);
+        if(totalSelisih>0)
+          skor.hasilCekTerakhir=totalSelisih+" game baru terhitung";
+        simpanSkor();segarkanSkor();
+        if(berubahMigrasi)denyutSkor();
+        return{berubah:berubahMigrasi,jumlahBaru:totalSelisih,migrasi:true,
+          menang:skor.menang,seri:skor.seri,kalah:skor.kalah};
+      });
+    }
+    /* poll biasa: skor = selisih total stats terhadap baseline */
+    var totalSebelum=skor.totalTerakhir;
+    var gamesBaru=0;
+    if(totalSebelum)SKOR_KATEGORI.forEach(function(k){
+      gamesBaru+=Math.max(0,totals[k]-totalSebelum[k]);
     });
-    if(skor.terhitung.length>2000)skor.terhitung=skor.terhitung.slice(-2000);
-    skor.terakhirSukses=Date.now();
-    skorGalat="";
-    skor.hasilCekTerakhir=jumlahBaru
-      ?jumlahBaru+" game baru terhitung"
-      :"belum ada game baru";
+    skor.totalTerakhir=totals;
+    skor.terakhirSukses=Date.now();skorGalat="";
+    var berubah=hitungUlangSkorTampil();
+    hasilCekSkor(gamesBaru);
     simpanSkor();segarkanSkor();
-    if(jumlahBaru)denyutSkor();
-    return{berubah:jumlahBaru>0,jumlahBaru:jumlahBaru,
+    if(berubah)denyutSkor();
+    if(gamesBaru>0)segarkanTerakhirDariArsip(username,token);
+    return{berubah:berubah,jumlahBaru:gamesBaru,
       menang:skor.menang,seri:skor.seri,kalah:skor.kalah};
   }).catch(function(err){
     if(generasi!==skorGenerasiCek)return{berubah:false,basi:true};
@@ -3622,13 +3955,24 @@ function cekSkorSekarang(){
     var pesan=(err&&err.name==="AbortError")
       ?"cek terlalu lama, jaringan lambat"
       :((err&&err.message)||"jaringan bermasalah");
+    /* Baseline sesi baru gagal diambil > 2 menit (jaringan bermasalah
+       terus): alihkan ke jalur migrasi arsip+stats supaya game yang
+       selesai selama menunggu tetap terhitung, bukan terserap. */
+    if(skor.menungguBaselineStats&&skor.baseline&&
+        Date.now()/1000-skor.baseline>120){
+      skor.menungguBaselineStats=false;
+      skor.migrasiArsip=true;
+      skor.jagaOffsetMigrasi=true;
+    }
     skorGalat="Gagal mengecek Chess.com ("+pesan+
       "). Skor tidak berubah dan akan dicoba lagi pada cek berikutnya.";
-    skor.hasilCekTerakhir="cek gagal, dicoba lagi sebentar lagi";
+    skor.hasilCekTerakhir=(!skor.baselineStats&&skor.migrasiArsip)
+      ?"memulihkan sesi lama belum berhasil, dicoba lagi"
+      :"cek gagal, dicoba lagi sebentar lagi";
     simpanSkor();segarkanSkor();
     return{berubah:false,galat:String(pesan)};
   }).then(function(hasil){
-    if(timerBatal)clearTimeout(timerBatal);
+    if(batal.timer)clearTimeout(batal.timer);
     if(generasi===skorGenerasiCek){
       skorCekPromise=null;skorSedangCek=false;
       segarkanSkor(); /* status final tanpa "sedang mengecek" */
@@ -3681,7 +4025,6 @@ muatSkor();
 if(skor.username)$("#skorUsername").value=skor.username;
 segarkanSkor();
 if(skor.berjalan){jadwalSkor();cekSkorSekarang()}
-
 window.awokOverlay={aturLatar:function(bg){setBg(bg,true);return state.tampilan.bg},
   tampilan:function(){return{layar:state.tampilan.layar,bg:state.tampilan.bg,
     pos:state.tampilan.pos,ukuran:state.tampilan.ukuran,nama:state.tampilan.nama,
@@ -3787,7 +4130,13 @@ window.awokOverlay={aturLatar:function(bg){setBg(bg,true);return state.tampilan.
      diganti mock lewat window.fetch sebelum mulai) */
   skorChess:function(){return{username:skor.username,tampil:skor.tampil,
     berjalan:skor.berjalan,menang:skor.menang,seri:skor.seri,kalah:skor.kalah,
-    baseline:skor.baseline,terhitung:skor.terhitung.slice(),
+    baseline:skor.baseline,
+    baselineStats:skor.baselineStats?Object.assign({},skor.baselineStats):null,
+    totalTerakhir:skor.totalTerakhir?Object.assign({},skor.totalTerakhir):null,
+    offset:Object.assign({},skor.offset),
+    menungguBaselineStats:skor.menungguBaselineStats,
+    migrasiArsip:skor.migrasiArsip,ratingBlitz:skor.ratingBlitz,
+    terhitung:skor.terhitung.slice(),
     terakhir:skor.terakhir,terakhirDicek:skor.terakhirDicek,
     hasilCekTerakhir:skor.hasilCekTerakhir,sedangCek:skorSedangCek,
     galat:skorGalat,stripTampil:stripSkorTampil()}},
