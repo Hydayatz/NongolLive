@@ -8,7 +8,7 @@
 <title>Overlay TikTok Live — Karakter VTuber Catur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#050b18; --panel:#0b1626; --panel2:#10203a; --line:#1e3a5f;
@@ -47,40 +47,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-18%;top:-22%;
   background:radial-gradient(circle,rgba(47,123,255,.45),transparent 65%)}
 .giant-king{position:absolute;left:4%;top:9%;font-size:clamp(70px,16vw,130px);line-height:1;color:rgba(255,255,255,.07);font-family:Georgia,serif}
-.wall-sign{position:absolute;left:14px;top:86px;background:rgba(0,0,0,.38);border:1.5px solid rgba(96,165,250,.6);
-  color:#cfe4ff;font-weight:800;font-size:12px;letter-spacing:.14em;padding:6px 10px;border-radius:9px;transform:rotate(-3deg)}
 .safe{position:absolute;left:0;right:0;z-index:6;pointer-events:none;color:rgba(255,255,255,.75);
   font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:4px 10px}
 .safe.top{top:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent)}
 .safe.bottom{bottom:0;background:linear-gradient(0deg,rgba(0,0,0,.4),transparent);text-align:left}
-body.clean .safe,body.clean .wall-sign{display:none}
+body.clean .safe{display:none}
 #stage.mode-catur .safe.bottom,#stage.mode-kecil .safe{display:none}
-
-.marquee{position:absolute;top:30px;left:0;right:0;z-index:5;overflow:hidden;white-space:nowrap;pointer-events:none}
-#stage.mode-catur .marquee{top:30px}
-body.clean .marquee{top:10px}
-.marquee-track{display:inline-block;animation:jalan 16s linear infinite;font-weight:800;font-size:14px;
-  color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.char-wrap{animation:none!important}}
 
 .name-badge{position:absolute;z-index:7;bottom:12px;left:12px;background:rgba(4,12,28,.85);border:1.5px solid #3b82f6;
   color:#fff;font-weight:800;padding:7px 13px;border-radius:999px;font-size:15px;display:flex;gap:7px;align-items:center}
 .name-badge .dot{width:9px;height:9px;border-radius:50%;background:#ff3b57;box-shadow:0 0 0 3px rgba(255,59,87,.3)}
 #stage.pos-kiri .name-badge{left:auto;right:12px}
 #stage.pos-tengah .name-badge{left:50%;transform:translateX(-50%)}
-
-.bubble{position:absolute;z-index:7;max-width:56%;background:#fff;color:#12301f;font-weight:800;font-size:15px;
-  padding:10px 13px;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:opacity .25s,transform .25s}
-.bubble::after{content:"";position:absolute;bottom:-8px;width:16px;height:16px;background:#fff;transform:rotate(45deg)}
-#stage.pos-kanan .bubble{right:38%;top:16%}
-#stage.pos-kanan .bubble::after{right:14px}
-#stage.pos-kiri .bubble{left:38%;top:16%}
-#stage.pos-kiri .bubble::after{left:14px}
-#stage.pos-tengah .bubble{left:50%;transform:translateX(-50%);top:13%}
-#stage.pos-tengah .bubble::after{left:50%;margin-left:-8px}
-#stage.mode-catur .bubble{top:19%}
-.bubble.hide{opacity:0;transform:translateY(-6px);pointer-events:none}
 
 .char-zone{position:absolute;z-index:4;bottom:0;width:var(--char-size,58%);max-width:460px;
   transition:left .3s,right .3s,transform .3s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -90,14 +68,11 @@ body.clean .marquee{top:10px}
 #stage.mode-penuh .char-zone{bottom:7%}
 #stage.mode-kecil .char-zone{width:min(var(--char-size,58%),86%)}
 .char-bounce{will-change:transform}
-.char-wrap{animation:napas 3.2s ease-in-out infinite;transform-origin:50% 92%}
-@keyframes napas{0%,100%{transform:translateY(0) rotate(-.6deg) scale(1,1)}50%{transform:translateY(-7px) rotate(.6deg) scale(1.005,1.015)}}
-.char-wrap.ngakak{animation:goyang .28s ease-in-out infinite}
-@keyframes goyang{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(2.4deg) translateY(-5px)}}
-.char-tilt{position:relative;transition:transform .3s ease;transform-origin:50% 88%}
+.char-wrap{transform-origin:50% 92%}
+.char-tilt{position:relative;transform-origin:50% 88%;will-change:transform}
 .char-wrap img.ref,.char-wrap img.custom{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
 .char-wrap img.custom{display:none}
-.char-wrap.pakai-custom img.ref,.char-wrap.pakai-custom .face-ov,.char-wrap.pakai-custom .mouth-ov,.char-wrap.pakai-custom .extra-mark{display:none!important}
+.char-wrap.pakai-custom img.ref,.char-wrap.pakai-custom .face-ov,.char-wrap.pakai-custom .mouth-ov{display:none!important}
 .char-wrap.pakai-custom img.custom{display:block}
 /* Mulut overlay dikalibrasi dari garis mulut asli referensi:
    pusat ±(57.3%, 34.7%), lebar asli ±5.5% lebar gambar, miring ±6°.
@@ -113,9 +88,6 @@ body.clean .marquee{top:10px}
    Bukan oval yang memudar — kelopak benar-benar menutup seperti mata asli,
    dan saat terbuka penuh tidak ada apa pun yang digambar. */
 .face-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.extra-mark{position:absolute;right:11%;top:11%;font-family:"Archivo Black",sans-serif;font-size:clamp(22px,7vw,44px);
-  color:#ff6b5e;text-shadow:0 3px 10px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;pointer-events:none}
-.extra-mark.tampil{opacity:1}
 /* panel tes mikrofon */
 .mic-steps{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:7px}
 .mic-steps li{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1.5px solid var(--line);
@@ -153,34 +125,8 @@ body.clean .marquee{top:10px}
 .mic-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
 @media(max-width:520px){.mic-actions{grid-template-columns:1fr}}
 
-#popText{position:absolute;z-index:9;left:50%;top:34%;transform:translate(-50%,-50%) scale(.4) rotate(-6deg);
-  font-family:"Archivo Black",sans-serif;font-size:clamp(46px,13.5vw,96px);color:var(--amber);
-  -webkit-text-stroke:2px #3a2400;text-shadow:0 5px 0 #b25e00,0 12px 28px rgba(0,0,0,.55);
-  opacity:0;pointer-events:none;white-space:nowrap}
-#popText.tampil{animation:pop 2.6s cubic-bezier(.2,1.6,.4,1) forwards}
-@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-8deg)}
- 14%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}
- 24%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
- 80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1.04) rotate(-2deg)}}
-#alertBox{position:absolute;z-index:9;left:50%;top:12%;transform:translate(-50%,-160%);width:min(88%,380px);
-  background:linear-gradient(135deg,#ff3b57,#ff7a3d);color:#fff;border-radius:18px;padding:13px 16px;text-align:center;
-  box-shadow:0 16px 36px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .3s;opacity:0;visibility:hidden}
-#alertBox.tampil{transform:translate(-50%,0);opacity:1;visibility:visible}
-#alertBox .judul{font-family:"Archivo Black",sans-serif;font-size:19px;letter-spacing:.02em}
-#alertBox .isi{font-weight:700;font-size:14px;opacity:.95;margin-top:2px;overflow-wrap:anywhere}
-.particle{position:absolute;z-index:8;pointer-events:none;font-weight:900;will-change:transform,opacity}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8;pointer-events:none}
-#flash.nyala{animation:kilat .45s ease-out}
-@keyframes kilat{0%{opacity:.75}100%{opacity:0}}
-
-/* reaction + quick bars */
-.reaction-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
-.reaction-bar button{font-family:"Archivo Black",sans-serif;font-size:clamp(11px,2.6vw,15px);padding:12px 2px;color:#10240f;
-  box-shadow:0 4px 0 rgba(0,0,0,.4)}
-.reaction-bar button:active{transform:translateY(3px);box-shadow:none}
-.r-skak{background:var(--amber)} .r-mate{background:#ffcf3f} .r-bril{background:var(--lime)}
-.r-blunder{background:var(--red);color:#fff!important} .r-gg{background:#7dd3fc}
-.quick-bar{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:8px}
+/* quick bar */
+.quick-bar{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:10px}
 .quick-bar button{padding:12px 6px;font-size:14.5px}
 #btnBicara{background:var(--panel2);color:var(--muted);border:2px solid var(--line)}
 #btnBicara.on{background:var(--lime);color:#17300c;border-color:var(--lime)}
@@ -200,11 +146,6 @@ body.clean .marquee{top:10px}
 .chip-row{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--panel2);color:var(--text);border:2px solid var(--line);padding:10px 14px;font-size:14.5px;border-radius:999px}
 .chip[aria-pressed="true"]{background:var(--lime);color:#17300c;border-color:var(--lime)}
-.expr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.expr-grid button{background:var(--panel2);color:var(--text);border:2px solid var(--line);padding:11px 4px;font-size:15px}
-.expr-grid button .key{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
-.expr-grid button[aria-pressed="true"]{background:var(--lime);color:#17300c;border-color:var(--lime)}
-.expr-grid button[aria-pressed="true"] .key{color:#3c5a1e}
 .big-btn{width:100%;padding:15px;font-size:16.5px;background:var(--lime);color:#17300c}
 .big-btn.sekunder{background:var(--green);color:#fff}
 .big-btn:disabled{opacity:.55;cursor:not-allowed}
@@ -235,8 +176,6 @@ details{border-top:1.5px solid var(--line);padding:11px 0 2px;margin-top:11px}
 summary{cursor:pointer;font-weight:800;font-size:15px;min-height:36px;display:flex;align-items:center}
 .note{background:rgba(255,201,77,.1);border:1.5px solid rgba(255,201,77,.45);border-radius:13px;padding:11px 13px;
   font-size:13.5px;line-height:1.6;color:#ffe9bd;margin-top:12px}
-.alert-row{display:grid;grid-template-columns:1fr 128px;gap:8px}
-.alert-row button{grid-column:1/-1;background:#ff3b57;color:#fff;padding:13px;font-size:15.5px}
 
 /* clean / overlay mode */
 #exitClean{position:fixed;right:12px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;
@@ -246,59 +185,14 @@ body.clean .app{display:block;padding:0;max-width:none}
 body.clean .controls,body.clean .quick-bar,body.clean .hint{display:none}
 body.clean .stage-col{position:static}
 body.clean #stage{border:0;border-radius:0;width:100vw;height:100dvh;aspect-ratio:auto;max-height:none}
-body.clean .reaction-bar{position:fixed;left:8px;right:8px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;margin:0;opacity:.92}
-body.clean.sembunyi-reaksi .reaction-bar{display:none}
 body.clean #exitClean{display:block}
-body.clean .name-badge{bottom:66px}
-#stage.mode-catur #popText{top:52%}
 #stage:fullscreen{border:0;border-radius:0;width:100%;height:100%;aspect-ratio:auto;max-height:none}
 
-/* panel emosi otomatis dari suara */
-.emosi-box{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:12px}
-.emosi-box .eb-judul{font-weight:800;font-size:15px;margin:0 0 4px}
-.emosi-box p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 10px}
-.emosi-box p b{color:var(--text)}
-#emosiStatus{display:flex;align-items:center;gap:9px;background:#060f1e;border:1.5px solid var(--line);
-  border-radius:12px;padding:11px 13px;font-weight:800;font-size:15px;margin:0 0 11px}
-#emosiStatus .titik{width:12px;height:12px;border-radius:50%;background:#64748b;flex:none}
-#emosiStatus[data-emosi="bicara"] .titik{background:#7dd3fc}
-#emosiStatus[data-emosi="ketawa"]{border-color:var(--amber);color:#ffe9bd}
-#emosiStatus[data-emosi="ketawa"] .titik{background:var(--amber);box-shadow:0 0 0 4px rgba(255,201,77,.25)}
-#emosiStatus[data-emosi="semangat"]{border-color:#ff7a3d;color:#ffd9c2}
-#emosiStatus[data-emosi="semangat"] .titik{background:#ff7a3d;box-shadow:0 0 0 4px rgba(255,122,61,.25)}
-#emosiStatus[data-emosi="kaget"]{border-color:var(--lime);color:#e7f7c8}
-#emosiStatus[data-emosi="kaget"] .titik{background:var(--lime);box-shadow:0 0 0 4px rgba(184,230,46,.25)}
-.emosi-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
-@media(max-width:520px){.emosi-row{grid-template-columns:1fr}}
-#btnEmosi{padding:13px;font-size:15px;background:var(--lime);color:#17300c}
-#btnEmosi.off{background:var(--panel);color:var(--muted);border:2px solid var(--line)}
-.emosi-tes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
-.emosi-tes button{background:#fff;color:#12301f;padding:12px 4px;font-size:14px}
-.split-btn{width:100%;margin-top:10px;padding:14px;font-size:15.5px;background:#fff;color:#12301f}
-
-/* mode split-screen manual: strip bawah, tombol reaksi besar satu jempol */
-body.split-strip{padding:0;background:#000}
-body.split-strip .app{display:block;padding:0;max-width:none}
-body.split-strip .controls,body.split-strip .quick-bar,body.split-strip .hint{display:none}
-body.split-strip .stage-col{position:static}
-body.split-strip #stage{border:0;border-radius:0;width:100vw;height:calc(100dvh - 84px);aspect-ratio:auto;max-height:none}
-body.split-strip .reaction-bar{margin:8px;gap:8px}
-body.split-strip .reaction-bar button{min-height:62px;font-size:clamp(13px,3.4vw,18px);padding:14px 2px}
-body.split-strip .safe{display:none}
-body.split-strip .char-zone{width:min(var(--char-size,58%),40vh)}
-body.split-strip #exitClean{display:block;bottom:auto;top:12px}
-
-/* split-screen strip: viewport pendek = strip bawah di HP */
-@media(max-height:560px){
-  .app{display:block;padding:0;max-width:none}
-  .controls,.quick-bar,.hint,.intro{display:none}
-  .stage-col{position:static}
-  #stage{border:0;border-radius:0;width:100vw;height:calc(100dvh - 58px);aspect-ratio:auto;max-height:none}
-  .reaction-bar{margin:6px 8px 0}
-  .reaction-bar button{padding:14px 2px;min-height:58px;font-size:clamp(13px,3.4vw,18px)}
-  .safe{display:none}
-  .char-zone{width:min(var(--char-size,58%),34vh)}
-}
+/* kotak keaktifan gerak */
+.gerak-box{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:12px}
+.gerak-box .gb-judul{font-weight:800;font-size:15px;margin:0 0 4px}
+.gerak-box p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0}
+.gerak-box p b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -308,13 +202,10 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
     <div id="stage" class="mode-catur bg-scene pos-kanan">
       <div class="scene-decor" aria-hidden="true">
         <div class="glow"></div><div class="giant-king">♔</div>
-        <div class="wall-sign">CHESS STREAM</div><div class="board-floor"></div>
+        <div class="board-floor"></div>
       </div>
       <div class="safe top">Area aman atas — UI TikTok</div>
-      <div class="marquee" aria-hidden="true"><span class="marquee-track" id="marqueeTrack"></span></div>
-      <div id="alertBox" role="status"><div class="judul" id="alertJudul">Follower baru!</div><div class="isi" id="alertIsi"></div></div>
-      <div class="bubble" id="bubble">Halo! Siap main catur?</div>
-      <div class="char-zone" id="charZone" role="button" aria-label="Karakter. Ketuk untuk ganti ekspresi" tabindex="0">
+      <div class="char-zone" id="charZone" role="button" aria-label="Karakter. Ketuk untuk anggukan kecil" tabindex="0">
         <div class="char-bounce" id="charBounce">
           <div class="char-wrap" id="charWrap">
             <!-- Karakter dari gambar referensi pengguna (assets/karakter-awok.webp) -->
@@ -350,38 +241,28 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
                 <path id="bibirAtas" d="M3 7 Q30 1.5 57 8.5" fill="none" stroke="#7d4b4e" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
                 <path id="bibirBawah" d="M9 20.5 Q30 26 51 20" fill="none" stroke="#cf9a92" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
               </svg></span>
-              <span class="extra-mark" id="extraMark" aria-hidden="true"></span>
             <img class="custom" id="customImg" alt="Karakter gambar sendiri">
             </div>
           </div>
         </div>
       </div>
-      <div id="popText" aria-hidden="true">SKAKMAT!</div>
-      <div id="flash" aria-hidden="true"></div>
       <div class="name-badge"><span class="dot"></span><span id="nameText">@tawok_</span></div>
       <div class="safe bottom">Komentar penonton di kiri bawah — karakter aman di pojok kanan</div>
     </div>
 
-    <div class="reaction-bar" aria-label="Reaksi catur">
-      <button class="r-skak" data-reaksi="skak">SKAK!</button>
-      <button class="r-mate" data-reaksi="mate">SKAKMAT!</button>
-      <button class="r-bril" data-reaksi="brilliant">BRILLIANT!</button>
-      <button class="r-blunder" data-reaksi="blunder">BLUNDER!</button>
-      <button class="r-gg" data-reaksi="gg">GG!</button>
-    </div>
     <div class="quick-bar">
       <button id="btnBicara" aria-pressed="false">Aktifkan Mic</button>
       <button id="btnPenuh">⛶ Layar Penuh</button>
       <button id="btnBersih">Mode Bersih</button>
     </div>
-    <p class="hint">Ketuk karakter untuk ganti ekspresi. Saat live, tekan <b>Mode Bersih</b> supaya panel hilang — ketuk tombol ✕ kecil di pojok atau tekan Esc untuk kembali.</p>
+    <p class="hint">Ketuk karakter untuk anggukan kecil. Saat live, tekan <b>Mode Bersih</b> supaya panel hilang — ketuk tombol ✕ kecil di pojok atau tekan Esc untuk kembali.</p>
   </section>
 
   <!-- ================= CONTROLS ================= -->
   <main class="controls">
     <div class="intro">
       <h1>Karakter VTuber catur buat live TikTok, <span class="hl">gratis &amp; tanpa akun.</span></h1>
-      <p>Karakter dari gambar referensimu sendiri — rambut hitam highlight biru, hoodie AWOK — melayang di pojok saat kamu main catur di web chess.com. Mulutnya bergerak mengikuti mikrofon HP-mu, dan kalau kamu ketawa, dia ikut ngakak.</p>
+      <p>Karakter dari gambar referensimu sendiri — rambut hitam highlight biru, hoodie AWOK — melayang di pojok saat kamu main catur di web chess.com. Mulut dan badannya bergerak mengikuti suaramu — mengangguk, condong, dan bergoyang halus — bersih tanpa hiasan beterbangan di sekitarnya.</p>
     </div>
 
     <section class="card">
@@ -394,58 +275,20 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
           <p class="status" id="pipStatus">Tekan tombolnya, lalu pindah ke tab <b>chess.com</b> dan geser jendela karakter ke pojok yang tidak menutupi papan atau jam.</p>
         </div>
       </div>
-      <div class="emosi-box" id="emosiBox">
-        <p class="eb-judul">Emosi otomatis dari suaramu</p>
-        <p>Deteksi kata sudah dihapus — sekarang cukup <b>mulut presisi</b> dari meter suara. Dari aliran mic yang sama, karakter membaca emosimu: <b>ketawa</b> bikin dia ikut <b>ngakak</b> (berguncang, mata menyipit, mulut tertawa lebar, teks HAHAHA!), <b>teriakan semangat</b> bikin dia melonjak dengan efek api, dan <b>lonjakan suara mendadak</b> bikin dia kaget. Semua tampil juga di jendela PiP melayang dan mode split-screen. Tombol reaksi SKAK!/BRILLIANT!/GG! tetap manual — pakai split-screen kalau mau mengetuknya.</p>
-        <p id="emosiStatus" data-emosi="diam" role="status"><span class="titik" aria-hidden="true"></span><span id="emosiStatusTeks">Emosi terdeteksi: Diam — aktifkan mikrofon di kartu 3, lalu bicara / ketawa untuk mengetesnya.</span></p>
-        <div class="emosi-row">
-          <button id="btnEmosi" type="button" aria-pressed="true">Emosi otomatis: nyala</button>
-          <span style="color:var(--muted);font-size:13px;font-weight:700">Status di atas berubah mengikuti suaramu.</span>
-        </div>
-        <label class="field" for="sensTawa">Sensitivitas tawa <span style="color:var(--muted);font-weight:600">(geser kanan = lebih mudah ngakak)</span> — <span id="sensTawaNilai">5</span></label>
-        <input type="range" id="sensTawa" min="1" max="10" step="1" value="5">
-        <p style="margin:2px 0 0">Kalau bicara biasa ikut memicu ngakak, geser ke kiri. Kalau ketawa beneran belum terdeteksi, geser ke kanan dan ketawa lebih dekat ke HP.</p>
-        <div class="emosi-tes" aria-label="Tes emosi tanpa suara">
-          <button id="btnTesNgakak" type="button">Tes Ngakak</button>
-          <button id="btnTesSemangat" type="button">Tes Semangat</button>
-          <button id="btnTesKaget" type="button">Tes Kaget</button>
-        </div>
+      <div class="gerak-box">
+        <p class="gb-judul">Gerak karakter</p>
+        <p>Ekspresi ditunjukkan lewat <b>gerakan saja</b>: napas pelan, kepala miring dan menoleh kecil, anggukan mengikuti penekanan suara, badan condong saat suara lantang, berguncang lembut mengikuti ledakan suara berirama dengan mata menyipit, dan tersentak kecil saat suara melonjak mendadak. Semua halus, juga di jendela PiP melayang.</p>
+        <label class="field" for="gerakRange">Keaktifan gerak <span style="color:var(--muted);font-weight:600">(halus–lincah)</span> — <span id="gerakNilai">Sedang</span></label>
+        <input type="range" id="gerakRange" min="1" max="10" step="1" value="5">
       </div>
-      <button class="split-btn" id="btnSplit" type="button">Mode Split-Screen — tombol reaksi besar</button>
-      <p class="status">Mau tombol fisik tetap bisa diketuk? Pakai <b>split-screen</b>: chess.com di atas, strip overlay ini di bawah dengan tombol reaksi besar satu jempol (panduan MIUI di kartu 7). Atau <b>Jendela Mengambang MIUI</b> yang interaktif. PiP paling ringkas — emosi otomatis (ngakak/semangat/kaget) tetap tampil di jendela melayangnya.</p>
       <div style="height:10px"></div>
       <a class="link-btn" href="https://www.chess.com/play/online" target="_blank" rel="noopener">♞ Buka chess.com (tab baru)</a>
       <video id="pipVideo" muted playsinline style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none"></video>
     </section>
 
-    <section class="card">
-      <h2><span class="no">2</span> Ekspresi &amp; efek</h2>
-      <p class="sub">Satu ketuk langsung berubah. Di keyboard: tombol 1–6 untuk ekspresi, Q–T untuk reaksi catur.</p>
-      <div class="expr-grid" id="exprGrid">
-        <button data-expr="normal" aria-pressed="true">🙂 Normal<span class="key">tombol 1</span></button>
-        <button data-expr="senang" aria-pressed="false">😄 Senang<span class="key">tombol 2</span></button>
-        <button data-expr="kaget" aria-pressed="false">😲 Kaget<span class="key">tombol 3</span></button>
-        <button data-expr="marah" aria-pressed="false">😠 Marah<span class="key">tombol 4</span></button>
-        <button data-expr="sedih" aria-pressed="false">🥲 Sedih<span class="key">tombol 5</span></button>
-        <button data-expr="ngakak" aria-pressed="false">🤣 Ngakak<span class="key">tombol 6</span></button>
-      </div>
-      <label class="field">Efek seru</label>
-      <div class="chip-row">
-        <button class="chip" data-efek="hati">♥ Hati</button>
-        <button class="chip" data-efek="api">Api semangat</button>
-        <button class="chip" data-efek="confetti">Confetti</button>
-        <button class="chip" data-efek="kilat">Kilat</button>
-      </div>
-      <label class="field">Performa (Redmi Note 10S)</label>
-      <div class="chip-row"><button class="chip" id="btnMeriah" aria-pressed="false">Efek meriah: mati (hemat)</button></div>
-      <p class="status">Mode hemat aktif secara bawaan: animasi dibatasi ±30fps dan partikel sedikit, supaya live + chess.com web tetap lancar. Nyalakan efek meriah hanya kalau HP terasa enteng.</p>
-      <label class="field" for="bubbleInput">Gelembung bicara</label>
-      <input type="text" id="bubbleInput" value="Halo! Siap main catur?" maxlength="60">
-    </section>
-
     <section class="card" id="kartuMic">
-      <h2><span class="no">3</span> Mikrofon &amp; gerakan mulut</h2>
-      <p class="sub">Mulut karakter bergerak mengikuti suara mikrofon HP-mu — ini <b>mulut presisi</b> dari meter suara, satu-satunya mode mic sekarang. Tekan tombol besar di bawah, kalibrasi singkat, lalu bicara untuk mengetesnya: level mentah, meter %, dan status “suara terdeteksi” tampil di bawah meter. Emosi otomatisnya (ngakak saat kamu ketawa, semangat saat teriak, kaget saat suara melonjak) diatur di kartu 1.</p>
+      <h2><span class="no">2</span> Mikrofon &amp; gerakan mulut</h2>
+      <p class="sub">Mulut karakter bergerak mengikuti suara mikrofon HP-mu — ini <b>mulut presisi</b> dari meter suara, satu-satunya mode mic sekarang. Tekan tombol besar di bawah, kalibrasi singkat, lalu bicara untuk mengetesnya: level mentah, meter %, dan status “suara terdeteksi” tampil di bawah meter. Gerakan badan dan kepala mengikuti aliran suara yang sama; keaktifannya diatur di kartu 1.</p>
       <div class="chip-row" id="mouthModes">
         <button class="chip" data-mode="mic" aria-pressed="true">Mikrofon HP (disarankan)</button>
         <button class="chip" data-mode="otomatis" aria-pressed="false">Otomatis tanpa mic</button>
@@ -515,7 +358,7 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
     </section>
 
     <section class="card">
-      <h2><span class="no">4</span> Tampilan overlay</h2>
+      <h2><span class="no">3</span> Tampilan overlay</h2>
       <label class="field">Mode layar</label>
       <div class="chip-row" id="modeRow">
         <button class="chip" data-layar="catur" aria-pressed="true">Catur + Karakter</button>
@@ -538,30 +381,12 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
       </div>
       <label class="field" for="sizeRange">Ukuran karakter</label>
       <input type="range" id="sizeRange" min="34" max="92" value="58">
-      <div class="two">
-        <div><label class="field" for="nameInput">Nama overlay</label>
-        <input type="text" id="nameInput" value="@tawok_" maxlength="24"></div>
-        <div><label class="field" for="marqueeInput">Teks berjalan</label>
-        <input type="text" id="marqueeInput" value="♞ Live catur bareng @tawok_ — tulis langkah favoritmu di komentar! ♟" maxlength="90"></div>
-      </div>
+      <label class="field" for="nameInput">Nama overlay</label>
+      <input type="text" id="nameInput" value="@tawok_" maxlength="24">
     </section>
 
     <section class="card">
-      <h2><span class="no">5</span> Sambutan follower / gift</h2>
-      <p class="sub">Efek ini dipicu manual (halaman web tidak bisa membaca gift TikTok otomatis). Lihat nama di komentar, ketik, lalu tampilkan.</p>
-      <div class="alert-row">
-        <input type="text" id="alertName" placeholder="Nama penonton, mis. Budi" maxlength="30" aria-label="Nama penonton">
-        <select id="alertType" aria-label="Jenis sambutan">
-          <option value="follower">Follower baru</option>
-          <option value="gift">Kirim gift</option>
-          <option value="like">Rajin tap layar</option>
-        </select>
-        <button id="btnAlert">Tampilkan Sambutan</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2><span class="no">6</span> Pakai gambar karakter sendiri</h2>
+      <h2><span class="no">4</span> Pakai gambar karakter sendiri</h2>
       <p class="sub">Opsional — karakter bawaan sekarang gambar referensimu. Unggah PNG transparan mulut tertutup dan mulut terbuka — gambar hanya diproses di browser HP-mu, tidak dikirim ke mana pun.</p>
       <div class="two">
         <label class="file-label">Pilih PNG mulut tertutup<input type="file" id="upClosed" accept="image/png,image/webp,image/gif"></label>
@@ -572,38 +397,25 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
     </section>
 
     <section class="card">
-      <h2><span class="no">7</span> Cara live dari HP Android</h2>
-      <p class="sub">Khusus Redmi Note 10S (MIUI) ada tiga jalur, urut dari yang paling disarankan. Coba <b>Jalur 1 (PiP)</b> dulu — paling mirip VTuber di pojok.</p>
-      <p style="margin:0 0 4px"><b>Jalur 1 — Karakter melayang (PiP) · paling disarankan</b></p>
+      <h2><span class="no">5</span> Cara live dari HP Android</h2>
+      <p class="sub">Khusus Redmi Note 10S (MIUI): karakter melayang sebagai jendela kecil (PiP) di atas web chess.com, seperti VTuber di pojok.</p>
       <ol class="langkah">
         <li>Sekali saja, aktifkan izin PiP Chrome: <b>Setelan → Perlindungan privasi → Izin khusus → Picture-in-picture → Chrome → izinkan</b>. Kalau menunya beda, cari “Picture-in-picture” di kolom pencarian Setelan.</li>
-        <li>Buka halaman ini di <b>Chrome</b>, tekan <b>Aktifkan Mikrofon</b> (kartu 3) dan tes bicara sampai meter bergerak serta mulut karakter membuka.</li>
-        <li>Tes <b>emosi otomatis</b> di kartu 1: ketawa beneran dekat HP — statusnya harus berubah jadi <b>Ketawa</b> dan karakter ikut ngakak. Atur <b>sensitivitas tawa</b> kalau perlu (kanan = lebih mudah ngakak), atau tekan <b>Tes Ngakak</b> untuk melihat efeknya tanpa ketawa. Baru tekan <b>Melayangkan Karakter</b>.</li>
-        <li>Pindah ke tab <b>chess.com</b>, geser jendela karakter ke pojok yang tidak menutupi papan dan jam. <b>Catatan:</b> di mode PiP halaman overlay tidak layar penuh, jadi tombol SKAK!/BRILLIANT!/GG! tidak bisa diketuk — tapi emosi otomatis tetap jalan di jendela melayang: ketawamu bikin karakter ngakak, teriakan bikin dia semangat, lonjakan suara bikin dia kaget. Untuk tombol reaksi manual, pakai Jalur 2 atau 3.</li>
-        <li>Mulai live TikTok (langkah “Mulai live” di bawah), lalu kembali ke chess.com dan main seperti biasa.</li>
-      </ol>
-      <p style="margin:14px 0 4px"><b>Jalur 2 — Jendela Mengambang MIUI</b></p>
-      <ol class="langkah">
-        <li>Buka halaman overlay ini di browser kedua (mis. <b>Mi Browser</b>).</li>
-        <li>Buka <b>Recent Apps</b>, tekan &amp; tahan kartu browser itu, lalu ketuk ikon <b>Jendela Mengambang</b>. Atau saat aplikasi aktif, buka <b>Pusat Kontrol</b> dan ketuk “Jendela Mengambang”.</li>
-        <li>Buka Chrome berisi web chess.com di belakangnya, geser dan atur ukuran jendela karakter ke pojok. Kelebihannya: tombol reaksi tetap bisa diketuk.</li>
-      </ol>
-      <p style="margin:14px 0 4px"><b>Jalur 3 — Layar Split MIUI</b></p>
-      <ol class="langkah">
-        <li>Buka <b>Recent Apps</b>, tekan &amp; tahan kartu Chrome (chess.com), ketuk ikon <b>Layar Split</b> (dua persegi panjang).</li>
-        <li>Pilih browser kedua berisi overlay ini untuk bagian bawah, geser pembagi sampai chess.com ±70% dan karakter ±30%.</li>
-        <li>Di strip bawah tekan <b>Mode Split-Screen</b> (kartu 1) supaya tombol reaksi SKAK! / SKAKMAT! / BRILLIANT! jadi besar, selalu terlihat, dan gampang diketuk satu jempol. Ini jalur kalau kamu mau tombol reaksi manual tetap bisa diketuk.</li>
+        <li>Buka halaman ini di <b>Chrome</b>, tekan <b>Aktifkan Mikrofon</b> (kartu 2) dan tes bicara sampai meter bergerak, mulut membuka, dan badan karakter mengangguk mengikuti suaramu.</li>
+        <li>Atur <b>Keaktifan gerak</b> di kartu 1 (halus–lincah), lalu tekan <b>Melayangkan Karakter</b>.</li>
+        <li>Pindah ke tab <b>chess.com</b>, geser jendela karakter ke pojok yang tidak menutupi papan dan jam. Gerakan dan kedipnya tetap jalan di jendela melayang itu.</li>
+        <li>Mulai live TikTok (langkah di bawah), lalu kembali ke chess.com dan main seperti biasa.</li>
       </ol>
       <p style="margin:14px 0 4px"><b>Mulai live di TikTok</b></p>
       <ol class="langkah">
-        <li>Siapkan dulu Jalur 1, 2, atau 3 di atas sebelum live.</li>
+        <li>Siapkan dulu PiP di atas sebelum live.</li>
         <li>Di TikTok: tombol <b>+ → LIVE → Mobile gaming</b>, pilih game potret / “Other game”, orientasi <b>Portrait</b>, isi judul, lalu <b>Go LIVE</b>.</li>
-        <li>Izinkan berbagi <b>seluruh layar</b>, aktifkan jendela melayang TikTok untuk membaca komentar/gift, kecilkan/geser agar tidak menutupi papan, lalu kembali ke chess.com.</li>
+        <li>Izinkan berbagi <b>seluruh layar</b>, aktifkan jendela melayang TikTok untuk membaca komentar, kecilkan/geser agar tidak menutupi papan, lalu kembali ke chess.com.</li>
       </ol>
       <p style="margin:14px 0 4px"><b>Biar tidak mati di tengah live (MIUI)</b></p>
       <ol class="langkah">
         <li>Kunci aplikasi browser di <b>Recent Apps</b>: tekan &amp; tahan kartunya → ketuk ikon <b>gembok</b> bila ada.</li>
-        <li><b>Setelan → Aplikasi → Chrome → Penghemat baterai → Tidak ada batasan</b> (lakukan juga untuk browser kedua bila dipakai).</li>
+        <li><b>Setelan → Aplikasi → Chrome → Penghemat baterai → Tidak ada batasan</b>.</li>
         <li>Colok <b>charger</b>, nyalakan <b>Jangan Ganggu</b>, kunci rotasi potret, dan tutup aplikasi lain yang tidak perlu.</li>
       </ol>
       <div class="note"><b>Jujur soal batasannya:</b> semua isi layar ikut tampil ke penonton, termasuk notifikasi — makanya Jangan Ganggu itu wajib. Menu Mobile gaming tergantung akun dan versi TikTok; live kamera biasa tidak bisa ditempeli overlay web seperti ini. Aktifkan mikrofon di halaman ini <b>sebelum</b> mulai live TikTok supaya mic tidak direbut; kalau mulut berhenti di tengah live, pindah ke mode Otomatis sebagai cadangan. <b>Tes dulu 1 menit sebelum live beneran.</b></div>
@@ -622,7 +434,6 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
           <li>Kalau mulut tidak bergerak di browser source (izin mic sering terblokir), pakai Mode Bersih latar hijau lalu Window Capture + Chroma Key.</li>
         </ol>
       </details>
-    </section>
   </main>
 </div>
 <button id="exitClean" aria-label="Keluar dari mode bersih">✕</button>
@@ -631,105 +442,25 @@ body.split-strip #exitClean{display:block;bottom:auto;top:12px}
 (function(){
 "use strict";
 var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-var stage=$("#stage"), bubble=$("#bubble"), popText=$("#popText");
-var state={meriah:false,expr:"normal",mouthMode:"mic",bicara:false,tahan:false,custom:{closed:null,open:null},customOn:false,level:0,blinkUntil:0,popText:"",popColor:"#ffc94d",popStart:0,popUntil:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,simLevel:null,blinkAmt:0,blinkPaksa:null,exprManualAt:-10000,exprAutoUntil:0};
+var stage=$("#stage");
+var state={mouthMode:"mic",bicara:false,tahan:false,custom:{closed:null,open:null},customOn:false,level:0,openAmt:0,pipiAmt:0,lookX:0,lookY:0,testUntil:0,vowelWide:0.95,mouthWide:0.95,mouthRound:0.25,pitch:0.5,gerakFaktor:0.96,gerak:{x:0,y:0,rot:0,skala:1,miring:0},simLevel:null,blinkAmt:0,blinkPaksa:null};
 
-/* ---------- ekspresi ---------- */
-var EXPR={
- normal:{tilt:0,scale:1,mark:"",bubble:"Halo! Siap main catur?"},
- senang:{tilt:-2.5,scale:1.02,mark:"\u2665",markColor:"#ff7aa8",bubble:"Mantap! Langkah bagus!"},
- kaget:{tilt:2,scale:1.04,mark:"!",markColor:"#ffc94d",bubble:"Wah! Langkah apa itu?!"},
- marah:{tilt:-1.5,scale:1.03,mark:"\u2715",markColor:"#ff6b5e",bubble:"Awas ya, kubalas!"},
- sedih:{tilt:3.5,scale:0.98,mark:"\u2026",markColor:"#7dd3fc",bubble:"Yah\u2026 kalah materi."},
- ngakak:{tilt:0,scale:1.03,mark:"HA!",markColor:"#ffc94d",bubble:"HAHAHA! Blunder!"}
-};
-function setExpr(name,keepBubble,otomatis){
-  var e=EXPR[name]; if(!e)return; state.expr=name;
-  if(!otomatis)state.exprManualAt=performance.now();
-  state.baseTilt=e.tilt; state.baseScale=e.scale;
-  applyTilt();
-  var mark=$("#extraMark");
-  mark.textContent=e.mark||""; mark.style.color=e.markColor||"#ff6b5e";
-  mark.classList.toggle("tampil",!!e.mark);
-  $("#charWrap").classList.toggle("ngakak",name==="ngakak");
-  $$("#exprGrid button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.expr===name?"true":"false")});
-  if(!keepBubble){bubble.textContent=e.bubble;$("#bubbleInput").value=e.bubble;showBubble();}
+/* ---------- gerak karakter (ekspresi lewat gerakan saja) ----------
+   Tidak ada tulisan besar atau hiasan beterbangan: yang bergerak hanya
+   badan, kepala, mata, dan mulut karakter, semuanya dengan easing halus.
+   Amplitudo diatur slider "Keaktifan gerak" (state.gerakFaktor). */
+var ritmeAmt=0,lantangAmt=0,sentakAmt=0,suaraEnv=0;
+var idleMiring=0,idleMiringTarget=0,idleToleh=0,idleTolehTarget=0,
+    idleTunduk=0,idleTundukTarget=0,idleBerikutnya=performance.now()+1800;
+var bouncePos=0,bounceVel=0,bounceTerakhir=0,smoothSebelum=0,ketukAmt=0;
+var gerakDikurangi=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function ketukKarakter(){
+  /* ketukan: anggukan kecil + miring kepala baru, tanpa hiasan apa pun */
+  ketukAmt=1;bounceVel-=2.1*state.gerakFaktor;
+  idleMiringTarget=(Math.random()*2-1)*1.9;
+  idleBerikutnya=performance.now()+2600+Math.random()*2200;
+  kedipBerikutnya=Math.min(kedipBerikutnya,performance.now()+320);
 }
-function applyTilt(){
-  var t=(state.baseTilt||0)+(state.lookX||0)*2.2;
-  $("#charTilt").style.transform="rotate("+t.toFixed(2)+"deg) scale("+(state.baseScale||1)+")";
-}
-var bubbleTimer=null;
-function showBubble(){bubble.classList.remove("hide");clearTimeout(bubbleTimer);
-  bubbleTimer=setTimeout(function(){bubble.classList.add("hide")},5200)}
-$$("#exprGrid button").forEach(function(b){b.addEventListener("click",function(){setExpr(b.dataset.expr)})});
-$("#bubbleInput").addEventListener("input",function(){bubble.textContent=this.value||" ";showBubble()});
-
-/* ---------- efek partikel & pop ---------- */
-var pipParticles=[];
-function spawnPipParticles(kind,n){
-  var glyphs={hati:["♥","♥","♡"],api:["▲","◆","●"],confetti:["■","●","▲","★"],kilat:["★","✦","⚡"],tawa:["HA!","HA","✦","♥","◆"]}[kind]||["★"];
-  var colors={hati:["#ff7aa8","#ff3b57","#ffb3c9"],api:["#ff7a3d","#ffc94d","#ff3b2e"],
-    confetti:["#b8e62e","#ffc94d","#7dd3fc","#ff7aa8","#ffffff"],kilat:["#ffe45e","#ffffff","#ffc94d"],tawa:["#ffc94d","#ff7aa8","#7dd3fc","#ffffff"]}[kind]||["#ffc94d"];
-  var jumlah=Math.round((n||22)*(state.meriah?1.4:0.7));
-  for(var i=0;i<jumlah;i++){
-    pipParticles.push({g:glyphs[i%glyphs.length],c:colors[i%colors.length],
-      x:24+Math.random()*312,y:250+Math.random()*90,
-      vx:(Math.random()-0.5)*90,vy:-(90+Math.random()*150),
-      rot:(Math.random()-0.5)*5,vr:(Math.random()-0.5)*6,
-      size:15+Math.random()*22,lahir:performance.now(),umur:1300+Math.random()*1100});
-  }
-  if(pipParticles.length>140)pipParticles.splice(0,pipParticles.length-140);
-}
-function spawnParticles(kind,n){
-  /* efek yang sama juga tampil di jendela PiP melayang */
-  spawnPipParticles(kind,n);
-  n=Math.round((n||22)*(state.meriah?1.6:0.55));
-  var glyphs={hati:["♥","♥","♡"],api:["▲","◆","●"],confetti:["■","●","▲","★"],kilat:["★","✦","⚡"],tawa:["HA!","HA","✦","♥","◆"]}[kind]||["★"];
-  var colors={hati:["#ff7aa8","#ff3b57","#ffb3c9"],api:["#ff7a3d","#ffc94d","#ff3b2e"],
-    confetti:["#b8e62e","#ffc94d","#7dd3fc","#ff7aa8","#fff"],kilat:["#ffe45e","#fff","#ffc94d"],tawa:["#ffc94d","#ff7aa8","#7dd3fc","#fff"]}[kind];
-  for(var i=0;i<(n||22);i++){
-    var p=document.createElement("span");p.className="particle";
-    p.textContent=glyphs[i%glyphs.length];
-    p.style.color=colors[i%colors.length];
-    p.style.fontSize=(14+Math.random()*22)+"px";
-    p.style.left=(8+Math.random()*84)+"%"; p.style.bottom=(6+Math.random()*30)+"%";
-    stage.appendChild(p);
-    var dx=(Math.random()-0.5)*160, dy=-(180+Math.random()*300), rot=(Math.random()-0.5)*360;
-    p.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},
-      {transform:"translate("+dx+"px,"+dy+"px) rotate("+rot+"deg)",opacity:0}],
-      {duration:1300+Math.random()*1100,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=(function(el){return function(){el.remove()}})(p);
-  }
-}
-function pop(text,color){
-  popText.textContent=text; popText.style.color=color||"#ffc94d";
-  popText.classList.remove("tampil"); void popText.offsetWidth; popText.classList.add("tampil");
-  state.popText=text; state.popColor=color||"#ffc94d";
-  state.popStart=performance.now(); state.popUntil=state.popStart+2600;
-}
-$("#btnMeriah").addEventListener("click",function(){state.meriah=!state.meriah;this.setAttribute("aria-pressed",state.meriah?"true":"false");this.textContent=state.meriah?"Efek meriah: nyala":"Efek meriah: mati (hemat)";if(state.meriah)spawnParticles("confetti",24)});
-$$("[data-efek]").forEach(function(b){b.addEventListener("click",function(){
-  var k=b.dataset.efek; spawnParticles(k,26);
-  if(k==="kilat"){var f=$("#flash");f.classList.remove("nyala");void f.offsetWidth;f.classList.add("nyala")}
-  if(k==="hati")setExpr("senang",true);
-})});
-
-/* ---------- reaksi catur ---------- */
-var REAKSI={
- skak:{text:"SKAK!",color:"#ffc94d",expr:"kaget",efek:"kilat",bubble:"SKAK! Raja kamu terancam!"},
- mate:{text:"SKAKMAT!",color:"#ffcf3f",expr:"ngakak",efek:"confetti",bubble:"SKAKMAT! GG, permainan selesai!"},
- brilliant:{text:"BRILLIANT!",color:"#b8e62e",expr:"senang",efek:"confetti",bubble:"BRILLIANT! Langkah jenius!"},
- blunder:{text:"BLUNDER!",color:"#ff6b5e",expr:"kaget",efek:"api",bubble:"Aduh… itu blunder."},
- gg:{text:"GG!",color:"#7dd3fc",expr:"senang",efek:"hati",bubble:"GG! Terima kasih sudah main!"}
-};
-var reaksiPopSampai=0;
-function reaksi(name){var r=REAKSI[name];if(!r)return;
-  reaksiPopSampai=performance.now()+2600;
-  setExpr(r.expr,true); bubble.textContent=r.bubble; $("#bubbleInput").value=r.bubble; showBubble();
-  pop(r.text,r.color); spawnParticles(r.efek,44);
-  if(r.efek==="kilat"){var f=$("#flash");f.classList.remove("nyala");void f.offsetWidth;f.classList.add("nyala")}
-}
-$$("[data-reaksi]").forEach(function(b){b.addEventListener("click",function(){reaksi(b.dataset.reaksi)})});
 
 /* Keadaan aliran mikrofon (mulut presisi). micGeneration naik tiap
    start/stop supaya hasil getUserMedia yang basi dibuang. */
@@ -737,22 +468,6 @@ var micGeneration=0;
 var micManualOff=false; /* pengguna mematikan mic sendiri: jangan restart otomatis */
 var micRestartOtomatis=0; /* restart aliran otomatis yang sudah dipakai (maks 1 per kejadian) */
 var lastRawRms=0,lastRawDb=-100,lastMeterLevel=0,lastLevelUpdate=0;
-
-/* mode split-screen manual */
-$("#btnSplit").addEventListener("click",function(){
-  document.body.classList.add("split-strip");mintaWakeLock();window.scrollTo(0,0);
-});
-
-/* ---------- alert manual ---------- */
-$("#btnAlert").addEventListener("click",function(){
-  var nama=$("#alertName").value.trim()||"Teman baru", jenis=$("#alertType").value;
-  var judul={follower:"Follower baru!",gift:"Gift masuk!",like:"Tap layar terus!"}[jenis];
-  var isi={follower:"Selamat datang, "+nama+"!",gift:"Terima kasih gift-nya, "+nama+"!",like:"Makasih tap-nya, "+nama+"!"}[jenis];
-  $("#alertJudul").textContent=judul; $("#alertIsi").textContent=isi;
-  var box=$("#alertBox"); box.classList.add("tampil");
-  setExpr("senang",true); spawnParticles(jenis==="gift"?"confetti":"hati",28);
-  setTimeout(function(){box.classList.remove("tampil")},4200);
-});
 
 /* ---------- mulut: mikrofon / otomatis / tahan ---------- */
 var btnBicara=$("#btnBicara");
@@ -1119,7 +834,7 @@ $$("#mouthModes .chip").forEach(function(b){b.addEventListener("click",function(
   $("#mouthHint").innerHTML={
     mic:"<b>Mode Mikrofon:</b> aktifkan mic dulu di sini, tes sampai meter bergerak, baru mulai live TikTok. Urutan ini penting supaya mic tidak direbut TikTok.",
     otomatis:"<b>Mode Otomatis:</b> tekan “Mulut Aktif” di bawah karakter, mulut bergerak sendiri tanpa mic. Matikan saat kamu diam.",
-    tahan:"<b>Mode Tahan:</b> tekan &amp; tahan karakter saat bicara, lepas saat diam. Ketuk singkat tetap ganti ekspresi."
+    tahan:"<b>Mode Tahan:</b> tekan &amp; tahan karakter saat bicara, lepas saat diam. Ketuk singkat memberi anggukan kecil."
   }[state.mouthMode];
   if(state.mouthMode==="mic"&&!trackMicSehat())startMic();
   segarkanDiagnosis();
@@ -1257,11 +972,20 @@ function micLevel(t){
     analyser.getByteFrequencyData(micFreq);
     var sr=(audioCtx&&audioCtx.sampleRate)||48000;
     var hzPerBin=sr/2/micFreq.length;
-    var rendah=0,tengah=0,tinggi=0;
+    var rendah=0,tengah=0,tinggi=0,centroidAtas=0;
     for(var b=1;b<micFreq.length;b++){
       var hz=b*hzPerBin; if(hz>4200)break;
       var mag=micFreq[b]/255; mag*=mag;
+      centroidAtas+=mag*hz;
       if(hz<420)rendah+=mag; else if(hz<1400)tengah+=mag; else tinggi+=mag;
+    }
+    /* perkiraan tinggi nada (centroid spektrum) untuk miring kepala
+       mengikuti intonasi: nada naik -> kepala miring sedikit */
+    if(centroidAtas>0&&(rendah+tengah+tinggi)>0.0001){
+      var centroid=centroidAtas/(rendah+tengah+tinggi);
+      var pitchTarget=Math.min(1,Math.max(0,
+        (Math.log(Math.max(120,centroid))-Math.log(300))/(Math.log(1800)-Math.log(300))));
+      state.pitch+=(pitchTarget-state.pitch)*0.12;
     }
     var total=rendah+tengah+tinggi;
     if(total>0.0001){
@@ -1289,14 +1013,15 @@ function frame(t){
   var target=0,meterLevel=0;
   var dt=Math.min(64,Math.max(1,t-(frameTerakhir||t)));frameTerakhir=t;
   if(analyser){meterLevel=micLevel(t)}
-  /* Emosi otomatis dibaca dari aliran meter yang sama (tanpa deteksi kata):
-     pola burst tawa -> ngakak, teriakan berkelanjutan -> semangat,
-     lonjakan mendadak dari diam -> kaget. */
-  prosesEmosiLive(t,meterLevel,dt);
-  if(t<tesEmosiSampai)meterLevel=Math.max(meterLevel,emosiEnv);
   /* Mulut otomatis: pola bicara natural — amplitudo tiap suku kata beda,
      jeda antar kata menutup, sesekali penekanan membuka lebar. */
   var auto=levelPolaBicara(polaBicara,t);
+  /* Gerak badan dibaca dari aliran suara yang sama (tanpa deteksi kata):
+     ledakan berirama, suara lantang berkelanjutan, lonjakan mendadak. */
+  var sumberLevel=(state.simLevel!==null&&state.simLevel!==undefined)?state.simLevel
+    :(state.mouthMode==="mic"&&analyser)?meterLevel
+    :((state.mouthMode==="otomatis"&&state.bicara)||(state.mouthMode==="tahan"&&state.tahan)||t<state.testUntil)?auto:0;
+  prosesGerakSuara(t,sumberLevel,dt);
   if(state.simLevel!==null&&state.simLevel!==undefined){target=state.simLevel;meterLevel=Math.max(meterLevel,target)}
   else if(t<state.testUntil){target=auto;meterLevel=Math.max(meterLevel,target)}
   else if(state.mouthMode==="mic"&&analyser&&state.bicara){
@@ -1319,16 +1044,17 @@ function frame(t){
   var pakaiMic=state.mouthMode==="mic"&&!!analyser;
   var wideTarget=pakaiMic?state.vowelWide:polaBicara.wide;
   var roundTarget=pakaiMic?(state.mouthRoundTarget||0.25):polaBicara.round;
-  /* Mulut emosi: ngakak membuka lebar & melebar mengikuti burst tawa,
-     kaget membulat kecil (mulut "o"), semangat membuka saat teriak. */
-  if(ngakakAmt>0.04){wideTarget=Math.max(wideTarget,0.95+0.2*ngakakAmt);roundTarget=Math.min(roundTarget,0.12)}
-  else if(kagetAmt>0.3){wideTarget=0.72;roundTarget=0.85}
+  /* Mulut mengikuti gerak suara: ledakan berirama membuka lebar & melebar,
+     lonjakan mendadak membulat kecil (mulut "o"). */
+  if(ritmeAmt>0.04){wideTarget=Math.max(wideTarget,0.95+0.18*ritmeAmt);roundTarget=Math.min(roundTarget,0.12)}
+  else if(sentakAmt>0.3){wideTarget=0.74;roundTarget=0.82}
   state.mouthWide+=(wideTarget-state.mouthWide)*(1-Math.exp(-dt/80));
   state.mouthRound+=(roundTarget-state.mouthRound)*(1-Math.exp(-dt/80));
-  var openAmt=state.expr==="ngakak"?Math.max(0.55,smooth):smooth;
-  if(ngakakAmt>0.03)openAmt=Math.max(openAmt,ngakakAmt*(0.62+0.38*emosiEnv));
-  if(semangatAmt>0.03)openAmt=Math.max(openAmt,semangatAmt*(0.35+0.45*emosiEnv));
-  if(kagetAmt>0.03)openAmt=Math.max(openAmt,kagetAmt*0.5);
+  var openAmt=smooth;
+  if(ritmeAmt>0.03)openAmt=Math.max(openAmt,ritmeAmt*(0.55+0.45*suaraEnv));
+  if(lantangAmt>0.03)openAmt=Math.max(openAmt,lantangAmt*(0.32+0.45*suaraEnv));
+  if(sentakAmt>0.03)openAmt=Math.max(openAmt,sentakAmt*0.45);
+  state.openAmt=openAmt;
   /* Mulut menyempit (o/u) sedikit lebih tinggi; melebar (a/e) lebih pipih. */
   var tinggi=Math.min(1,openAmt*(1.12-state.mouthWide*0.14));
   var lebar=state.mouthWide*(0.9+openAmt*0.1);
@@ -1345,23 +1071,65 @@ function frame(t){
   if(lidahMulut)lidahMulut.setAttribute("opacity",(Math.min(1,Math.max(0,(openAmt-0.52)/0.4))*0.82).toFixed(3));
   /* Rahang/dagu turun sangat halus + pipi terangkat saat suara keras/senyum.
      Saat diam semua opacity 0 — wajah persis gambar asli. */
-  var senyum=(state.expr==="senang"||state.expr==="ngakak")?0.16:0;
-  var pipi=Math.min(0.42,Math.max(0,smooth-0.5)*0.55+senyum*(0.4+smooth)+ngakakAmt*0.28);
+  var pipi=Math.min(0.42,Math.max(0,smooth-0.5)*0.55+ritmeAmt*0.26);
+  state.pipiAmt=pipi;
   if(pipiKiriEl)pipiKiriEl.setAttribute("opacity",pipi.toFixed(3));
   if(pipiKananEl)pipiKananEl.setAttribute("opacity",(pipi*0.9).toFixed(3));
   if(bayangRahangEl){
     bayangRahangEl.setAttribute("opacity",(openAmt*0.22).toFixed(3));
     bayangRahangEl.setAttribute("cy",(376+openAmt*5).toFixed(1));
   }
-  /* Anggukan mikro mengikuti penekanan suara — amplitudo kecil saja.
-     Emosi menambah gerak badan: ngakak berguncang & membungkuk-mengangguk
-     mengikuti burst, semangat melonjak, kaget tersentak ke atas. */
-  state.nod=(state.nod||0)+((smooth*2.2)-(state.nod||0))*(1-Math.exp(-dt/140));
-  var goyangNgakak=ngakakAmt*Math.sin(t*0.045)*3.4;
-  var anggukNgakak=ngakakAmt*(emosiEnv*7-Math.abs(Math.sin(t*0.022))*4);
-  var lompatSemangat=semangatAmt*Math.abs(Math.sin(t*0.011))*11;
-  var sentakKaget=kagetAmt*7;
-  charBounce.style.transform="translateY("+(-smooth*2.2+state.nod*0.55+anggukNgakak-lompatSemangat-sentakKaget).toFixed(2)+"px) rotate("+(smooth*0.35+goyangNgakak+ngakakAmt*emosiEnv*2.2).toFixed(3)+"deg)";
+  /* ===== Gerak badan & kepala: idle hidup + mengikuti suara =====
+     Semua amplitudo dikali faktor slider; transisi memakai lerp/pegas
+     berbasis waktu supaya tidak ada gerakan yang patah atau kaku. */
+  var f=state.gerakFaktor*(gerakDikurangi?0.25:1);
+  /* idle: sesekali kepala miring ke sisi lain, menoleh, atau menunduk kecil */
+  if(t>=idleBerikutnya){
+    idleBerikutnya=t+2600+Math.random()*2800;
+    idleMiringTarget=(Math.random()*2-1)*1.9;
+    idleTolehTarget=(Math.random()*2-1)*3.4;
+    idleTundukTarget=Math.random()<0.35?2+Math.random()*2.2:(Math.random()-0.5)*1.4;
+  }
+  var idleK=1-Math.exp(-dt/950);
+  idleMiring+=(idleMiringTarget-idleMiring)*idleK;
+  idleToleh+=(idleTolehTarget-idleToleh)*idleK;
+  idleTunduk+=(idleTundukTarget-idleTunduk)*idleK;
+  var diamK=1-Math.min(1,smooth*1.6); /* idle menonjol saat diam, mereda saat bicara */
+  /* napas pelan + goyangan badan lembut */
+  var napas=Math.sin(t*0.0019),goyangIdle=Math.sin(t*0.00083+1.2);
+  /* anggukan mengikuti penekanan suara */
+  state.nod=(state.nod||0)+((smooth*2.4)-(state.nod||0))*(1-Math.exp(-dt/140));
+  /* bounce kecil tiap suku kata: pegas yang terpicu kenaikan level */
+  var naik=smooth-smoothSebelum;
+  if(naik>0.045&&t-bounceTerakhir>135){
+    bounceTerakhir=t;
+    bounceVel-=Math.min(2.4,naik*8.5)*f;
+  }
+  var dtS=dt/1000;
+  bounceVel+=(-bouncePos*95-bounceVel*11.5)*dtS;
+  bouncePos+=bounceVel*dtS*3.2;
+  if(Math.abs(bouncePos)<0.01&&Math.abs(bounceVel)<0.05){bouncePos=0;bounceVel=0}
+  ketukAmt*=Math.exp(-dt/300);
+  /* miring kepala mengikuti intonasi (perkiraan nada) saat bicara */
+  var pitchMiring=(state.pitch-0.5)*3.4*Math.min(1,smooth*2.2)*f;
+  /* suara lantang: melonjak kecil berirama; ledakan berirama: berguncang
+     lembut + mengangguk-angguk; lonjakan mendadak: tersentak ke atas */
+  var goyangRitme=ritmeAmt*Math.sin(t*0.042)*2.5*f;
+  var anggukRitme=ritmeAmt*(suaraEnv*5.2-Math.abs(Math.sin(t*0.021))*3.1)*f;
+  var lompatLantang=lantangAmt*Math.abs(Math.sin(t*0.0105))*7.5*f;
+  var xGerak=idleToleh*f*diamK+ritmeAmt*Math.sin(t*0.036)*1.5*f;
+  var yGerak=napas*1.9*f+idleTunduk*f*diamK-smooth*2.4*f+state.nod*0.55*f
+    +bouncePos+anggukRitme-lompatLantang-sentakAmt*4.6*f-ketukAmt*1.6*f;
+  var rotGerak=goyangIdle*0.55*f+idleMiring*0.42*f+pitchMiring*0.4
+    +goyangRitme+smooth*0.3*f;
+  /* condong ke depan saat suara keras (sedikit membesar), mundur saat pelan */
+  var skalaGerak=1+napas*0.006*f+Math.max(-0.008,(smooth-0.16)*0.038)*f
+    +lantangAmt*0.014*f-sentakAmt*0.01*f+ketukAmt*0.008*f;
+  var miringKepala=idleMiring*f+pitchMiring+goyangRitme*0.7+(state.lookX||0)*1.5;
+  state.gerak={x:xGerak,y:yGerak,rot:rotGerak,skala:skalaGerak,miring:miringKepala};
+  charBounce.style.transform="translate("+xGerak.toFixed(2)+"px,"+yGerak.toFixed(2)+"px) rotate("+rotGerak.toFixed(3)+"deg) scale("+skalaGerak.toFixed(4)+")";
+  $("#charTilt").style.transform="rotate("+miringKepala.toFixed(3)+"deg)";
+  smoothSebelum=smooth;
   perbaruiKedip(t);
   /* meter + indikator suara (selalu hidup saat mic aktif, untuk diagnosis) */
   var pct=Math.round(Math.max(meterLevel,smooth)*100);
@@ -1427,16 +1195,15 @@ function terapkanKedip(a){
 var kedipBerikutnya=performance.now()+1600,kedipMulai=0,kedipDurasi=150,kedipGanda=false;
 function jadwalKedip(t){
   /* interval manusiawi 2-5,5 detik, tak pernah sinkron mekanis;
-     saat bicara bersemangat jedanya cenderung lebih panjang. */
+     saat bicara lantang jedanya cenderung lebih panjang. */
   var jeda=2000+Math.random()*3500;
   if(state.level>0.45)jeda*=1.25+Math.random()*0.4;
   kedipBerikutnya=t+jeda;
 }
 function perbaruiKedip(t){
   if(state.blinkPaksa!==null&&state.blinkPaksa!==undefined){terapkanKedip(state.blinkPaksa);return}
-  if(kagetAmt>0.35){terapkanKedip(0);return} /* kaget: mata melebar */
-  if(ngakakAmt>0.04){terapkanKedip(Math.min(0.92,0.5+0.42*ngakakAmt+0.08*Math.sin(t*0.03)));return} /* ngakak: mata menyipit senang */
-  if(state.expr==="ngakak"){terapkanKedip(0.72);return} /* mata menyipit tertawa */
+  if(sentakAmt>0.35){terapkanKedip(0);return} /* tersentak: mata melebar sesaat */
+  if(ritmeAmt>0.04){terapkanKedip(Math.min(0.9,0.48+0.4*ritmeAmt+0.07*Math.sin(t*0.03)));return} /* ledakan berirama: mata menyipit */
   if(!kedipMulai&&t>=kedipBerikutnya){
     kedipMulai=t;kedipDurasi=125+Math.random()*55; /* 125-180ms total */
     kedipGanda=Math.random()<0.16;
@@ -1458,30 +1225,29 @@ function perbaruiKedip(t){
     state.blinkUntil=t+40;
   }else if(state.blinkAmt!==0){terapkanKedip(0)}
 }
-/* ---------- emosi otomatis dari suara (tanpa deteksi kata) ----------
-   Dibaca dari level meter mulut presisi yang sama:
-   - KETAWA: ledakan amplitudo (burst) pendek berulang ±3-6x/detik dengan
-     lembah dalam di antaranya, minimal 4 burst dalam ±1,25 detik.
-     Bicara biasa tidak memicu: puncaknya lebih rendah, burst-nya lebih
-     panjang, dan lembahnya tidak sedalam tawa.
-   - SEMANGAT: level sangat tinggi berkelanjutan (>±0,35 detik).
-   - KAGET: lonjakan mendadak dari diam ke level tinggi.
-   Detektor dibuat sebagai pabrik supaya pola mock bisa diuji persis
-   dengan kode yang sama (ujiPolaEmosi) tanpa mengganggu siaran langsung. */
-function buatDetektorEmosi(sensAwal){
-  var sens=sensAwal||5;
+/* ---------- penganalisis gerak dari suara (tanpa deteksi kata) ----------
+   Dibaca dari level meter mulut presisi yang sama, hasilnya hanya
+   amplitudo gerakan (bukan label, bukan hiasan):
+   - RITME: ledakan amplitudo pendek berulang ±3-6x/detik dengan lembah
+     dalam di antaranya, minimal 4 ledakan dalam ±1,25 detik (seperti
+     ketawa). Bicara biasa tidak memicu: puncaknya lebih rendah dan
+     lembahnya tidak sedalam itu.
+   - LANTANG: level sangat tinggi berkelanjutan (>±0,35 detik).
+   - SENTAK: lonjakan mendadak dari diam ke level tinggi.
+   Dibuat sebagai pabrik supaya pola uji memakai kode yang sama persis
+   (ujiPolaGerak) tanpa mengganggu siaran langsung. */
+function buatPenganalisisGerak(){
   var env=0,lastT=null,riwayat=[];
-  var diBurst=false,burstMulai=0,burstPuncak=0,bursts=[];
+  var diLedakan=false,ledakanMulai=0,ledakanPuncak=0,ledakan=[];
   var kerasSejak=0;
-  var ketawaSampai=0,semangatSampai=0,kagetSampai=0,kagetCooldownSampai=0;
-  var intensitasKetawa=0;
-  function ambangTinggi(){return 0.62-(sens-5)*0.035} /* sens 1:0,76 .. 10:0,445 */
-  function polaTawaValid(daftar,tinggi){
+  var ritmeSampai=0,lantangSampai=0,sentakSampai=0,sentakCooldownSampai=0;
+  var intensitasRitme=0;
+  var TINGGI=0.6,RENDAH=0.27;
+  function polaRitmeValid(daftar){
     if(daftar.length<4)return false;
-    var empat=daftar.slice(-4);
-    var puncakRata=0;
+    var empat=daftar.slice(-4),puncakRata=0;
     for(var i=0;i<4;i++)puncakRata+=empat[i].puncak/4;
-    if(puncakRata<tinggi+0.06)return false;
+    if(puncakRata<TINGGI+0.06)return false;
     var jedaMin=1e9,jedaMaks=0;
     for(var j=1;j<4;j++){
       var jeda=empat[j].t-empat[j-1].t;
@@ -1492,21 +1258,17 @@ function buatDetektorEmosi(sensAwal){
     return jedaMaks/Math.max(1,jedaMin)<2.3; /* irama cukup teratur */
   }
   return{
-    setSensitivitas:function(v){sens=Math.min(10,Math.max(1,v||5))},
-    reset:function(){env=0;lastT=null;riwayat=[];diBurst=false;bursts=[];
-      kerasSejak=0;ketawaSampai=0;semangatSampai=0;kagetSampai=0},
+    reset:function(){env=0;lastT=null;riwayat=[];diLedakan=false;ledakan=[];
+      kerasSejak=0;ritmeSampai=0;lantangSampai=0;sentakSampai=0},
     proses:function(level,t){
       var dt=lastT===null?16:Math.min(100,Math.max(1,t-lastT));lastT=t;
-      /* envelope burst: attack cepat, release cukup cepat supaya lembah
-         antar "ha" terlihat, tapi tidak secepat suku kata bicara */
       var tau=level>env?28:55;
       env+=(level-env)*(1-Math.exp(-dt/tau));
       riwayat.push({t:t,env:env});
       while(riwayat.length&&t-riwayat[0].t>600)riwayat.shift();
-      var tinggi=ambangTinggi(),rendah=tinggi*0.45;
       var kejadian=null;
-      /* --- kaget: dari diam (<0,18) melonjak tajam ke >0,82 --- */
-      if(t>kagetCooldownSampai&&t>=ketawaSampai&&env>0.82){
+      /* --- sentak: dari diam (<0,18) melonjak tajam ke >0,82 --- */
+      if(t>sentakCooldownSampai&&t>=ritmeSampai&&env>0.82){
         var diamSebelumnya=false,baruNaik=false;
         for(var i=0;i<riwayat.length;i++){
           var r=riwayat[i];
@@ -1514,198 +1276,73 @@ function buatDetektorEmosi(sensAwal){
           if(t-r.t>=60&&t-r.t<=150&&r.env<0.3)baruNaik=true;
         }
         if(diamSebelumnya&&baruNaik){
-          kagetSampai=t+950;kagetCooldownSampai=t+2600;kejadian="kaget";
+          sentakSampai=t+900;sentakCooldownSampai=t+2600;kejadian="sentak";
         }
       }
-      /* --- semangat: sangat keras berkelanjutan --- */
+      /* --- lantang: sangat keras berkelanjutan --- */
       if(env>0.8){if(!kerasSejak)kerasSejak=t}
       else if(env<0.62)kerasSejak=0;
-      if(kerasSejak&&t-kerasSejak>350&&t>=ketawaSampai){
-        if(t>=semangatSampai)kejadian="semangat";
-        semangatSampai=t+550;
+      if(kerasSejak&&t-kerasSejak>350&&t>=ritmeSampai){
+        if(t>=lantangSampai)kejadian="lantang";
+        lantangSampai=t+550;
       }
-      /* --- ketawa: burst pendek berulang dengan lembah dalam --- */
-      if(!diBurst&&env>=tinggi){diBurst=true;burstMulai=t;burstPuncak=env}
-      if(diBurst){
-        if(env>burstPuncak)burstPuncak=env;
-        if(env<rendah){
-          diBurst=false;
-          var durasi=t-burstMulai;
+      /* --- ritme: ledakan pendek berulang dengan lembah dalam --- */
+      if(!diLedakan&&env>=TINGGI){diLedakan=true;ledakanMulai=t;ledakanPuncak=env}
+      if(diLedakan){
+        if(env>ledakanPuncak)ledakanPuncak=env;
+        if(env<RENDAH){
+          diLedakan=false;
+          var durasi=t-ledakanMulai;
           if(durasi>=40&&durasi<=300){
-            bursts.push({t:burstMulai,puncak:burstPuncak,durasi:durasi});
-            bursts=bursts.filter(function(b){return t-b.t<1250});
-            if(polaTawaValid(bursts,tinggi)){
-              if(t>=ketawaSampai)kejadian="ketawa";
-              ketawaSampai=t+950;
-              intensitasKetawa=Math.min(1,0.55+burstPuncak*0.5);
+            ledakan.push({t:ledakanMulai,puncak:ledakanPuncak});
+            ledakan=ledakan.filter(function(b){return t-b.t<1250});
+            if(polaRitmeValid(ledakan)){
+              if(t>=ritmeSampai)kejadian="ritme";
+              ritmeSampai=t+950;
+              intensitasRitme=Math.min(1,0.55+ledakanPuncak*0.5);
             }
           }else{
-            bursts=[]; /* burst kepanjangan = bicara/teriak, bukan tawa */
+            ledakan=[]; /* ledakan kepanjangan = bicara/teriak, bukan ritme */
           }
         }
       }
-      var emosi=t<ketawaSampai?"ketawa"
-        :t<semangatSampai?"semangat"
-        :t<kagetSampai?"kaget"
-        :env>0.1?"bicara":"diam";
-      var intensitas=emosi==="ketawa"?intensitasKetawa*(0.6+0.4*env)
-        :emosi==="semangat"?Math.min(1,env)
-        :emosi==="kaget"?Math.max(0,(kagetSampai-t)/950)
-        :env;
-      return{emosi:emosi,intensitas:intensitas,env:env,kejadian:kejadian,
-        burst:bursts.length,ketawaSampai:ketawaSampai};
+      return{env:env,kejadian:kejadian,
+        ritme:t<ritmeSampai?intensitasRitme*(0.65+0.35*env):0,
+        lantang:t<lantangSampai?1:0,
+        sentak:t<sentakSampai?Math.max(0,(sentakSampai-t)/900):0};
     }
   };
 }
-var emosiAktif=true,sensTawa=5;
-var detektorEmosi=buatDetektorEmosi(sensTawa);
-var emosiSekarang="diam",emosiIntensitas=0,emosiEnv=0;
-var ngakakAmt=0,semangatAmt=0,kagetAmt=0;
-var ketawaVisualSampai=0,ketawaVisualIntensitas=0;
-var semangatVisualSampai=0,kagetVisualSampai=0;
-var tesEmosiSampai=0,tesEmosiJenis="";
-var popTawaTerakhir=-10000,popTawaGiliran=0,partikelEmosiTerakhir=0;
-var emosiExprAuto=false,emosiStatusKunci="";
-var LABEL_EMOSI={
-  diam:"Emosi terdeteksi: Diam",
-  bicara:"Emosi terdeteksi: Bicara — mulut presisi mengikuti suaramu.",
-  ketawa:"Emosi terdeteksi: Ketawa — karakter ikut NGAKAK!",
-  semangat:"Emosi terdeteksi: Semangat — karakter melonjak!",
-  kaget:"Emosi terdeteksi: Kaget — karakter tersentak!",
-  mati:"Emosi otomatis mati — nyalakan supaya karakter ikut ngakak saat kamu ketawa."
-};
-function perbaruiStatusEmosi(){
-  var kunci=emosiSekarang+"|"+(analyser?"mic":"tanpa-mic");
-  if(kunci===emosiStatusKunci)return;
-  emosiStatusKunci=kunci;
-  var kotak=$("#emosiStatus"),teks=$("#emosiStatusTeks");
-  if(!kotak||!teks)return;
-  kotak.setAttribute("data-emosi",emosiSekarang);
-  teks.textContent=emosiSekarang==="diam"&&!analyser
-    ?"Emosi terdeteksi: Diam — aktifkan mikrofon di kartu 3, lalu bicara / ketawa untuk mengetesnya."
-    :LABEL_EMOSI[emosiSekarang];
-}
-function bolehGantiExprEmosi(t){
-  return t>=reaksiPopSampai&&t-state.exprManualAt>1200;
-}
-function mulaiKetawaVisual(t,intensitas){
-  ketawaVisualSampai=Math.max(ketawaVisualSampai,t+950);
-  ketawaVisualIntensitas=Math.max(0.55,Math.min(1,intensitas||0.9));
-  if(t>=reaksiPopSampai&&t-popTawaTerakhir>4200){
-    popTawaTerakhir=t;
-    pop(popTawaGiliran++%2?"WKWKWK":"HAHAHA!",popTawaGiliran%2?"#ff7aa8":"#ffc94d");
-  }
-  spawnParticles("tawa",26);
-  partikelEmosiTerakhir=t;
-  if(bolehGantiExprEmosi(t)){setExpr("ngakak",true,true);emosiExprAuto=true;
-    bubble.textContent="HAHAHA!";showBubble()}
-}
-function mulaiSemangatVisual(t){
-  semangatVisualSampai=Math.max(semangatVisualSampai,t+1400);
-  spawnParticles("api",22);spawnParticles("kilat",10);
-  partikelEmosiTerakhir=t;
-  if(bolehGantiExprEmosi(t)){setExpr("senang",true,true);emosiExprAuto=true;
-    bubble.textContent="Ayo, semangat!";showBubble()}
-}
-function mulaiKagetVisual(t){
-  kagetVisualSampai=Math.max(kagetVisualSampai,t+950);
-  spawnParticles("kilat",12);
-  partikelEmosiTerakhir=t;
-  if(bolehGantiExprEmosi(t)){setExpr("kaget",true,true);emosiExprAuto=true;
-    bubble.textContent="Wah, kaget!";showBubble()}
-}
-function tesEmosi(nama){
-  var t=performance.now();
-  tesEmosiJenis=nama;
-  if(nama==="ngakak"){tesEmosiSampai=t+3400;mulaiKetawaVisual(t,0.95)}
-  else if(nama==="semangat"){tesEmosiSampai=t+2200;mulaiSemangatVisual(t)}
-  else{tesEmosiSampai=t+1150;mulaiKagetVisual(t)}
-  window.scrollTo({top:0,behavior:"instant"}); /* langsung ke karakter, jangan sampai efeknya terlewat */
-}
-function prosesEmosiLive(t,meterLevel,dt){
-  if(!emosiAktif){
-    emosiSekarang="mati";emosiIntensitas=0;emosiEnv=0;
-  }else if(t<tesEmosiSampai){
-    /* simulasi dari tombol Tes: pola burst tawa / teriak / lonjakan */
-    emosiSekarang=tesEmosiJenis==="ngakak"?"ketawa":tesEmosiJenis;
-    emosiEnv=tesEmosiJenis==="ngakak"
-      ?0.15+0.8*Math.pow(Math.abs(Math.sin(t/68)),1.5)
-      :tesEmosiJenis==="semangat"?0.92
-      :Math.max(0.1,(tesEmosiSampai-t)/1150);
-    emosiIntensitas=tesEmosiJenis==="ngakak"?0.95:0.9;
-    if(tesEmosiJenis==="ngakak")ketawaVisualSampai=Math.max(ketawaVisualSampai,t+400);
-    if(tesEmosiJenis==="semangat")semangatVisualSampai=Math.max(semangatVisualSampai,t+400);
-    if(tesEmosiJenis==="kaget")kagetVisualSampai=Math.max(kagetVisualSampai,t+200);
-  }else if(analyser&&state.mouthMode==="mic"){
-    var hasil=detektorEmosi.proses(meterLevel,t);
-    emosiSekarang=hasil.emosi;emosiIntensitas=hasil.intensitas;emosiEnv=hasil.env;
-    if(hasil.kejadian==="ketawa")mulaiKetawaVisual(t,hasil.intensitas);
-    else if(hasil.kejadian==="semangat")mulaiSemangatVisual(t);
-    else if(hasil.kejadian==="kaget")mulaiKagetVisual(t);
-    if(hasil.emosi==="ketawa"){
-      ketawaVisualSampai=Math.max(ketawaVisualSampai,t+700);
-      ketawaVisualIntensitas=Math.max(ketawaVisualIntensitas,hasil.intensitas);
-    }
-    if(hasil.emosi==="semangat")semangatVisualSampai=Math.max(semangatVisualSampai,t+600);
-    if(hasil.emosi==="kaget")kagetVisualSampai=Math.max(kagetVisualSampai,t+300);
-  }else{
-    emosiSekarang="diam";emosiIntensitas=0;emosiEnv=0;
-  }
-  /* partikel berkala selama ngakak/semangat berlangsung */
-  if(emosiAktif&&(emosiSekarang==="ketawa"||emosiSekarang==="semangat")
-     &&t-partikelEmosiTerakhir>650){
-    partikelEmosiTerakhir=t;
-    spawnParticles(emosiSekarang==="ketawa"?"tawa":"api",12);
-  }
-  /* kembali ke wajah normal setelah emosi otomatis selesai */
-  if(emosiExprAuto&&(emosiSekarang==="diam"||emosiSekarang==="bicara"||emosiSekarang==="mati")
-     &&t>=ketawaVisualSampai&&t>=semangatVisualSampai&&t>=kagetVisualSampai){
-    emosiExprAuto=false;
-    if(state.expr==="ngakak"||state.expr==="senang"||state.expr==="kaget")
-      setExpr("normal",true,true);
-  }
-  /* amplitudo visual dihaluskan: masuk cepat, keluar lembut */
+var penganalisisGerak=buatPenganalisisGerak();
+function prosesGerakSuara(t,level,dt){
+  var hasil=penganalisisGerak.proses(level,t);
+  suaraEnv=hasil.env;
+  /* amplitudo gerakan dihaluskan: masuk cepat, keluar lembut */
   function dekati(nilai,target,tauNaik,tauTurun){
     var tau=target>nilai?tauNaik:tauTurun;
     var baru=nilai+(target-nilai)*(1-Math.exp(-dt/tau));
     return Math.abs(baru-target)<0.004?target:baru;
   }
-  ngakakAmt=dekati(ngakakAmt,
-    emosiAktif&&t<ketawaVisualSampai?ketawaVisualIntensitas:0,90,280);
-  semangatAmt=dekati(semangatAmt,
-    emosiAktif&&t<semangatVisualSampai?1:0,110,300);
-  kagetAmt=dekati(kagetAmt,
-    emosiAktif&&t<kagetVisualSampai?Math.min(1,(kagetVisualSampai-t)/520):0,40,220);
-  $("#charWrap").classList.toggle("ngakak",state.expr==="ngakak"||ngakakAmt>0.22);
-  perbaruiStatusEmosi();
+  ritmeAmt=dekati(ritmeAmt,hasil.ritme,90,300);
+  lantangAmt=dekati(lantangAmt,hasil.lantang,110,320);
+  sentakAmt=dekati(sentakAmt,hasil.sentak,40,240);
 }
-/* Panel emosi: nyala/mati, sensitivitas tawa, tombol tes */
-$("#btnEmosi").addEventListener("click",function(){
-  emosiAktif=!emosiAktif;
-  this.setAttribute("aria-pressed",emosiAktif?"true":"false");
-  this.classList.toggle("off",!emosiAktif);
-  this.textContent=emosiAktif?"Emosi otomatis: nyala":"Emosi otomatis: mati";
-  if(!emosiAktif){detektorEmosi.reset();tesEmosiSampai=0}
-  emosiStatusKunci="";perbaruiStatusEmosi();
+/* slider keaktifan gerak: 1 halus .. 10 lincah, bawaan sedang */
+$("#gerakRange").addEventListener("input",function(){
+  var v=parseInt(this.value,10)||5;
+  state.gerakFaktor=0.45+(v-1)/9*1.15;
+  $("#gerakNilai").textContent=v<=3?"Halus":v<=7?"Sedang":"Lincah";
 });
-$("#sensTawa").addEventListener("input",function(){
-  sensTawa=parseInt(this.value,10)||5;
-  $("#sensTawaNilai").textContent=sensTawa;
-  detektorEmosi.setSensitivitas(sensTawa);
-});
-$("#btnTesNgakak").addEventListener("click",function(){tesEmosi("ngakak")});
-$("#btnTesSemangat").addEventListener("click",function(){tesEmosi("semangat")});
-$("#btnTesKaget").addEventListener("click",function(){tesEmosi("kaget")});
-/* Uji pola mock dengan detektor yang sama persis: bicara normal tidak
-   boleh memicu ngakak, burst tawa harus, teriakan -> semangat,
-   lonjakan dari diam -> kaget. */
+/* Uji pola mock dengan penganalisis yang sama persis: bicara normal tidak
+   boleh memicu ritme, ledakan berirama harus, teriakan -> lantang,
+   lonjakan dari diam -> sentak. */
 function levelPolaUji(nama,t){
   if(nama==="bicara"){
     var siklus=270,i=Math.floor(t/siklus),fase=(t%siklus)/siklus;
     var amp=0.4+0.13*Math.sin(i*2.7); /* puncak 0,27-0,53 */
     return 0.14+amp*Math.pow(Math.sin(Math.PI*fase),1.2);
   }
-  if(nama==="ketawa"){
+  if(nama==="ritme"){
     if(t<300||t>2500)return 0.04;
     var p=(t-300)%215;
     return p<125?0.08+0.84*Math.sin(Math.PI*p/125):0.05;
@@ -1715,30 +1352,29 @@ function levelPolaUji(nama,t){
     if(t<1500)return 0.92;
     return 0.04;
   }
-  if(nama==="kaget"){
+  if(nama==="lonjakan"){
     return t>=700&&t<860?0.92:0.04;
   }
   return 0.04;
 }
-function ujiPolaEmosi(nama){
-  var det=buatDetektorEmosi(sensTawa);
-  var kejadian=[],terlihat=[],emosiAkhir="diam";
+function ujiPolaGerak(nama){
+  var an=buatPenganalisisGerak();
+  var kejadian=[],maks={ritme:0,lantang:0,sentak:0};
   for(var t=0;t<=3400;t+=16){
-    var h=det.proses(levelPolaUji(nama,t),t);
+    var h=an.proses(levelPolaUji(nama,t),t);
     if(h.kejadian)kejadian.push({jenis:h.kejadian,t:t});
-    if(terlihat.indexOf(h.emosi)<0)terlihat.push(h.emosi);
-    emosiAkhir=h.emosi;
+    if(h.ritme>maks.ritme)maks.ritme=h.ritme;
+    if(h.lantang>maks.lantang)maks.lantang=h.lantang;
+    if(h.sentak>maks.sentak)maks.sentak=h.sentak;
   }
-  return{pola:nama,kejadian:kejadian,emosiTerlihat:terlihat,emosiAkhir:emosiAkhir,
-    pernahKetawa:terlihat.indexOf("ketawa")>=0,
-    pernahSemangat:terlihat.indexOf("semangat")>=0,
-    pernahKaget:terlihat.indexOf("kaget")>=0};
+  return{pola:nama,kejadian:kejadian,maks:maks,
+    pernahRitme:maks.ritme>0.2,pernahLantang:maks.lantang>0.2,
+    pernahSentak:maks.sentak>0.2};
 }
 stage.addEventListener("pointermove",function(ev){
   var r=stage.getBoundingClientRect();
   state.lookX=((ev.clientX-r.left)/r.width-0.5)*2;
   state.lookY=((ev.clientY-r.top)/r.height-0.5)*2;
-  applyTilt();
 });
 
 /* ketuk / tahan karakter */
@@ -1747,15 +1383,11 @@ var charZone=$("#charZone");
 charZone.addEventListener("pointerdown",function(){downAt=performance.now();if(state.mouthMode==="tahan")state.tahan=true});
 ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
   charZone.addEventListener(ev,function(){
-    var wasTahan=state.tahan; state.tahan=false;
-    if(ev==="pointerup"&&performance.now()-downAt<280){
-      var names=Object.keys(EXPR).filter(function(n){return n!==state.expr});
-      setExpr(names[Math.floor(Math.random()*names.length)]);
-      spawnParticles("hati",8);
-    }
+    state.tahan=false;
+    if(ev==="pointerup"&&performance.now()-downAt<280)ketukKarakter();
   });
 });
-charZone.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setExpr("senang")}});
+charZone.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();ketukKarakter()}});
 
 /* ---------- tampilan ---------- */
 function chipGroup(id,fn){$$(id+" .chip").forEach(function(b){b.addEventListener("click",function(){
@@ -1767,28 +1399,19 @@ function setBg(bg){stage.className=stage.className.replace(/bg-\w+/,"bg-"+bg);
   $$("#bgRow .chip").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.bg===bg?"true":"false")})}
 $("#sizeRange").addEventListener("input",function(){stage.style.setProperty("--char-size",this.value+"%")});
 $("#nameInput").addEventListener("input",function(){$("#nameText").textContent=this.value||"@tawok_"});
-function setMarquee(txt){var one=(txt||" ")+"   •   ";$("#marqueeTrack").textContent=one+one+one+one}
-$("#marqueeInput").addEventListener("input",function(){setMarquee(this.value)});
-setMarquee($("#marqueeInput").value);
 
 /* ---------- mode bersih & layar penuh ---------- */
 var wakeLock=null;
 function mintaWakeLock(){if("wakeLock" in navigator){navigator.wakeLock.request("screen").then(function(w){wakeLock=w}).catch(function(){})}}
 $("#btnBersih").addEventListener("click",function(){document.body.classList.add("clean");mintaWakeLock();window.scrollTo(0,0)});
-$("#exitClean").addEventListener("click",function(){document.body.classList.remove("clean");document.body.classList.remove("split-strip")});
+$("#exitClean").addEventListener("click",function(){document.body.classList.remove("clean")});
 $("#btnPenuh").addEventListener("click",function(){
   document.body.classList.add("clean"); mintaWakeLock();
   var el=document.documentElement;
   if(el.requestFullscreen)el.requestFullscreen().catch(function(){});
 });
 document.addEventListener("keydown",function(e){
-  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
-  var exprKeys={"1":"normal","2":"senang","3":"kaget","4":"marah","5":"sedih","6":"ngakak"};
-  var reaksiKeys={q:"skak",w:"mate",e:"brilliant",r:"blunder",t:"gg"};
-  if(exprKeys[e.key])setExpr(exprKeys[e.key]);
-  else if(reaksiKeys[e.key.toLowerCase()])reaksi(reaksiKeys[e.key.toLowerCase()]);
-  else if(e.key==="Escape"){document.body.classList.remove("clean");document.body.classList.remove("split-strip")}
-  else if(e.key.toLowerCase()==="h")document.body.classList.toggle("sembunyi-reaksi");
+  if(e.key==="Escape")document.body.classList.remove("clean");
 });
 
 /* parameter URL untuk OBS / LIVE Studio */
@@ -1800,8 +1423,6 @@ if(params.get("overlay")==="1")document.body.classList.add("clean");
 if(params.get("mulut")!==null){var mv=parseFloat(params.get("mulut"));if(!isNaN(mv))state.simLevel=Math.min(1,Math.max(0,mv))}
 /* ?kedip=0..1 menahan kelopak (0 terbuka, 0.5 setengah, 1 tertutup) untuk pengujian */
 if(params.get("kedip")!==null){var kv=parseFloat(params.get("kedip"));if(!isNaN(kv))state.blinkPaksa=Math.min(1,Math.max(0,kv))}
-/* ?reaksi=skak|mate|brilliant|blunder|gg memicu reaksi sekali untuk pengujian PiP */
-if(params.get("reaksi")&&REAKSI[params.get("reaksi")])setTimeout(function(){reaksi(params.get("reaksi"))},350);
 
 /* ---------- upload gambar sendiri ---------- */
 function handleUpload(input,key){
@@ -1839,17 +1460,15 @@ function drawPip(t){ if(t-lastPip<33)return; lastPip=t;
   for(var y=0;y<3;y++)for(var x=0;x<8;x++){c.fillStyle=(x+y)%2?"rgba(70,100,140,.45)":"rgba(220,232,248,.22)";
     c.fillRect(x*45,300+y*22,45,22)}
   c.fillStyle="rgba(255,255,255,.09)";c.font="104px Georgia";c.fillText("♔",12,112);
-  var bob=Math.sin(t*0.002)*4-state.level*8
-    +ngakakAmt*(emosiEnv*6-Math.abs(Math.sin(t*0.022))*4)
-    -semangatAmt*Math.abs(Math.sin(t*0.011))*10-kagetAmt*6;
-  var tilt=((state.baseTilt||0)+(state.lookX||0)*2.2
-    +ngakakAmt*Math.sin(t*0.045)*3.4+ngakakAmt*emosiEnv*2.2)*Math.PI/180;
+  /* gerakan yang sama persis dengan stage (dihitung di frame()) */
+  var bob=state.gerak.y*0.85,geserX=state.gerak.x*0.7;
+  var tilt=(state.gerak.rot+state.gerak.miring)*Math.PI/180;
   function gambarKarakter(im){
     if(!im.complete||!im.naturalWidth)return null;
-    var sc=Math.min(316/im.naturalWidth,330/im.naturalHeight);
+    var sc=Math.min(316/im.naturalWidth,330/im.naturalHeight)*state.gerak.skala;
     var w=im.naturalWidth*sc,h=im.naturalHeight*sc;
-    var x=(W-w)/2,y=H-h-8+bob;
-    c.save();c.translate(W/2,H-14+bob);c.rotate(tilt);c.translate(-W/2,-(H-14+bob));
+    var x=(W-w)/2+geserX,y=H-h-8+bob;
+    c.save();c.translate(W/2+geserX,H-14+bob);c.rotate(tilt);c.translate(-(W/2+geserX),-(H-14+bob));
     c.drawImage(im,x,y,w,h);
     var rect={x:x,y:y,w:w,h:h};
     c.restore();
@@ -1862,14 +1481,10 @@ function drawPip(t){ if(t-lastPip<33)return; lastPip=t;
   }else{
     var r=gambarKarakter(refImg);
     if(r){
-      c.save();c.translate(W/2,H-14+bob);c.rotate(tilt);c.translate(-W/2,-(H-14+bob));
+      c.save();c.translate(W/2+geserX,H-14+bob);c.rotate(tilt);c.translate(-(W/2+geserX),-(H-14+bob));
       /* pipi + bayang rahang halus, sama seperti di stage */
-      var openAmtP=state.expr==="ngakak"?Math.max(0.55,state.level):state.level;
-      if(ngakakAmt>0.03)openAmtP=Math.max(openAmtP,ngakakAmt*(0.62+0.38*emosiEnv));
-      if(semangatAmt>0.03)openAmtP=Math.max(openAmtP,semangatAmt*(0.35+0.45*emosiEnv));
-      if(kagetAmt>0.03)openAmtP=Math.max(openAmtP,kagetAmt*0.5);
-      var senyumP=(state.expr==="senang"||state.expr==="ngakak")?0.16:0;
-      var pipiP=Math.min(0.42,Math.max(0,state.level-0.5)*0.55+senyumP*(0.4+state.level)+ngakakAmt*0.28);
+      var openAmtP=state.openAmt;
+      var pipiP=state.pipiAmt;
       function elipsWajah(cx,cy,rx,ry,warna,op){
         if(op<=0.01)return;
         c.save();c.globalAlpha=op;c.fillStyle=warna;
@@ -1954,30 +1569,6 @@ function drawPip(t){ if(t-lastPip<33)return; lastPip=t;
   c.strokeStyle="#3b82f6";c.lineWidth=2;roundRect(c,12,H-46,tw+44,34,17);c.stroke();
   c.fillStyle="#ff3b57";c.beginPath();c.arc(30,H-29,5.5,0,7);c.fill();
   c.fillStyle="#fff";c.fillText(nama,44,H-21);
-  /* partikel reaksi di jendela PiP (confetti/api/hati/kilat) */
-  var sekarangP=performance.now();
-  pipParticles=pipParticles.filter(function(pt){return sekarangP-pt.lahir<pt.umur});
-  pipParticles.forEach(function(pt){
-    var umurP=(sekarangP-pt.lahir)/1000;
-    var px=pt.x+pt.vx*umurP, py=pt.y+pt.vy*umurP+70*umurP*umurP;
-    c.save();c.globalAlpha=Math.max(0,1-(sekarangP-pt.lahir)/pt.umur);
-    c.translate(px,py);c.rotate(pt.rot+pt.vr*umurP);
-    c.font="900 "+pt.size+"px 'Plus Jakarta Sans',sans-serif";
-    c.textAlign="center";c.fillStyle=pt.c;c.fillText(pt.g,0,0);c.restore();
-  });
-  /* teks pop reaksi di PiP, warna & animasi sama seperti di halaman */
-  if(state.popText&&sekarangP<state.popUntil){
-    var pPop=(sekarangP-state.popStart)/2600;
-    var skalaPop=pPop<0.1?0.35+(pPop/0.1)*0.77:pPop<0.18?1.12-(pPop-0.1)/0.08*0.12:1;
-    var alphaPop=pPop>0.82?Math.max(0,1-(pPop-0.82)/0.18):1;
-    c.save();c.globalAlpha=alphaPop;c.translate(W/2,72);c.scale(skalaPop,skalaPop);c.rotate(-2*Math.PI/180);
-    c.textAlign="center";
-    var ukuranPop=58;c.font=ukuranPop+"px 'Archivo Black',sans-serif";
-    var lebarPop=c.measureText(state.popText).width;
-    if(lebarPop>W-24){ukuranPop=Math.floor(ukuranPop*(W-24)/lebarPop);c.font=ukuranPop+"px 'Archivo Black',sans-serif"}
-    c.lineWidth=8;c.strokeStyle="#3a2400";c.strokeText(state.popText,0,14);
-    c.fillStyle=state.popColor;c.fillText(state.popText,0,14);c.restore();
-  }
 }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);
   c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
@@ -1986,7 +1577,7 @@ var pipVideo=$("#pipVideo");
 $("#btnPip").addEventListener("click",function(){
   var st=$("#pipStatus");
   if(!document.pictureInPictureEnabled||!pipVideo.requestPictureInPicture||!pipCanvas.captureStream){
-    st.innerHTML="Browser/HP ini belum mendukung jendela melayang (PiP). Tenang — pakai <b>Jendela Mengambang / Layar Split MIUI</b> di panduan bawah, hasilnya tetap bagus.";
+    st.innerHTML="Browser/HP ini belum mendukung jendela melayang (PiP). Tenang — pakai <b>Mode Bersih</b> layar penuh, hasilnya tetap bagus.";
     st.className="status warn";return;
   }
   if(document.pictureInPictureElement){document.exitPictureInPicture().catch(function(){});return}
@@ -1996,15 +1587,14 @@ $("#btnPip").addEventListener("click",function(){
       st.innerHTML="<b>Karakter sudah melayang!</b> Sekarang pindah ke tab chess.com dan geser jendelanya ke pojok. Untuk menutup, ketuk ✕ di jendela kecilnya.";
       st.className="status"; mintaWakeLock();
     }).catch(function(){
-      st.innerHTML="Jendela melayang gagal dibuka. Coba lagi, atau pakai <b>Jendela Mengambang MIUI</b> (Jalur 2 di panduan). Pastikan kamu memakai Chrome Android terbaru.";
+      st.innerHTML="Jendela melayang gagal dibuka. Coba lagi dan pastikan kamu memakai Chrome Android terbaru, atau pakai <b>Mode Bersih</b> layar penuh.";
       st.className="status warn";
     });
   }catch(err){
-    st.innerHTML="Jendela melayang tidak bisa dibuka di browser ini. Pakai <b>Jendela Mengambang MIUI</b> (Jalur 2 di panduan bawah).";
+    st.innerHTML="Jendela melayang tidak bisa dibuka di browser ini. Pakai <b>Mode Bersih</b> layar penuh.";
     st.className="status warn";
   }
 });
-setExpr("normal",true); showBubble();
 /* deteksi konteks mic sejak halaman dibuka, supaya pengguna langsung tahu */
 (function(){
   var masalah=masalahKonteksMic();
@@ -2027,19 +1617,16 @@ window.awokOverlay={level:function(){return state.level},
   /* aturKedip(0..1) menahan kelopak untuk pengujian; aturKedip(null) melepas */
   aturKedip:function(v){state.blinkPaksa=(v===null||v===undefined)?null:Math.min(1,Math.max(0,v));if(state.blinkPaksa!==null)terapkanKedip(state.blinkPaksa)},
   kedipSekarang:function(){state.blinkPaksa=null;kedipMulai=0;kedipBerikutnya=performance.now()},
-  /* statusEmosi(): emosi otomatis yang sedang terdeteksi + amplitudo visual */
-  statusEmosi:function(){return{aktif:emosiAktif,sensitivitasTawa:sensTawa,
-    emosi:emosiSekarang,intensitas:emosiIntensitas,env:emosiEnv,
-    ngakak:ngakakAmt,semangat:semangatAmt,kaget:kagetAmt,
-    popText:state.popText,expr:state.expr}},
-  tesEmosi:function(nama){tesEmosi(nama||"ngakak");return this.statusEmosi()},
-  /* ujiPolaEmosi("bicara"|"ketawa"|"teriak"|"kaget"): pola mock lewat
-     detektor yang sama persis dengan siaran langsung */
-  ujiPolaEmosi:function(nama){return ujiPolaEmosi(nama)},
-  aturSensitivitasTawa:function(v){sensTawa=Math.min(10,Math.max(1,v||5));
-    $("#sensTawa").value=sensTawa;$("#sensTawaNilai").textContent=sensTawa;
-    detektorEmosi.setSensitivitas(sensTawa);return sensTawa},
-  setEmosiAktif:function(on){if(!!on!==emosiAktif)$("#btnEmosi").click();return emosiAktif},
+  /* statusGerak(): amplitudo gerakan + transform saat ini */
+  statusGerak:function(){return{faktor:state.gerakFaktor,env:suaraEnv,
+    ritme:ritmeAmt,lantang:lantangAmt,sentak:sentakAmt,
+    gerak:state.gerak,level:state.level,openAmt:state.openAmt}},
+  /* ujiPolaGerak("bicara"|"ritme"|"teriak"|"lonjakan"): pola mock lewat
+     penganalisis yang sama persis dengan siaran langsung */
+  ujiPolaGerak:function(nama){return ujiPolaGerak(nama)},
+  aturKeaktifanGerak:function(v){v=Math.min(10,Math.max(1,v||5));
+    var el=$("#gerakRange");el.value=v;el.dispatchEvent(new Event("input"));
+    return state.gerakFaktor},
   /* statusMic(): keadaan meter presisi untuk pengujian */
   statusMic:function(){var tr=trackMic();return{
     streamAktif:!!micStream,analyserAktif:!!analyser,
@@ -2070,13 +1657,13 @@ window.awokOverlay={level:function(){return state.level},
       amplitudoBerbeda:Object.keys(ampUnik).length};
   },
   /* pasangStreamMicPalsu(rms): aliran meter palsu untuk menguji meter
-     presisi dan deteksi emosi tanpa mikrofon sungguhan. */
+     presisi dan gerak suara tanpa mikrofon sungguhan. */
   pasangStreamMicPalsu:function(rmsPalsu){
     var track={onmute:null,onunmute:null,onended:null,readyState:"live",muted:false,
       stop:function(){this.readyState="ended"}};
     micStream={getTracks:function(){return[track]},getAudioTracks:function(){return[track]}};
     /* analyser palsu: gelombang sinus dengan RMS sesuai permintaan,
-       supaya meter presisi + emosi bisa diuji tanpa mikrofon sungguhan */
+       supaya meter presisi + gerak bisa diuji tanpa mikrofon sungguhan */
     var amplitudo=Math.min(0.95,(rmsPalsu===undefined?0.03:rmsPalsu)*Math.SQRT2);
     analyser={fftSize:1024,frequencyBinCount:512,disconnect:function(){},
       getByteTimeDomainData:function(arr){
@@ -2089,8 +1676,6 @@ window.awokOverlay={level:function(){return state.level},
     resetKalibrasiMic();calibratingUntil=0;calibSamples=[];
     return true;
   },
-  reaksi:function(nama){reaksi(nama)},
-  partikelPip:function(){return pipParticles.length},
   tesMulut:function(){state.simLevel=null;state.testUntil=performance.now()+2600},
   /* simulasiLevel(0..1) menahan bukaan mulut untuk pengujian;
      simulasiLevel(null) melepasnya kembali ke mic/otomatis. */
