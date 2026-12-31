@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Overlay TikTok Live — Karakter VTuber Catur</title>
+<title>NongolLive — Karakter VTuber gratis dari 1 gambar untuk live</title>
+<meta name="description" content="NongolLive: karakter VTuber gratis dari 1 gambar untuk live. Kedip dan mulut ngomong mengikuti mic, tanpa install.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -24,6 +25,12 @@ button{min-height:44px;cursor:pointer;border:0;border-radius:12px;font-weight:80
 button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .app{display:grid;grid-template-columns:minmax(340px,560px) 1fr;gap:16px;max-width:1180px;margin:0 auto;padding:16px}
 @media(max-width:900px){.app{grid-template-columns:1fr;padding:10px;gap:12px}}
+
+.brand{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;padding:2px 2px 0}
+.brand h1{font-size:26px;margin:0;letter-spacing:-.02em}
+.brand h1 .live{color:var(--lime)}
+.brand p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600}
+body.clean .brand{display:none}
 
 /* stage */
 .stage-col{position:sticky;top:10px;align-self:start;min-width:0}
@@ -306,6 +313,7 @@ body.clean #exitClean{display:block}
 </head>
 <body>
 <div class="app">
+  <header class="brand"><h1>Nongol<span class="live">Live</span></h1><p>Karakter VTuber gratis dari 1 gambar untuk live</p></header>
   <section class="stage-col" aria-label="Pratinjau karakter">
     <div id="stage" class="mode-catur bg-scene pos-kanan">
       <div class="scene-decor" aria-hidden="true">
@@ -431,7 +439,7 @@ body.clean #exitClean{display:block}
       <input type="range" id="sizeRange" min="34" max="92" value="58">
       <label class="field" for="gerakRange">Keaktifan gerak — <span class="val" id="gerakNilai">Sedang</span></label>
       <input type="range" id="gerakRange" min="1" max="10" step="1" value="5">
-      <label class="field" for="nameInput">Nama overlay</label>
+      <label class="field" for="nameInput">Nama tampil di layar</label>
       <input type="text" id="nameInput" value="@tawok_" maxlength="24">
     </section>
 
@@ -447,7 +455,7 @@ body.clean #exitClean{display:block}
           <b>Mikrofon kemungkinan diblokir di tempat kamu membuka halaman ini.</b>
           <span id="micWarnSebab"></span>
           <ol>
-            <li>Buka <b>link https overlay-nya langsung</b> di Chrome (bukan Muse di Chrome, bukan file unduhan).</li>
+            <li>Buka <b>link https NongolLive langsung</b> di Chrome (bukan Muse di Chrome, bukan file unduhan).</li>
             <li>Tekan <b>Aktifkan Mikrofon</b>, pilih <b>Izinkan</b>.</li>
             <li>Masih gagal? Buka <b>Diagnosis mikrofon</b> di bawah dan screenshot kotak itu.</li>
           </ol>
@@ -483,11 +491,11 @@ body.clean #exitClean{display:block}
             <dt>Track mikrofon</dt><dd id="diagTrack">tidak ada aliran</dd>
             <dt>Error terakhir</dt><dd id="diagError">— belum ada</dd>
           </dl>
-          <p class="diag-note">Konteks harus <b>Halaman langsung</b>. Kalau “Di dalam aplikasi lain” atau “File lokal”, buka link https overlay-nya langsung di Chrome.</p>
+          <p class="diag-note">Konteks harus <b>Halaman langsung</b>. Kalau “Di dalam aplikasi lain” atau “File lokal”, buka link https NongolLive langsung di Chrome.</p>
         </div>
         <ol class="langkah">
           <li>Izin ditolak? Chrome <b>⋮ → Setelan → Setelan situs → Mikrofon</b> → izinkan situs ini. Cek juga <b>Setelan HP → Aplikasi → Chrome → Izin → Mikrofon</b>.</li>
-          <li>Urutan pakai: buka overlay di Chrome → aktifkan mic + tes → melayangkan karakter → tab chess.com → baru live TikTok.</li>
+          <li>Urutan pakai: buka NongolLive di Chrome → aktifkan mic + tes → melayangkan karakter → tab chess.com → baru live TikTok.</li>
           <li>Meter tetap 0%? Mic kemungkinan dipakai aplikasi lain. Tutup dulu, aktifkan mic di sini, baru live. Mode <b>Otomatis</b> selalu bisa jadi cadangan.</li>
         </ol>
       </details>
@@ -799,7 +807,7 @@ function perbaruiStatusIzin(){
   }catch(e){diagIzinState="tidak diketahui";segarkanDiagnosis()}
 }
 function masalahKonteksMic(){
-  if(location.protocol==="file:")return{parah:true,sebab:"Halaman ini dibuka dari file hasil unduhan (file://) di Chrome. Chrome memblokir mikrofon untuk file lokal, jadi permintaan izin tidak akan muncul — setelan “Mikrofon: Tanyakan dulu” tidak berlaku untuk file. Overlay harus dibuka dari link https-nya (Share link), bukan dari file unduhan."};
+  if(location.protocol==="file:")return{parah:true,sebab:"Halaman ini dibuka dari file hasil unduhan (file://) di Chrome. Chrome memblokir mikrofon untuk file lokal, jadi permintaan izin tidak akan muncul — setelan “Mikrofon: Tanyakan dulu” tidak berlaku untuk file. NongolLive harus dibuka dari link https-nya (Share link), bukan dari file unduhan."};
   if(!window.isSecureContext)return{parah:true,sebab:"Halaman ini tidak dibuka lewat koneksi aman (HTTPS), jadi browser memblokir mikrofon."};
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
     return{parah:true,sebab:"Browser/webview tempat halaman ini dibuka tidak menyediakan akses mikrofon (mediaDevices kosong) — biasanya karena dibuka di dalam aplikasi lain. Itu sebabnya tidak muncul permintaan izin sama sekali."};
@@ -807,7 +815,7 @@ function masalahKonteksMic(){
     if(document.featurePolicy&&document.featurePolicy.allowsFeature&&!document.featurePolicy.allowsFeature("microphone"))
       return{parah:true,sebab:"Izin mikrofon diblokir oleh aplikasi yang membungkus halaman ini (Permissions Policy), jadi permintaan izin tidak akan pernah muncul di sini."};
   }catch(e){}
-  if(diDalamIframe())return{parah:false,sebab:"Halaman ini sedang dibuka di dalam aplikasi lain (iframe/webview) — termasuk kalau kamu membuka Muse di Chrome, karena overlay-nya masih tertanam di halaman Muse. Di tempat seperti ini permintaan izin mikrofon bisa diblokir tanpa pemberitahuan, jadi tidak muncul permintaan izin sama sekali."};
+  if(diDalamIframe())return{parah:false,sebab:"Halaman ini sedang dibuka di dalam aplikasi lain (iframe/webview) — termasuk kalau kamu membuka Muse di Chrome, karena NongolLive masih tertanam di halaman Muse. Di tempat seperti ini permintaan izin mikrofon bisa diblokir tanpa pemberitahuan, jadi tidak muncul permintaan izin sama sekali."};
   return null;
 }
 function tampilkanPeringatanKonteks(m){
@@ -820,7 +828,7 @@ var MIC_ERRORS={
  NotFoundError:"Mikrofon <b>tidak ditemukan</b> di perangkat ini. Lepas headset Bluetooth yang mungkin bermasalah, lalu coba lagi.",
  NotReadableError:"Mikrofon <b>sedang dipakai aplikasi lain</b> (seringnya TikTok yang sudah live). Aktifkan mic di sini <b>sebelum</b> mulai live TikTok, atau tutup aplikasi lain yang memakai mic, lalu coba lagi.",
  OverconstrainedError:"Pengaturan mikrofon tidak cocok dengan perangkat. Coba tekan Aktifkan Mikrofon sekali lagi.",
- SecurityError:"Browser memblokir mikrofon di halaman ini. Buka <b>link overlay-nya langsung</b> di <b>Chrome Android</b> (bukan Muse di Chrome, bukan dari dalam aplikasi lain), lalu coba lagi.",
+ SecurityError:"Browser memblokir mikrofon di halaman ini. Buka <b>link NongolLive langsung</b> di <b>Chrome Android</b> (bukan Muse di Chrome, bukan dari dalam aplikasi lain), lalu coba lagi.",
  AbortError:"Permintaan mikrofon terputus. Tekan Aktifkan Mikrofon sekali lagi."
 };
 function startMic(opsi){
@@ -864,14 +872,14 @@ function startMic(opsi){
     var errKosong={name:"TypeError",message:"navigator.mediaDevices.getUserMedia tidak tersedia di browser/webview ini"};
     catatErrorMic(errKosong);perbaruiStatusIzin();
     micStep("izin","err");
-    micMsg("<b>TypeError</b> — "+errKosong.message+". Ini biasanya karena halaman dibuka di dalam aplikasi lain. Buka <b>link overlay-nya langsung</b> di Chrome Android (langkah Share link di kotak merah di atas), bukan Muse di Chrome. Mode <b>Otomatis</b> tetap bisa dipakai sementara.",true);
+    micMsg("<b>TypeError</b> — "+errKosong.message+". Ini biasanya karena halaman dibuka di dalam aplikasi lain. Buka <b>link NongolLive langsung</b> di Chrome Android (langkah Share link di kotak merah di atas), bukan Muse di Chrome. Mode <b>Otomatis</b> tetap bisa dipakai sementara.",true);
     return;
   }
   var izinSelesai=false;
   setTimeout(function(){
     if(!izinSelesai&&generasi===micGeneration&&!micStream){
       tampilkanPeringatanKonteks(masalahKonteksMic()||{sebab:"Permintaan izin mikrofon sudah dikirim tapi belum ada jawaban — kalau popup izin Chrome muncul, pilih Izinkan. Kalau tidak ada popup sama sekali, halaman ini kemungkinan dibuka di dalam aplikasi lain yang memblokir mikrofon."});
-      micMsg("<b>Masih menunggu jawaban izin mikrofon…</b> Kalau popup izin Chrome muncul, pilih <b>Izinkan</b>. Kalau tidak ada popup sama sekali, screenshot kotak <b>Diagnosis mikrofon</b> di atas — terutama baris Konteks dan Error terakhir — lalu buka <b>link overlay-nya langsung</b> di Chrome (bukan Muse di Chrome).",true);
+      micMsg("<b>Masih menunggu jawaban izin mikrofon…</b> Kalau popup izin Chrome muncul, pilih <b>Izinkan</b>. Kalau tidak ada popup sama sekali, screenshot kotak <b>Diagnosis mikrofon</b> di atas — terutama baris Konteks dan Error terakhir — lalu buka <b>link NongolLive langsung</b> di Chrome (bukan Muse di Chrome).",true);
     }
   },12000);
   function mulaiGetUserMedia(){
@@ -962,9 +970,9 @@ function startMic(opsi){
         $("#btnMic").textContent="Aktifkan Mikrofon";
         var pesanAman=info.pesan.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
         var tambahanIframe=location.protocol==="file:"
-          ?" <b>Konteksnya “File lokal hasil unduhan”</b> (lihat kotak Diagnosis) — Chrome memblokir mikrofon untuk file lokal, jadi izin tidak akan muncul dari file ini. Buka <b>link https overlay-nya langsung</b> di Chrome lewat menu <b>Share link / Bagikan</b> (langkahnya di kotak merah di atas), lalu tekan tombol ini lagi di sana."
+          ?" <b>Konteksnya “File lokal hasil unduhan”</b> (lihat kotak Diagnosis) — Chrome memblokir mikrofon untuk file lokal, jadi izin tidak akan muncul dari file ini. Buka <b>link https NongolLive langsung</b> di Chrome lewat menu <b>Share link / Bagikan</b> (langkahnya di kotak merah di atas), lalu tekan tombol ini lagi di sana."
           :diDalamIframe()
-          ?" <b>Konteksnya masih “Di dalam aplikasi lain”</b> (lihat kotak Diagnosis) — ini yang paling mungkin memblokirnya, dan membuka Muse di Chrome tetap terhitung seperti itu. Buka <b>link https overlay-nya langsung</b> di Chrome lewat menu <b>Share link / Bagikan</b> (langkahnya di kotak merah di atas), lalu tekan tombol ini lagi di sana."
+          ?" <b>Konteksnya masih “Di dalam aplikasi lain”</b> (lihat kotak Diagnosis) — ini yang paling mungkin memblokirnya, dan membuka Muse di Chrome tetap terhitung seperti itu. Buka <b>link https NongolLive langsung</b> di Chrome lewat menu <b>Share link / Bagikan</b> (langkahnya di kotak merah di atas), lalu tekan tombol ini lagi di sana."
           :"";
         micMsg("<b>"+info.nama+"</b>"+(pesanAman?" — “"+pesanAman+"”":"")+". "+(MIC_ERRORS[info.nama]||"Mikrofon gagal diaktifkan. Coba lagi, atau pakai mode <b>Otomatis</b> sebagai cadangan.")+tambahanIframe,true);
       });
@@ -2714,7 +2722,7 @@ pipVideo.addEventListener("leavepictureinpicture",function(){$("#btnPip").textCo
         diagIzinState=st.state;segarkanDiagnosis();
         if(st.state==="denied"){
           micStep("izin","err");
-          micMsg("Izin mikrofon untuk situs ini berstatus <b>denied (ditolak)</b> — lihat kotak Diagnosis di atas. Di Chrome: <b>⋮ → Setelan → Setelan situs → Mikrofon</b> → izinkan situs ini. Cek juga <b>Setelan HP → Aplikasi → Chrome → Izin → Mikrofon → Izinkan</b>. Lalu tekan Aktifkan Mikrofon. Kalau konteksnya “Di dalam aplikasi lain”, buka dulu <b>link overlay-nya langsung</b> di Chrome (bukan Muse di Chrome).",true);
+          micMsg("Izin mikrofon untuk situs ini berstatus <b>denied (ditolak)</b> — lihat kotak Diagnosis di atas. Di Chrome: <b>⋮ → Setelan → Setelan situs → Mikrofon</b> → izinkan situs ini. Cek juga <b>Setelan HP → Aplikasi → Chrome → Izin → Mikrofon → Izinkan</b>. Lalu tekan Aktifkan Mikrofon. Kalau konteksnya “Di dalam aplikasi lain”, buka dulu <b>link NongolLive langsung</b> di Chrome (bukan Muse di Chrome).",true);
         }
       }).catch(function(){});
     }
